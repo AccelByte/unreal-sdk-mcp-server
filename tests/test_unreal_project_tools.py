@@ -87,6 +87,33 @@ def test_editor_status_reports_invalid_powershell_process_output(
     assert result["errors"][0]["code"] == "editor_process_detection_failed"
 
 
+def test_editor_status_reports_process_listing_timeout(tmp_path, monkeypatch, unreal_project_tools):
+    _make_project(tmp_path)
+    monkeypatch.setattr(unreal_project_tools.sys, "platform", "win32")
+
+    def fake_run(command, **kwargs):
+        raise unreal_project_tools.subprocess.TimeoutExpired(command, kwargs["timeout"])
+
+    monkeypatch.setattr(unreal_project_tools.subprocess, "run", fake_run)
+
+    result = unreal_project_tools.unreal_editor_status({"projectPath": str(tmp_path)})
+
+    assert result["ok"] is False
+    assert result["errors"][0]["code"] == "editor_process_detection_failed"
+
+
+def test_editor_status_and_close_editor_report_invalid_project_path(tmp_path, unreal_project_tools):
+    missing = tmp_path / "does-not-exist"
+
+    status_result = unreal_project_tools.unreal_editor_status({"projectPath": str(missing)})
+    assert status_result["ok"] is False
+    assert status_result["errors"][0]["code"] == "invalid_project_path"
+
+    close_result = unreal_project_tools.unreal_close_editor({"projectPath": str(missing), "userApproved": True})
+    assert close_result["ok"] is False
+    assert close_result["errors"][0]["code"] == "invalid_project_path"
+
+
 def test_close_editor_does_not_terminate_when_process_detection_fails(
     tmp_path, monkeypatch, unreal_project_tools
 ):

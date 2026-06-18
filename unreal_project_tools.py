@@ -18,6 +18,7 @@ from _unreal_common import resolve_project_root as _project_root
 
 DEFAULT_BUILD_TIMEOUT_SECONDS = 1800
 DEFAULT_EDITOR_CLOSE_TIMEOUT_SECONDS = 30
+DEFAULT_PROCESS_LIST_TIMEOUT_SECONDS = 15
 
 
 class EditorProcessDetectionError(RuntimeError):
@@ -195,12 +196,19 @@ def _list_unreal_editor_processes() -> list[dict[str, Any]]:
             "-Filter \"Name = 'UnrealEditor.exe' OR Name = 'UnrealEditor-Cmd.exe'\" | "
             "Select-Object ProcessId,Name,CommandLine | ConvertTo-Json -Compress"
         )
-        completed = subprocess.run(
-            [_powershell_executable(), "-NoProfile", "-Command", script],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+        try:
+            completed = subprocess.run(
+                [_powershell_executable(), "-NoProfile", "-Command", script],
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=DEFAULT_PROCESS_LIST_TIMEOUT_SECONDS,
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise EditorProcessDetectionError(
+                f"Listing Unreal Editor processes timed out after {DEFAULT_PROCESS_LIST_TIMEOUT_SECONDS}s "
+                "— the system may be under heavy load (compiling/cooking). Try again once it finishes."
+            ) from exc
         output = (completed.stdout or "").strip()
         if not output:
             return []
@@ -222,12 +230,19 @@ def _list_unreal_editor_processes() -> list[dict[str, Any]]:
             if isinstance(item, dict)
         ]
 
-    completed = subprocess.run(
-        ["ps", "-eo", "pid=,comm=,args="],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    try:
+        completed = subprocess.run(
+            ["ps", "-eo", "pid=,comm=,args="],
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=DEFAULT_PROCESS_LIST_TIMEOUT_SECONDS,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise EditorProcessDetectionError(
+            f"Listing Unreal Editor processes timed out after {DEFAULT_PROCESS_LIST_TIMEOUT_SECONDS}s "
+            "— the system may be under heavy load (compiling/cooking). Try again once it finishes."
+        ) from exc
     processes: list[dict[str, Any]] = []
     for line in (completed.stdout or "").splitlines():
         parts = line.strip().split(None, 2)
@@ -310,9 +325,28 @@ def _editor_process_detection_failed(exc: EditorProcessDetectionError) -> dict[s
     }
 
 
-def unreal_editor_status(args: dict[str, Any]) -> dict[str, Any]:
+def _invalid_project_path(exc: ValueError) -> dict[str, Any]:
+    return {
+        "ok": False,
+        "errors": [
+            {
+                "code": "invalid_project_path",
+                "message": str(exc),
+            }
+        ],
+    }
+
+
+def _resolve_uproject(args: dict[str, Any]) -> Path:
     project_root = _project_root(args.get("projectPath"), args.get("workspaceRoot"))
-    uproject_path = _project_file(project_root)
+    return _project_file(project_root)
+
+
+def unreal_editor_status(args: dict[str, Any]) -> dict[str, Any]:
+    try:
+        uproject_path = _resolve_uproject(args)
+    except ValueError as exc:
+        return _invalid_project_path(exc)
     try:
         processes = _matching_editor_processes(uproject_path)
     except EditorProcessDetectionError as exc:
@@ -329,8 +363,10 @@ def unreal_close_editor(args: dict[str, Any]) -> dict[str, Any]:
     if args.get("userApproved") is not True:
         return _permission_required("close Unreal Editor")
 
-    project_root = _project_root(args.get("projectPath"), args.get("workspaceRoot"))
-    uproject_path = _project_file(project_root)
+    try:
+        uproject_path = _resolve_uproject(args)
+    except ValueError as exc:
+        return _invalid_project_path(exc)
     force = bool(args.get("force", False))
     timeout_seconds = float(args.get("timeoutSeconds") or DEFAULT_EDITOR_CLOSE_TIMEOUT_SECONDS)
     try:
