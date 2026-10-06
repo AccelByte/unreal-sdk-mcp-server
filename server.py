@@ -147,6 +147,8 @@ except Exception as e:
 # MCP server
 # ---------------------------------------------------------------------------
 
+__version__ = "0.1.0"
+
 server = Server("sdk-mcp-server")
 
 
@@ -1721,11 +1723,10 @@ async def call_tool(name: str, arguments: dict) -> list[types.TextContent]:
 
 async def _start_stdio_server() -> None:
     async with stdio_server() as (read_stream, write_stream):
-        await server.run(
-            read_stream,
-            write_stream,
-            server.create_initialization_options(),
-        )
+        options = server.create_initialization_options()
+        # Server(version=...) exists only from mcp 1.2.0; setting the option works in every 1.x.
+        options.server_version = __version__
+        await server.run(read_stream, write_stream, options)
     print("MCP server running on stdio transport", file=sys.stderr)
 
 
@@ -1736,11 +1737,10 @@ async def _start_sse_server(port: int) -> None:
         async with sse.connect_sse(
             request.scope, request.receive, request._send
         ) as streams:
-            await server.run(
-                streams[0],
-                streams[1],
-                server.create_initialization_options(),
-            )
+            options = server.create_initialization_options()
+            # See _start_stdio_server for why the version is set on the options.
+            options.server_version = __version__
+            await server.run(streams[0], streams[1], options)
 
     starlette_app = Starlette(
         routes=[
