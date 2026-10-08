@@ -4,12 +4,13 @@ Indexes C++ files, extracts code snippets, and indexes example components.
 Python translation of sourceIndexer.js.
 """
 
+import hashlib
 import json
 import re
 import subprocess
 import sys
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 GITHUB_REPO_URL = "https://github.com/AccelByte/accelbyte-unreal-bytewars-game.git"
 REPO_NAME = "accelbyte-unreal-bytewars-game"
@@ -165,7 +166,12 @@ def _is_source_index_cache_valid(base_dir: Path) -> bool:
 # C++ metadata extraction helpers
 # ---------------------------------------------------------------------------
 
-_CLASS_REGEX = re.compile(r"(?:class|struct)\s+([A-Za-z_][A-Za-z0-9_:]*)")
+# A class or struct definition: skips an export macro (e.g. ACCELBYTEWARS_API) before the name and
+# needs a base-class list or a body after it, so forward declarations, template parameters, and
+# comments do not count as classes.
+_CLASS_REGEX = re.compile(
+    r"\b(?:class|struct)\s+(?:[A-Z][A-Z0-9_]*_API\s+)?([A-Za-z_]\w*)(?:\s+final)?\s*(?::(?!:)|\{)"
+)
 _METHOD_REGEX = re.compile(
     r"(?:^|\s)([A-Za-z_][A-Za-z0-9_]*)\s*\([^)]*\)(?:\s*const)?\s*\{", re.MULTILINE
 )
@@ -355,6 +361,207 @@ def index_source_files(base_dir: Path, use_cache: bool = True, load_only: bool =
         raise RuntimeError(f"Repository root does not exist: {repo_root}")
 
     return _build_source_index(repo_root, base_dir)
+
+
+# ---------------------------------------------------------------------------
+# Shipped source index (data/bytewars-snippets/index.json)
+#
+# Indexes the Byte Wars copy that ships in data/bytewars-snippets/, so the
+# source:// resources work on a fresh install without the clone above. The
+# header records which Byte Wars tag and plugin versions the copy came from,
+# and which files differ from that tag. File contents are not stored; the
+# server reads them from the shipped files.
+# ---------------------------------------------------------------------------
+
+BYTEWARS_PUBLIC_REPO = "https://github.com/AccelByte/accelbyte-unreal-bytewars-game"
+BYTEWARS_SOURCE_PREFIX = "Source/AccelByteWars/TutorialModules/"
+_PLUGIN_SUBMODULES = {
+    "unrealSdk": "Plugins/AccelByte/AccelByteUe4Sdk",
+    "oss": "Plugins/AccelByte/OnlineSubsystemAccelByte",
+    "networkUtilities": "Plugins/AccelByte/AccelByteNetworkUtilities",
+}
+
+
+def _get_shipped_snippets_dir(base_dir: Path) -> Path:
+    return base_dir / "data" / "bytewars-snippets"
+
+
+def _get_shipped_source_index_file(base_dir: Path) -> Path:
+    return _get_shipped_snippets_dir(base_dir) / "index.json"
+
+
+def build_shipped_source_index(snippets_dir: Path) -> dict:
+    """Index the .h/.cpp files under snippets_dir by relative POSIX path, without file contents."""
+    source_index: dict = {"files": {}, "classes": {}, "methods": {}}
+    implementation_contents: dict = {}
+
+    for entry in sorted(snippets_dir.rglob("*")):
+        if not entry.is_file() or entry.suffix not in (".h", ".cpp"):
+            continue
+        rel_path = entry.relative_to(snippets_dir).as_posix()
+        content = entry.read_text(encoding="utf-8", errors="replace")
+        if entry.suffix == ".cpp":
+            implementation_contents[rel_path] = content
+        metadata = _extract_code_metadata(content, entry.name)
+        source_index["files"][rel_path] = {
+            "type": "header" if entry.suffix == ".h" else "implementation",
+            "lines": content.count("\n") + 1,
+            "classes": metadata["classes"],
+            "methods": metadata["methods"],
+        }
+        for key in ("classes", "methods"):
+            for name in metadata[key]:
+                paths = source_index[key].setdefault(name, [])
+                if rel_path not in paths:
+                    paths.append(rel_path)
+
+    # Classes are defined in headers; also list the .cpp files that implement their members.
+    for class_name, paths in source_index["classes"].items():
+        member_pattern = re.compile(rf"\b{re.escape(class_name)}::")
+        for rel_path, content in implementation_contents.items():
+            if rel_path not in paths and member_pattern.search(content):
+                paths.append(rel_path)
+
+    return source_index
+
+
+def _git(repo: Path, *args: str) -> bytes:
+    try:
+        return subprocess.run(
+            ["git", "-C", str(repo), "-c", "core.longpaths=true", *args], capture_output=True, check=True
+        ).stdout
+    except (subprocess.CalledProcessError, FileNotFoundError) as e:
+        detail = getattr(e, "stderr", b"") or b""
+        raise RuntimeError(
+            f"git {' '.join(args)} failed in {repo}: {detail.decode(errors='replace').strip() or e}"
+        ) from e
+
+
+def _blob_sha(data: bytes) -> str:
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def _read_bytewars_provenance(bytewars_repo: Path, ref: str, snippets_dir: Path, files: dict) -> dict:
+    """Read the commit, plugin versions, and files that differ from `ref` in a local Byte Wars repo."""
+    commit = _git(bytewars_repo, "rev-parse", f"{ref}^{{commit}}").decode().strip()
+
+    sdk_versions: dict = {}
+    for key, submodule in _PLUGIN_SUBMODULES.items():
+        entry = _git(bytewars_repo, "ls-tree", ref, submodule).decode().split()
+        if len(entry) < 3 or entry[1] != "commit":
+            raise RuntimeError(f"{submodule} is not a submodule at {ref}")
+        submodule_repo = bytewars_repo / submodule
+        names = _git(submodule_repo, "ls-tree", "--name-only", entry[2]).decode().splitlines()
+        uplugin = next((n for n in names if n.endswith(".uplugin")), None)
+        if not uplugin:
+            raise RuntimeError(f"No .uplugin in {submodule} at {entry[2]}")
+        descriptor = json.loads(_git(submodule_repo, "show", f"{entry[2]}:{uplugin}").decode("utf-8-sig"))
+        sdk_versions[key] = descriptor.get("VersionName")
+
+    upstream: dict = {}
+    for line in _git(bytewars_repo, "ls-tree", "-r", ref, "--", BYTEWARS_SOURCE_PREFIX).decode().splitlines():
+        meta, name = line.split("\t", 1)
+        upstream[name[len(BYTEWARS_SOURCE_PREFIX):]] = meta.split()[2]
+
+    changed = []
+    for rel_path in files:
+        raw = (snippets_dir / rel_path).read_bytes()
+        if upstream.get(rel_path) not in {_blob_sha(raw), _blob_sha(raw.replace(b"\r\n", b"\n"))}:
+            changed.append(rel_path)
+
+    return {"commit": commit, "sdkVersions": sdk_versions, "changed": changed}
+
+
+def generate_shipped_source_index(
+    base_dir: Path, bytewars_repo: Path | None = None, ref: str | None = None
+) -> dict:
+    """Rebuild data/bytewars-snippets/index.json.
+
+    With bytewars_repo and ref, the header is read from that Byte Wars checkout. Without them, the
+    existing header (tag, commit, versions, local change notes) is kept and only the maps are rebuilt.
+    """
+    if (bytewars_repo is None) != (ref is None):
+        raise ValueError("Pass both bytewars_repo and ref, or neither")
+
+    snippets_dir = _get_shipped_snippets_dir(base_dir)
+    if not snippets_dir.exists():
+        raise RuntimeError(f"Snippets folder not found: {snippets_dir}")
+
+    source_index = build_shipped_source_index(snippets_dir)
+    previous = load_shipped_source_index(base_dir) or {}
+    previous_notes = {c.get("path"): c.get("note") for c in previous.get("localChanges") or []}
+
+    if bytewars_repo is not None:
+        provenance = _read_bytewars_provenance(Path(bytewars_repo), ref, snippets_dir, source_index["files"])
+        header = {
+            "bytewarsRepo": BYTEWARS_PUBLIC_REPO,
+            "bytewarsTag": ref,
+            "commit": provenance["commit"],
+            "sdkVersions": provenance["sdkVersions"],
+            "localChanges": [
+                {"path": path, "note": previous_notes.get(path) or f"Differs from Byte Wars {ref}."}
+                for path in provenance["changed"]
+            ],
+        }
+    else:
+        if not previous:
+            print(
+                "WARNING: No existing source index header; pass --bytewars-repo and --bytewars-ref "
+                "to record the Byte Wars tag and versions.",
+                file=sys.stderr,
+            )
+        header = {
+            key: previous.get(key)
+            for key in ("bytewarsRepo", "bytewarsTag", "commit", "sdkVersions", "localChanges")
+        }
+
+    data = {
+        "version": "1.0",
+        "generatedAt": datetime.now(timezone.utc).isoformat(),
+        **header,
+        "fileCount": len(source_index["files"]),
+        "classCount": len(source_index["classes"]),
+        "methodCount": len(source_index["methods"]),
+        "index": source_index,
+    }
+    index_file = _get_shipped_source_index_file(base_dir)
+    index_file.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(f"Shipped source index saved to: {index_file}", file=sys.stderr)
+    return data
+
+
+def load_shipped_source_index(base_dir: Path) -> dict | None:
+    """Load data/bytewars-snippets/index.json (header plus `index`), or None if it is missing or unreadable."""
+    index_file = _get_shipped_source_index_file(base_dir)
+    if not index_file.exists():
+        print(f"Shipped source index not found: {index_file}", file=sys.stderr)
+        return None
+    try:
+        data = json.loads(index_file.read_text(encoding="utf-8"))
+    except Exception as e:
+        print(f"Failed to load shipped source index {index_file}: {e}", file=sys.stderr)
+        return None
+    if not isinstance(data.get("index"), dict):
+        print(f"Shipped source index has no 'index' object: {index_file}", file=sys.stderr)
+        return None
+    return data
+
+
+def read_shipped_source_file(base_dir: Path, shipped_index: dict | None, rel_path: str) -> str:
+    """Read a file listed in the shipped source index. Rejects unlisted, absolute, and escaping paths."""
+    files = ((shipped_index or {}).get("index") or {}).get("files") or {}
+    if rel_path not in files:
+        raise ValueError(f"Source file not found: {rel_path}")
+
+    pure = PurePosixPath(rel_path)
+    if pure.is_absolute() or "\\" in rel_path or ":" in rel_path or any(p in ("", ".", "..") for p in pure.parts):
+        raise ValueError(f"Invalid source path: {rel_path}")
+
+    root = _get_shipped_snippets_dir(base_dir).resolve()
+    target = root.joinpath(*pure.parts).resolve()
+    if not target.is_relative_to(root):
+        raise ValueError(f"Invalid source path: {rel_path}")
+    return target.read_text(encoding="utf-8", errors="replace")
 
 
 def search_source_files(source_index: dict, query: str) -> list:

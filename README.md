@@ -6,15 +6,15 @@ An MCP (Model Context Protocol) server that provides access to AccelByte's Unrea
 
 This MCP server indexes and provides access to:
 - **Symbols**: Classes, structs, functions, enums, and other symbols from both the Unreal SDK and OSS SDK documentation
-- **Source Code**: Indexed source files from the AccelByte Unreal SDK repository
-- **Code Snippets**: Tutorial code snippets extracted from the SDK repository
+- **Source Code**: Source files from the Byte Wars tutorial modules
+- **Code Snippets**: Tutorial code snippets from the same Byte Wars files
 
-The server uses a cache-based approach for fast startup times. The symbol and snippet caches ship with the server in `data/cache/`, so these tools work without a build step. The source index does not ship. To build it, see [Cache Generation](#cache-generation).
+The server uses a cache-based approach for fast startup times. The symbol caches, the snippet cache, and the source index ship with the server, so these tools and resources work without a build step. See [Cache Generation](#cache-generation).
 
 ## Prerequisites
 
 - **Python** 3.10 or later
-- **Git** (for cloning the SDK repository during cache generation)
+- **Git** (only for cache generation)
 - **XML Documentation Files**: Doxygen XML files for both Unreal SDK and OSS SDK should be placed in:
   - `data/unreal-sdk/` - Unreal SDK XML files
   - `data/oss-sdk/` - OSS SDK XML files
@@ -40,7 +40,7 @@ pip install -r requirements.txt
 
 ## Cache Generation
 
-The repository includes the symbol and snippet caches. Run cache generation to build the source index, or to rebuild the other caches after you change the files in `data/unreal-sdk/`, `data/oss-sdk/`, or `data/bytewars-snippets/`.
+The repository includes all caches. Run cache generation only after you change the files in `data/unreal-sdk/`, `data/oss-sdk/`, or `data/bytewars-snippets/`.
 
 ### Generate All Caches
 
@@ -48,29 +48,55 @@ The repository includes the symbol and snippet caches. Run cache generation to b
 python generate_cache.py
 ```
 
-This script will:
-1. **Parse XML Documentation**: Extract symbols from Doxygen XML files for both Unreal SDK and OSS SDK
-2. **Index Source Files**: Clone the AccelByte Unreal SDK repository (if needed) and index source code files
-3. **Index Code Snippets**: Extract and index code snippets from tutorial modules
+This script does these steps:
+1. **Parse XML Documentation**: Extract symbols from the Doxygen XML files for the Unreal SDK and the OSS SDK.
+2. **Index the shipped Byte Wars files**: Write `data/bytewars-snippets/index.json`.
+3. **Index a local Byte Wars clone** (optional): Clone the latest `tutorialmodules` branch of [accelbyte-unreal-bytewars-game](https://github.com/AccelByte/accelbyte-unreal-bytewars-game) and index it. Use `--skip-clone` to skip this step.
+4. **Index Code Snippets**: Extract the code snippets from `data/bytewars-snippets/`.
 
-### Cache Files Generated
+Options:
+- `--bytewars-repo <path>` and `--bytewars-ref <tag>`: Read the Byte Wars commit, the plugin versions, and the changed files from a local Byte Wars checkout. Use the tag that `data/bytewars-snippets/` came from. Without these options, the script keeps the values that are in the current `index.json`.
+- `--skip-clone`: Do not clone Byte Wars. Step 3 needs network access.
 
-The following cache files are written to the `data/cache/` directory. The repository includes them.
+### Cache Files
 
-- `unreal-sdk-symbols.json` - Parsed symbols from Unreal SDK XML
-- `oss-sdk-symbols.json` - Parsed symbols from OSS SDK XML
-- `bytewars-snippets.json` - Index of code snippets from tutorial modules
+The repository includes these files:
 
-The source index (`source-index.json`, an index of source code files, classes, and methods) is written to a `.cache/` directory outside the repository. The repository does not include it.
+- `data/cache/unreal-sdk-symbols.json`: Symbols from the Unreal SDK XML
+- `data/cache/oss-sdk-symbols.json`: Symbols from the OSS SDK XML
+- `data/cache/bytewars-snippets.json`: Code snippets from the Byte Wars tutorial modules
+- `data/bytewars-snippets/index.json`: The source index. It lists the Byte Wars source files, classes, and methods, and records the Byte Wars version (see [Byte Wars Examples](#byte-wars-examples)).
+
+Step 3 writes a second source index, `source-index.json`, to a `.cache/` directory outside the repository. The repository does not include it. If this file is present, the server uses it for the `source://` resources instead of the shipped index.
+
+### Byte Wars Examples
+
+The source files and snippets come from a copy of the Byte Wars tutorial modules in `data/bytewars-snippets/`. The `index.json` file records the source of the copy:
+
+| Field | Value |
+|---|---|
+| Byte Wars tag | `2.19.3` (commit `fa91e788869a896df1159d4aa8d5c2edc4e9630e`) |
+| AccelByte Unreal SDK | 28.5.0 |
+| AccelByte OSS | 0.13.8 |
+| AccelByte Network Utilities | 5.0.4 |
+
+Two files in the copy are different from Byte Wars `2.19.3`. `Access/AuthEssentials/AuthEssentialsSubsystem.cpp` and `AuthEssentialsSubsystem.h` contain added code that queries the player's achievements after a successful login (`QueryPlayerAchievements`). Byte Wars does not contain this code, and it has no achievements module. The `localChanges` field in `index.json` lists these files.
+
+The server returns the same snippets and source files for every SDK version. `search_snippets` reports the Byte Wars tag and the SDK versions, so you can compare them with the SDK version in your project.
+
+To update the copy to a different Byte Wars tag:
+1. Copy `Source/AccelByteWars/TutorialModules/` from that tag into `data/bytewars-snippets/`.
+2. Run `python generate_cache.py --bytewars-repo <path to Byte Wars> --bytewars-ref <tag> --skip-clone`.
+3. Update the table above.
 
 ### Cache Generation Notes
 
-- Cache generation may take several minutes depending on the size of your XML files and repository
-- The source repository is cloned to `.cache/accelbyte-unreal-sdk-plugin/` if it doesn't exist
-- If cache generation fails, check that:
-  - XML files are present in `data/unreal-sdk/` and `data/oss-sdk/`
-  - You have network access to clone the GitHub repository
-  - You have sufficient disk space
+- Cache generation can take several minutes. The time depends on the size of the XML files.
+- Step 3 clones Byte Wars to `.cache/accelbyte-unreal-bytewars-game/` outside the repository, if the clone does not exist.
+- If cache generation fails, make sure that:
+  - The XML files are in `data/unreal-sdk/` and `data/oss-sdk/`.
+  - You have network access to GitHub, or you use `--skip-clone`.
+  - You have sufficient disk space.
 
 ## Running the Server
 
@@ -196,6 +222,8 @@ Search for code snippets from tutorial modules by query, area, or tags.
   - `function`: Function name
   - `file`: Source file name
   - `description`: Human-readable description
+- `exampleSource`: The Byte Wars tag, commit, plugin versions (`sdkVersions`), and changed files (`localChanges`) of the snippets. See [Byte Wars Examples](#byte-wars-examples).
+- `nextSteps` (only when there are results): A note to compare the snippets' SDK version with the SDK version in your project
 
 **Example:**
 ```json
@@ -380,10 +408,10 @@ The server exposes several types of resources that can be listed and read:
 ### Source File Resources
 
 **URI Format:**
-- `source://{filePath}` - Direct file path (e.g., `source://Source/AccelByteWars/TutorialModules/Access/AuthEssentials/AuthEssentialsSubsystem.cpp`)
+- `source://{filePath}` - File path relative to the Byte Wars tutorial modules folder (e.g., `source://Access/AuthEssentials/AuthEssentialsSubsystem.cpp`)
 - `source://class/{ClassName}` - Class implementation lookup
 
-**Content:** Full source code of the file in C++ format.
+**Content:** Full source code of the file in C++ format. The server reads only the files that the source index lists.
 
 ### Snippet Resources
 
@@ -396,6 +424,7 @@ The server exposes several types of resources that can be listed and read:
 - Tags and uses
 - Associated symbols
 - Full code content
+- `exampleSource`: The Byte Wars tag and plugin versions of the snippet
 
 ## Usage Examples
 
@@ -490,9 +519,8 @@ If you see warnings about missing cache files:
 
 ### Source Index Empty
 
-- Ensure the GitHub repository can be cloned
-- Check network connectivity
-- Verify the repository path in `source_indexer.py` is correct
+- Make sure that `data/bytewars-snippets/index.json` exists. The server logs a warning when it cannot find a source index.
+- If you generated a local source index with `generate_cache.py`, the server uses it instead of `index.json`. To use the shipped index again, delete `source-index.json` from the `.cache/` directory outside the repository.
 
 ## Project Structure
 
@@ -515,6 +543,8 @@ If you see warnings about missing cache files:
     │   ├── unreal-sdk-symbols.json
     │   ├── oss-sdk-symbols.json
     │   └── bytewars-snippets.json
+    ├── bytewars-snippets/ # Byte Wars tutorial module files
+    │   └── index.json     # Source index and Byte Wars version
     └── best-practices.json # Best practices content
 ```
 
