@@ -176,17 +176,35 @@ _CLASS_REGEX = re.compile(
 _METHOD_REGEX = re.compile(
     r"(?:^|\s)([A-Za-z_][A-Za-z0-9_]*)\s*\([^)]*\)(?:\s*const)?\s*\{", re.MULTILINE
 )
+# Comments and string/char literals, matched together so that `//` inside a string is not taken
+# for a comment. Used to blank out comments before looking for classes and methods.
+_COMMENT_OR_LITERAL_REGEX = re.compile(
+    r"//[^\n]*|/\*.*?(?:\*/|\Z)|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'", re.DOTALL
+)
 _INCLUDE_REGEX = re.compile(r'#include\s+[<"]([^>"]+)[>"]')
 _NAMESPACE_REGEX = re.compile(r"namespace\s+([A-Za-z_][A-Za-z0-9_]*)")
 
 _KEYWORD_FILTER = {"if", "for", "while", "switch", "return", "const", "virtual", "static"}
 
 
+def _strip_comments(content: str) -> str:
+    """Blank out // and /* */ comments, keeping string literals and line breaks."""
+
+    def blank(m: re.Match) -> str:
+        text = m.group(0)
+        if not text.startswith("/"):
+            return text
+        return "\n" * text.count("\n") or " "
+
+    return _COMMENT_OR_LITERAL_REGEX.sub(blank, content)
+
+
 def _extract_code_metadata(content: str, filename: str) -> dict:
     metadata = {"classes": [], "methods": [], "includes": [], "namespaces": []}
+    code = _strip_comments(content)
 
     seen_classes: set = set()
-    for m in _CLASS_REGEX.finditer(content):
+    for m in _CLASS_REGEX.finditer(code):
         if m.group(1):
             continue
         cls = m.group(2)
@@ -195,7 +213,7 @@ def _extract_code_metadata(content: str, filename: str) -> dict:
             seen_classes.add(cls)
 
     seen_methods: set = set()
-    for m in _METHOD_REGEX.finditer(content):
+    for m in _METHOD_REGEX.finditer(code):
         method = m.group(1)
         if method and method not in _KEYWORD_FILTER and method not in seen_methods:
             metadata["methods"].append(method)

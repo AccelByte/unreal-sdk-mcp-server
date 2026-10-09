@@ -359,12 +359,21 @@ def test_class_resources_are_listed_once_per_class(shipped_server):
         ("class UForwardDeclared;", []),
         ("template <class T> void Run(T Value) {}", []),
         ("// This class handles login.", []),
+        ("// class UOld : public UObject {", []),
+        ("/*\nclass UOld : public UObject\n{\n*/\nstruct FBar\n{", ["FBar"]),
+        ('FString Url = TEXT("https://example.com"); class UFoo : public UObject {', ["UFoo"]),
         ("void Set(struct FBar* Bar);", []),
         ("void UFoo::Login() {}", []),
     ],
 )
 def test_class_pattern_finds_only_definitions(source_indexer, code, expected):
     assert source_indexer._extract_code_metadata(code, "Foo.h")["classes"] == expected
+
+
+def test_method_pattern_skips_commented_out_code(source_indexer):
+    code = "// void OldLogin() {\n/* void Retired() { } */\nvoid Login()\n{\n}\n"
+
+    assert source_indexer._extract_code_metadata(code, "Foo.cpp")["methods"] == ["Login"]
 
 
 def test_shipped_resource_rejects_unlisted_path(shipped_server):
