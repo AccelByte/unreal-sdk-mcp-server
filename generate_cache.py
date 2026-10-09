@@ -16,7 +16,7 @@ OSS_SDK_DIR = SOURCES_DIR / "oss-sdk"
 CACHE_DIR = BASE_DIR.parent / ".cache"
 
 
-def _parse_args() -> argparse.Namespace:
+def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     arg_parser = argparse.ArgumentParser(description=__doc__)
     arg_parser.add_argument(
         "--bytewars-repo",
@@ -33,13 +33,13 @@ def _parse_args() -> argparse.Namespace:
         action="store_true",
         help="Skip cloning the latest Byte Wars branch into ../.cache for the local source index",
     )
-    args = arg_parser.parse_args()
+    args = arg_parser.parse_args(argv)
     if (args.bytewars_repo is None) != (args.bytewars_ref is None):
         arg_parser.error("--bytewars-repo and --bytewars-ref must be used together")
     return args
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     from parser import generate_symbols_cache
     from source_indexer import (
         generate_shipped_source_index,
@@ -47,7 +47,7 @@ def main() -> None:
         generate_source_index_cache,
     )
 
-    args = _parse_args()
+    args = _parse_args(argv)
 
     print("=== Generating Cache Files ===", file=sys.stderr)
     print(f"Base directory: {BASE_DIR}", file=sys.stderr)
