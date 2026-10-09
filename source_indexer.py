@@ -467,8 +467,10 @@ def _read_bytewars_provenance(bytewars_repo: Path, ref: str, snippets_dir: Path,
 
     changed = []
     for rel_path in files:
+        # Match the upstream blob whether either side was stored with LF or CRLF line endings.
         raw = (snippets_dir / rel_path).read_bytes()
-        if upstream.get(rel_path) not in {_blob_sha(raw), _blob_sha(raw.replace(b"\r\n", b"\n"))}:
+        lf = raw.replace(b"\r\n", b"\n")
+        if upstream.get(rel_path) not in {_blob_sha(raw), _blob_sha(lf), _blob_sha(lf.replace(b"\n", b"\r\n"))}:
             changed.append(rel_path)
 
     return {"commit": commit, "sdkVersions": sdk_versions, "changed": changed}

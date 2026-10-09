@@ -137,24 +137,33 @@ def _make_plugin_repo(path: Path, name: str, version: str) -> str:
     return _git(path, "rev-parse", "HEAD")
 
 
+def _make_bytewars_repo(source_indexer, path: Path, files: dict) -> str:
+    """Create a Byte Wars-like repo tagged 9.9.9 with `files` (relative path -> bytes) as TutorialModules."""
+    path.mkdir()
+    _git(path, "init", "-q")
+    _git(path, "config", "core.autocrlf", "false")
+    modules_dir = path / "Source" / "AccelByteWars" / "TutorialModules"
+    for rel_path, content in files.items():
+        (modules_dir / rel_path).parent.mkdir(parents=True, exist_ok=True)
+        (modules_dir / rel_path).write_bytes(content)
+    _git(path, "add", ".")
+    for key, submodule in source_indexer._PLUGIN_SUBMODULES.items():
+        sha = _make_plugin_repo(path / submodule, Path(submodule).name, f"{key}-1.0")
+        _git(path, "update-index", "--add", "--cacheinfo", f"160000,{sha},{submodule}")
+    _git(path, "commit", "-q", "-m", "tag me")
+    _git(path, "tag", "9.9.9")
+    return _git(path, "rev-parse", "HEAD")
+
+
 def test_generate_with_repo_reads_commit_versions_and_local_changes(source_indexer, tmp_path):
     base_dir = tmp_path / "server"
     snippets_dir = _write_fake_snippets(base_dir)
 
     bytewars = tmp_path / "bytewars"
-    bytewars.mkdir()
-    _git(bytewars, "init", "-q")
-    modules_dir = bytewars / "Source" / "AccelByteWars" / "TutorialModules" / "Access" / "Foo"
-    modules_dir.mkdir(parents=True)
-    (modules_dir / "FooSubsystem.h").write_bytes((snippets_dir / "Access/Foo/FooSubsystem.h").read_bytes())
-    (modules_dir / "FooSubsystem.cpp").write_text("// upstream version\n", encoding="utf-8")
-    _git(bytewars, "add", ".")
-    for key, submodule in source_indexer._PLUGIN_SUBMODULES.items():
-        sha = _make_plugin_repo(bytewars / submodule, Path(submodule).name, f"{key}-1.0")
-        _git(bytewars, "update-index", "--add", "--cacheinfo", f"160000,{sha},{submodule}")
-    _git(bytewars, "commit", "-q", "-m", "tag me")
-    _git(bytewars, "tag", "9.9.9")
-    commit = _git(bytewars, "rev-parse", "HEAD")
+    commit = _make_bytewars_repo(source_indexer, bytewars, {
+        "Access/Foo/FooSubsystem.h": (snippets_dir / "Access/Foo/FooSubsystem.h").read_bytes(),
+        "Access/Foo/FooSubsystem.cpp": b"// upstream version\n",
+    })
 
     data = source_indexer.generate_shipped_source_index(base_dir, bytewars, "9.9.9")
 
@@ -167,6 +176,23 @@ def test_generate_with_repo_reads_commit_versions_and_local_changes(source_index
     }
     assert [c["path"] for c in data["localChanges"]] == ["Access/Foo/FooSubsystem.cpp"]
     assert json.loads((snippets_dir / "index.json").read_text(encoding="utf-8"))["commit"] == commit
+
+
+@pytest.mark.parametrize("local_eol, upstream_eol", [(b"\n", b"\r\n"), (b"\r\n", b"\n")])
+def test_generate_with_repo_ignores_line_ending_differences(source_indexer, tmp_path, local_eol, upstream_eol):
+    base_dir = tmp_path / "server"
+    snippets_dir = _write_fake_snippets(base_dir)
+    files = {}
+    for rel_path in ("Access/Foo/FooSubsystem.h", "Access/Foo/FooSubsystem.cpp"):
+        lf = (snippets_dir / rel_path).read_bytes().replace(b"\r\n", b"\n")
+        (snippets_dir / rel_path).write_bytes(lf.replace(b"\n", local_eol))
+        files[rel_path] = lf.replace(b"\n", upstream_eol)
+    bytewars = tmp_path / "bytewars"
+    _make_bytewars_repo(source_indexer, bytewars, files)
+
+    data = source_indexer.generate_shipped_source_index(base_dir, bytewars, "9.9.9")
+
+    assert data["localChanges"] == []
 
 
 # ---------------------------------------------------------------------------
