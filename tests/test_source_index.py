@@ -99,6 +99,19 @@ def test_build_uses_posix_paths_without_contents(source_indexer, tmp_path):
     assert str(tmp_path) not in json.dumps(index)
 
 
+def test_build_does_not_index_scoped_enums_as_classes(source_indexer, tmp_path):
+    snippets_dir = _write_fake_snippets(tmp_path)
+    module_dir = snippets_dir / "Access" / "Foo"
+    (module_dir / "FooModels.h").write_text("UENUM()\nenum class EFooState : uint8\n{\n\tIdle\n};\n", encoding="utf-8")
+    (module_dir / "FooWidget.cpp").write_text(
+        "void UFooWidget::Refresh()\n{\n\tSetState(EFooState::Idle);\n}\n", encoding="utf-8"
+    )
+
+    index = source_indexer.build_shipped_source_index(snippets_dir)
+
+    assert "EFooState" not in index["classes"]
+
+
 def test_load_missing_shipped_index_returns_none_and_names_the_path(source_indexer, tmp_path, capsys):
     assert source_indexer.load_shipped_source_index(tmp_path) is None
     assert "index.json" in capsys.readouterr().err
@@ -308,7 +321,9 @@ def test_class_resources_are_listed_once_per_class(shipped_server):
         ("class ACCELBYTEWARS_API UFoo : public UObject\n{", ["UFoo"]),
         ("struct FBar\n{\n};", ["FBar"]),
         ("class UFoo final : public UObject {", ["UFoo"]),
-        ("enum class EState : uint8\n{", ["EState"]),
+        ("enum class EState : uint8\n{", []),
+        ("UENUM()\nenum struct EMode\n{", []),
+        ("enum class EState : uint8 { A };\nstruct FBar\n{", ["FBar"]),
         ("class UForwardDeclared;", []),
         ("template <class T> void Run(T Value) {}", []),
         ("// This class handles login.", []),

@@ -168,9 +168,10 @@ def _is_source_index_cache_valid(base_dir: Path) -> bool:
 
 # A class or struct definition: skips an export macro (e.g. ACCELBYTEWARS_API) before the name and
 # needs a base-class list or a body after it, so forward declarations, template parameters, and
-# comments do not count as classes.
+# comments do not count as classes. A scoped enum (`enum class` / `enum struct`) is matched as a
+# whole so that its name is not taken for a class.
 _CLASS_REGEX = re.compile(
-    r"\b(?:class|struct)\s+(?:[A-Z][A-Z0-9_]*_API\s+)?([A-Za-z_]\w*)(?:\s+final)?\s*(?::(?!:)|\{)"
+    r"\b(enum\s+)?(?:class|struct)\s+(?:[A-Z][A-Z0-9_]*_API\s+)?([A-Za-z_]\w*)(?:\s+final)?\s*(?::(?!:)|\{)"
 )
 _METHOD_REGEX = re.compile(
     r"(?:^|\s)([A-Za-z_][A-Za-z0-9_]*)\s*\([^)]*\)(?:\s*const)?\s*\{", re.MULTILINE
@@ -186,7 +187,9 @@ def _extract_code_metadata(content: str, filename: str) -> dict:
 
     seen_classes: set = set()
     for m in _CLASS_REGEX.finditer(content):
-        cls = m.group(1)
+        if m.group(1):
+            continue
+        cls = m.group(2)
         if cls and cls not in seen_classes:
             metadata["classes"].append(cls)
             seen_classes.add(cls)
