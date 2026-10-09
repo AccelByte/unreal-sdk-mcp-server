@@ -1724,7 +1724,8 @@ async def call_tool(name: str, arguments: dict) -> list[types.TextContent]:
 async def _start_stdio_server() -> None:
     async with stdio_server() as (read_stream, write_stream):
         options = server.create_initialization_options()
-        # Server(version=...) exists only from mcp 1.2.0; setting the option works in every 1.x.
+        # Set on the options rather than via Server(version=...) so it works the same across
+        # the whole pinned 1.x range, without depending on when that kwarg was added.
         options.server_version = __version__
         await server.run(read_stream, write_stream, options)
     print("MCP server running on stdio transport", file=sys.stderr)
