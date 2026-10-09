@@ -424,6 +424,20 @@ def test_snippet_resource_reports_the_example_source(shipped_server, monkeypatch
 # The shipped index in this repository
 # ---------------------------------------------------------------------------
 
+def test_shipped_index_is_up_to_date(source_indexer):
+    data = json.loads((SHIPPED_SNIPPETS_DIR / "index.json").read_text(encoding="utf-8"))
+
+    rebuilt = source_indexer.build_shipped_source_index(SHIPPED_SNIPPETS_DIR)
+
+    assert rebuilt == data["index"], (
+        "data/bytewars-snippets/index.json is out of date with the files it indexes; "
+        "regenerate it with 'python generate_cache.py --skip-clone'"
+    )
+    assert (data["fileCount"], data["classCount"], data["methodCount"]) == (
+        len(rebuilt["files"]), len(rebuilt["classes"]), len(rebuilt["methods"])
+    )
+
+
 def test_shipped_index_matches_the_shipped_files():
     data = json.loads((SHIPPED_SNIPPETS_DIR / "index.json").read_text(encoding="utf-8"))
     sources = {
