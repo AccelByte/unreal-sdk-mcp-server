@@ -107,8 +107,13 @@ def _select_source_index(clone_cache_dir: Path, shipped: dict | None) -> tuple[d
     try:
         print("Loading source index from cache...", file=sys.stderr)
         return index_source_files(clone_cache_dir, True, True), "clone"
-    except Exception:
-        print(f"No locally generated source index in {clone_cache_dir}", file=sys.stderr)
+    except Exception as e:
+        # Any failure falls back to the shipped index, but say why: a missing cache and a broken one
+        # need different fixes.
+        print(
+            f"No locally generated source index in {clone_cache_dir} ({type(e).__name__}: {e})",
+            file=sys.stderr,
+        )
     if shipped:
         return shipped["index"], "shipped"
     return None, None

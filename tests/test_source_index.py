@@ -291,6 +291,22 @@ def test_select_falls_back_to_the_shipped_index(server_module, source_indexer, t
     assert index is shipped["index"]
 
 
+def test_select_logs_why_the_local_clone_index_was_not_used(
+    server_module, source_indexer, tmp_path, monkeypatch, capsys
+):
+    shipped = _write_shipped_index(source_indexer, tmp_path)
+
+    def broken_index(*args):
+        raise ValueError("cache entry 'files' is not an object")
+
+    monkeypatch.setattr(server_module, "index_source_files", broken_index)
+
+    index, origin = server_module._select_source_index(tmp_path / "clone", shipped)
+
+    assert origin == "shipped"
+    assert "ValueError: cache entry 'files' is not an object" in capsys.readouterr().err
+
+
 def test_select_without_any_index(server_module, tmp_path):
     assert server_module._select_source_index(tmp_path / "missing", None) == (None, None)
 
