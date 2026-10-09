@@ -147,7 +147,7 @@ except Exception as e:
 # MCP server
 # ---------------------------------------------------------------------------
 
-__version__ = "0.1.0"
+__version__ = "0.1.0"  # bump by hand on each release
 
 server = Server("sdk-mcp-server")
 
