@@ -508,6 +508,7 @@ If you see warnings about missing cache files:
 ├── BEST_PRACTICES.md      # Best practices tool documentation
 ├── TRANSPORT.md           # Transport modes documentation
 ├── pyproject.toml         # Package definition for uvx and pip
+├── MANIFEST.in            # Data files included in the package
 └── data/                  # XML documentation, caches, and best practices
     ├── unreal-sdk/        # Unreal SDK XML files
     ├── oss-sdk/           # OSS SDK XML files
