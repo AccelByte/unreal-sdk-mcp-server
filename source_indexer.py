@@ -418,9 +418,13 @@ def build_shipped_source_index(snippets_dir: Path) -> dict:
                 if rel_path not in paths:
                     paths.append(rel_path)
 
-    # Classes are defined in headers; also list the .cpp files that implement their members.
+    # Classes are defined in headers; also list the .cpp files that implement their members. Only a
+    # member definition counts: an unindented line such as `void UFoo::Login(` or `UFoo::UFoo(`, not
+    # a use such as `UFoo::StaticClass()` inside a function body.
     for class_name, paths in source_index["classes"].items():
-        member_pattern = re.compile(rf"\b{re.escape(class_name)}::")
+        member_pattern = re.compile(
+            rf"^(?![\s#/])[^;{{}}()=\n]*\b{re.escape(class_name)}::~?\w+\s*\(", re.MULTILINE
+        )
         for rel_path, content in implementation_contents.items():
             if rel_path not in paths and member_pattern.search(content):
                 paths.append(rel_path)

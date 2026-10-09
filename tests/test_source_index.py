@@ -112,6 +112,22 @@ def test_build_does_not_index_scoped_enums_as_classes(source_indexer, tmp_path):
     assert "EFooState" not in index["classes"]
 
 
+def test_build_lists_only_cpp_files_that_define_members(source_indexer, tmp_path):
+    snippets_dir = _write_fake_snippets(tmp_path)
+    module_dir = snippets_dir / "Access" / "Foo"
+    (module_dir / "FooWidget.cpp").write_text(
+        "UFooWidget::UFooWidget()\n{\n}\n\n"
+        "void UFooWidget::Refresh()\n{\n"
+        "\tUClass* Class = UFooSubsystem::StaticClass();\n"
+        "\tif (UFooSubsystem::OnLogin.IsBound())\n\t{\n\t}\n}\n",
+        encoding="utf-8",
+    )
+
+    index = source_indexer.build_shipped_source_index(snippets_dir)
+
+    assert index["classes"]["UFooSubsystem"] == ["Access/Foo/FooSubsystem.h", "Access/Foo/FooSubsystem.cpp"]
+
+
 def test_load_missing_shipped_index_returns_none_and_names_the_path(source_indexer, tmp_path, capsys):
     assert source_indexer.load_shipped_source_index(tmp_path) is None
     assert "index.json" in capsys.readouterr().err
