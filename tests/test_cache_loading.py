@@ -138,3 +138,26 @@ def test_load_only_without_snippet_cache_returns_empty_and_names_the_path(source
     assert index == {"snippets": {}, "byTag": {}, "byArea": {}}
     cache_file = source_indexer._get_snippet_cache_file(tmp_path)
     assert str(cache_file) in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("content", ["", "{not json"])
+def test_load_only_with_corrupt_symbols_cache_returns_empty(parser_module, tmp_path, content):
+    cache_file = parser_module._get_symbols_cache_file(tmp_path, "unreal-sdk")
+    cache_file.parent.mkdir(parents=True)
+    cache_file.write_text(content, encoding="utf-8")
+    xml_dir = tmp_path / "data" / "unreal-sdk"
+
+    symbols = parser_module.load_symbols(xml_dir, "unreal-sdk", tmp_path, True, True)
+
+    assert symbols == {}
+
+
+@pytest.mark.parametrize("content", ["", "{not json"])
+def test_load_only_with_corrupt_snippet_cache_returns_empty(source_indexer, tmp_path, content):
+    cache_file = source_indexer._get_snippet_cache_file(tmp_path)
+    cache_file.parent.mkdir(parents=True)
+    cache_file.write_text(content, encoding="utf-8")
+
+    index = source_indexer.index_snippets(tmp_path, True, True)
+
+    assert index == {"snippets": {}, "byTag": {}, "byArea": {}}
