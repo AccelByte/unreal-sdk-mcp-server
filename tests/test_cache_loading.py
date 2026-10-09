@@ -120,3 +120,21 @@ def test_snippet_check_reports_the_newer_source_file(source_indexer, tmp_path, c
     err = capsys.readouterr().err
     assert "stale" in err
     assert str(src_file) in err
+
+
+def test_load_only_uses_snippet_cache_without_snippets_folder(source_indexer, tmp_path):
+    source_indexer._save_snippet_index(tmp_path, SNIPPET_INDEX)
+
+    index = source_indexer.index_snippets(tmp_path, True, True)
+
+    assert index == SNIPPET_INDEX
+
+
+def test_load_only_without_snippet_cache_returns_empty_and_names_the_path(source_indexer, tmp_path, capsys):
+    (tmp_path / "data" / "bytewars-snippets").mkdir(parents=True)
+
+    index = source_indexer.index_snippets(tmp_path, True, True)
+
+    assert index == {"snippets": {}, "byTag": {}, "byArea": {}}
+    cache_file = source_indexer._get_snippet_cache_file(tmp_path)
+    assert str(cache_file) in capsys.readouterr().err
