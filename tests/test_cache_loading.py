@@ -161,3 +161,55 @@ def test_load_only_with_corrupt_snippet_cache_returns_empty(source_indexer, tmp_
     index = source_indexer.index_snippets(tmp_path, True, True)
 
     assert index == {"snippets": {}, "byTag": {}, "byArea": {}}
+
+
+def _touch_older_than(path: Path, reference: Path) -> None:
+    older = reference.stat().st_mtime - 60
+    os.utime(path, (older, older))
+
+
+def test_without_load_only_rebuilds_stale_symbols_cache(parser_module, tmp_path):
+    parser_module.save_symbols_cache(tmp_path, "unreal-sdk", SYMBOLS)
+    xml_dir = tmp_path / "data" / "unreal-sdk"
+    xml_file = _write_xml_newer_than_cache(parser_module, tmp_path, xml_dir)
+    xml_file.write_text(
+        '<doxygen><compounddef kind="class"><compoundname>BarClass</compoundname></compounddef></doxygen>',
+        encoding="utf-8",
+    )
+    _touch_newer_than(xml_file, parser_module._get_symbols_cache_file(tmp_path, "unreal-sdk"))
+
+    symbols = parser_module.load_symbols(xml_dir, "unreal-sdk", tmp_path, True, False)
+
+    assert set(symbols) == {"BarClass@cpp"}
+    assert parser_module.load_symbols_cache(tmp_path, "unreal-sdk") == symbols
+
+
+def test_without_load_only_uses_fresh_symbols_cache(parser_module, tmp_path):
+    parser_module.save_symbols_cache(tmp_path, "unreal-sdk", SYMBOLS)
+    xml_dir = tmp_path / "data" / "unreal-sdk"
+    xml_file = _write_xml_newer_than_cache(parser_module, tmp_path, xml_dir)
+    _touch_older_than(xml_file, parser_module._get_symbols_cache_file(tmp_path, "unreal-sdk"))
+
+    symbols = parser_module.load_symbols(xml_dir, "unreal-sdk", tmp_path, True, False)
+
+    assert symbols == SYMBOLS
+
+
+def test_without_load_only_rebuilds_stale_snippet_cache(source_indexer, tmp_path):
+    source_indexer._save_snippet_index(tmp_path, SNIPPET_INDEX)
+    _write_snippet_source_newer_than_cache(source_indexer, tmp_path)
+
+    index = source_indexer.index_snippets(tmp_path, True, False)
+
+    assert "s1" not in index["snippets"]
+    assert source_indexer._load_snippet_index(tmp_path) == index
+
+
+def test_without_load_only_uses_fresh_snippet_cache(source_indexer, tmp_path):
+    source_indexer._save_snippet_index(tmp_path, SNIPPET_INDEX)
+    src_file = _write_snippet_source_newer_than_cache(source_indexer, tmp_path)
+    _touch_older_than(src_file, source_indexer._get_snippet_cache_file(tmp_path))
+
+    index = source_indexer.index_snippets(tmp_path, True, False)
+
+    assert index == SNIPPET_INDEX
