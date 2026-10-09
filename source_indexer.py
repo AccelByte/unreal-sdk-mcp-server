@@ -438,7 +438,9 @@ def _git(repo: Path, *args: str) -> bytes:
 
 
 def _blob_sha(data: bytes) -> str:
-    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+    # Git's blob object ID, which git defines as SHA-1; used to compare files, not for security.
+    # nosemgrep
+    return hashlib.sha1(b"blob %d\0" % len(data) + data, usedforsecurity=False).hexdigest()
 
 
 def _read_bytewars_provenance(bytewars_repo: Path, ref: str, snippets_dir: Path, files: dict) -> dict:
