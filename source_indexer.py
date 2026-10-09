@@ -838,13 +838,8 @@ def index_snippets(base_dir: Path, use_cache: bool = True, load_only: bool = Fal
         file=sys.stderr,
     )
 
-    snippets_dir = base_dir / "data" / "bytewars-snippets"
-    if not snippets_dir.exists():
-        print(f"Snippets directory not found: {snippets_dir}", file=sys.stderr)
-        return {"snippets": {}, "byTag": {}, "byArea": {}}
-
-    # With load_only the cache is shipped read-only and the sources may be checked out
-    # after it, so any cache that exists is used as is.
+    # With load_only the cache is shipped read-only and the sources may be absent or
+    # checked out after it, so any cache that exists is used as is.
     if use_cache and (load_only or _is_snippet_cache_valid(base_dir)):
         cached = _load_snippet_index(base_dir)
         if cached:
@@ -857,6 +852,11 @@ def index_snippets(base_dir: Path, use_cache: bool = True, load_only: bool = Fal
             "returning empty index",
             file=sys.stderr,
         )
+        return {"snippets": {}, "byTag": {}, "byArea": {}}
+
+    snippets_dir = base_dir / "data" / "bytewars-snippets"
+    if not snippets_dir.exists():
+        print(f"Snippets directory not found: {snippets_dir}", file=sys.stderr)
         return {"snippets": {}, "byTag": {}, "byArea": {}}
 
     if use_cache:
