@@ -49,6 +49,15 @@ def test_list_tools_includes_accelbyte_ui_tools():
     }.issubset(tool_names)
 
 
+def test_initialization_options_report_server_version():
+    server_module = _load_server_module()
+
+    options = server_module._build_initialization_options()
+
+    assert options.server_name == "sdk-mcp-server"
+    assert options.server_version == server_module.__version__
+
+
 def test_list_tools_includes_live_coding_compile_tool():
     server_module = _load_server_module()
 
