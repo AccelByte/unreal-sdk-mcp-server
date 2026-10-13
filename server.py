@@ -152,6 +152,11 @@ def _read_source_file(file_path: str) -> str:
     return read_shipped_source_file(BASE_DIR, shipped_source_index, file_path)
 
 
+def _impl_file_for_class(file_paths: list[str]) -> str:
+    """File a source://class/ resource serves: the first .cpp, or the first file if there is none."""
+    return next((f for f in file_paths if f.endswith(".cpp")), file_paths[0])
+
+
 def _example_source_info() -> dict | None:
     """Byte Wars tag and plugin versions the shipped snippets come from, or None if unknown."""
     if not shipped_source_index or not shipped_source_index.get("bytewarsTag"):
@@ -224,7 +229,7 @@ async def list_resources() -> list[types.Resource]:
         for class_name, file_paths in source_index.get("classes", {}).items():
             if not file_paths:
                 continue
-            impl_file = next((f for f in file_paths if f.endswith(".cpp")), file_paths[0])
+            impl_file = _impl_file_for_class(file_paths)
             resources.append(
                 types.Resource(
                     uri=AnyUrl(f"source://class/{class_name}"),
@@ -359,7 +364,7 @@ async def read_resource(uri: AnyUrl) -> str:
             files = source_index.get("classes", {}).get(class_name) or []
             if not files:
                 raise ValueError(f"No source files found for class: {class_name}")
-            impl_file = next((f for f in files if f.endswith(".cpp")), files[0])
+            impl_file = _impl_file_for_class(files)
             return (
                 f"// Source file: {impl_file}\n"
                 f"\n"
