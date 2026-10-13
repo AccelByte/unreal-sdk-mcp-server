@@ -182,17 +182,21 @@ def _git(repo: Path, *args: str) -> str:
     ).stdout.strip()
 
 
-def _make_plugin_repo(path: Path, name: str, version: str) -> str:
+def _make_plugin_repo(path: Path, name: str, version: str | None) -> str:
     path.mkdir(parents=True)
     _git(path, "init", "-q")
-    (path / f"{name}.uplugin").write_text(json.dumps({"VersionName": version}), encoding="utf-8")
+    descriptor = {"VersionName": version} if version else {}
+    (path / f"{name}.uplugin").write_text(json.dumps(descriptor), encoding="utf-8")
     _git(path, "add", ".")
     _git(path, "commit", "-q", "-m", "plugin")
     return _git(path, "rev-parse", "HEAD")
 
 
-def _make_bytewars_repo(source_indexer, path: Path, files: dict) -> str:
-    """Create a Byte Wars-like repo tagged 9.9.9 with `files` (relative path -> bytes) as TutorialModules."""
+def _make_bytewars_repo(source_indexer, path: Path, files: dict, without_version: str | None = None) -> str:
+    """Create a Byte Wars-like repo tagged 9.9.9 with `files` (relative path -> bytes) as TutorialModules.
+
+    The plugin named by `without_version` gets a .uplugin with no VersionName.
+    """
     path.mkdir()
     _git(path, "init", "-q")
     _git(path, "config", "core.autocrlf", "false")
@@ -202,7 +206,8 @@ def _make_bytewars_repo(source_indexer, path: Path, files: dict) -> str:
         (modules_dir / rel_path).write_bytes(content)
     _git(path, "add", ".")
     for key, submodule in source_indexer._PLUGIN_SUBMODULES.items():
-        sha = _make_plugin_repo(path / submodule, Path(submodule).name, f"{key}-1.0")
+        version = None if key == without_version else f"{key}-1.0"
+        sha = _make_plugin_repo(path / submodule, Path(submodule).name, version)
         _git(path, "update-index", "--add", "--cacheinfo", f"160000,{sha},{submodule}")
     _git(path, "commit", "-q", "-m", "tag me")
     _git(path, "tag", "9.9.9")
@@ -230,6 +235,19 @@ def test_generate_with_repo_reads_commit_versions_and_local_changes(source_index
     }
     assert [c["path"] for c in data["localChanges"]] == ["Access/Foo/FooSubsystem.cpp"]
     assert json.loads((snippets_dir / "index.json").read_text(encoding="utf-8"))["commit"] == commit
+
+
+@pytest.mark.parametrize("plugin", ["unrealSdk", "oss", "networkUtilities"])
+def test_generate_with_repo_fails_when_a_plugin_has_no_version(source_indexer, tmp_path, plugin):
+    base_dir = tmp_path / "server"
+    snippets_dir = _write_fake_snippets(base_dir)
+    bytewars = tmp_path / "bytewars"
+    _make_bytewars_repo(source_indexer, bytewars, {"Access/Foo/FooSubsystem.h": b"// upstream\n"}, plugin)
+
+    with pytest.raises(RuntimeError, match="VersionName"):
+        source_indexer.generate_shipped_source_index(base_dir, bytewars, "9.9.9")
+
+    assert not (snippets_dir / "index.json").exists()
 
 
 @pytest.mark.parametrize("local_eol, upstream_eol", [(b"\n", b"\r\n"), (b"\r\n", b"\n")])

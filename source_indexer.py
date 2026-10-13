@@ -483,7 +483,9 @@ def _read_bytewars_provenance(bytewars_repo: Path, ref: str, snippets_dir: Path,
         if not uplugin:
             raise RuntimeError(f"No .uplugin in {submodule} at {entry[2]}")
         descriptor = json.loads(_git(submodule_repo, "show", f"{entry[2]}:{uplugin}").decode("utf-8-sig"))
-        sdk_versions[key] = descriptor.get("VersionName")
+        if not descriptor.get("VersionName"):
+            raise RuntimeError(f"No VersionName in {submodule}/{uplugin} at {ref}")
+        sdk_versions[key] = descriptor["VersionName"]
 
     upstream: dict = {}
     for line in _git(bytewars_repo, "ls-tree", "-r", ref, "--", BYTEWARS_SOURCE_PREFIX).decode().splitlines():
