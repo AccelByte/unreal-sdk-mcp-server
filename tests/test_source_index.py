@@ -145,6 +145,18 @@ def test_generate_without_repo_keeps_the_existing_header(source_indexer, tmp_pat
     assert data["fileCount"] == 2
 
 
+def test_generate_keeps_the_timestamp_when_nothing_changed(source_indexer, tmp_path):
+    _write_shipped_index(source_indexer, tmp_path)
+    first = source_indexer.generate_shipped_source_index(tmp_path)
+
+    assert source_indexer.generate_shipped_source_index(tmp_path)["generatedAt"] == first["generatedAt"]
+
+    (tmp_path / "data" / "bytewars-snippets" / "Access" / "Foo" / "Bar.h").write_text(
+        "class UBar : public UObject {};\n", encoding="utf-8"
+    )
+    assert source_indexer.generate_shipped_source_index(tmp_path)["generatedAt"] != first["generatedAt"]
+
+
 @pytest.mark.parametrize("existing", [None, {"bytewarsTag": None}])
 def test_generate_without_repo_fails_when_there_is_no_header_to_keep(source_indexer, tmp_path, existing):
     snippets_dir = _write_fake_snippets(tmp_path)

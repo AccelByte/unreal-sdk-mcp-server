@@ -553,6 +553,9 @@ def generate_shipped_source_index(
         "methodCount": len(source_index["methods"]),
         "index": source_index,
     }
+    # Keep the previous timestamp when nothing else changed, so a no-op rerun leaves index.json untouched.
+    if previous.get("generatedAt") and {**data, "generatedAt": previous["generatedAt"]} == previous:
+        data["generatedAt"] = previous["generatedAt"]
     index_file = _get_shipped_source_index_file(base_dir)
     index_file.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Shipped source index saved to: {index_file}", file=sys.stderr)
