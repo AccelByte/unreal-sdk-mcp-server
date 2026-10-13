@@ -1,4 +1,5 @@
 import asyncio
+import importlib.metadata
 import importlib.util
 import json
 from pathlib import Path
@@ -47,6 +48,17 @@ def test_list_tools_includes_accelbyte_ui_tools():
         "accelbyte_ui_patch",
         "select_ags_recipe",
     }.issubset(tool_names)
+
+
+def test_initialization_options_report_server_version():
+    server_module = _load_server_module()
+
+    options = server_module._build_initialization_options()
+
+    assert options.server_name == "sdk-mcp-server"
+    assert options.server_version == server_module.__version__
+    # The original bug: the mcp package's own version was reported instead.
+    assert options.server_version != importlib.metadata.version("mcp")
 
 
 def test_list_tools_includes_live_coding_compile_tool():
