@@ -842,7 +842,7 @@ def index_snippets(base_dir: Path, use_cache: bool = True, load_only: bool = Fal
     # checked out after it, so any cache that exists is used as is.
     if use_cache and (load_only or _is_snippet_cache_valid(base_dir)):
         cached = _load_snippet_index(base_dir)
-        if cached:
+        if cached is not None:
             print("Using cached snippet index", file=sys.stderr)
             return cached
 

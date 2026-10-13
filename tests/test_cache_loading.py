@@ -163,6 +163,29 @@ def test_load_only_with_corrupt_snippet_cache_returns_empty(source_indexer, tmp_
     assert index == {"snippets": {}, "byTag": {}, "byArea": {}}
 
 
+def test_load_only_uses_empty_symbols_cache(parser_module, tmp_path, capsys):
+    parser_module.save_symbols_cache(tmp_path, "unreal-sdk", {})
+    xml_dir = tmp_path / "data" / "unreal-sdk"
+
+    symbols = parser_module.load_symbols(xml_dir, "unreal-sdk", tmp_path, True, True)
+
+    assert symbols == {}
+    err = capsys.readouterr().err
+    assert "Using cached symbols" in err
+    assert "No usable symbols cache" not in err
+
+
+def test_load_only_uses_empty_snippet_cache(source_indexer, tmp_path, capsys):
+    source_indexer._save_snippet_index(tmp_path, {})
+
+    index = source_indexer.index_snippets(tmp_path, True, True)
+
+    assert index == {}
+    err = capsys.readouterr().err
+    assert "Using cached snippet index" in err
+    assert "No usable snippet cache" not in err
+
+
 def _touch_older_than(path: Path, reference: Path) -> None:
     older = reference.stat().st_mtime - 60
     os.utime(path, (older, older))

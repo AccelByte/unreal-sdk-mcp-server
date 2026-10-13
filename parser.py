@@ -204,7 +204,7 @@ def load_symbols(
         and (load_only or is_symbols_cache_valid(base_dir, sdk_name, xml_dir))
     ):
         cached = load_symbols_cache(base_dir, sdk_name)
-        if cached:
+        if cached is not None:
             print(f"Using cached symbols for {sdk_name}", file=sys.stderr)
             return cached
 
