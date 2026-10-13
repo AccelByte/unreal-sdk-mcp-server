@@ -87,3 +87,26 @@ def test_main_passes_the_bytewars_repo_and_ref_to_the_shipped_index(generate_cac
     generate_cache.main(["--bytewars-repo", "repo", "--bytewars-ref", "2.19.3", "--skip-clone"])
 
     assert ("shipped", (generate_cache.BASE_DIR, Path("repo"), "2.19.3")) in fake_generators
+
+
+@pytest.mark.parametrize(
+    "module, attr, step",
+    [
+        ("parser", "generate_symbols_cache", "symbols"),
+        ("source_indexer", "generate_shipped_source_index", "shipped"),
+        ("source_indexer", "generate_source_index_cache", "clone"),
+        ("source_indexer", "generate_snippet_cache", "snippets"),
+    ],
+)
+def test_main_exits_with_1_when_a_step_fails(generate_cache, fake_generators, monkeypatch, module, attr, step):
+    def fail(*args):
+        fake_generators.append((step, args))
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(sys.modules[module], attr, fail)
+
+    with pytest.raises(SystemExit) as exc_info:
+        generate_cache.main([])
+
+    assert exc_info.value.code == 1
+    assert fake_generators[-1][0] == step
