@@ -145,6 +145,19 @@ def test_generate_without_repo_keeps_the_existing_header(source_indexer, tmp_pat
     assert data["fileCount"] == 2
 
 
+@pytest.mark.parametrize("existing", [None, {"bytewarsTag": None}])
+def test_generate_without_repo_fails_when_there_is_no_header_to_keep(source_indexer, tmp_path, existing):
+    snippets_dir = _write_fake_snippets(tmp_path)
+    if existing is not None:
+        (snippets_dir / "index.json").write_text(json.dumps(existing), encoding="utf-8")
+
+    with pytest.raises(RuntimeError, match="--bytewars-repo"):
+        source_indexer.generate_shipped_source_index(tmp_path)
+
+    if existing is None:
+        assert not (snippets_dir / "index.json").exists()
+
+
 def test_generate_requires_repo_and_ref_together(source_indexer, tmp_path):
     with pytest.raises(ValueError):
         source_indexer.generate_shipped_source_index(tmp_path, bytewars_repo=tmp_path)

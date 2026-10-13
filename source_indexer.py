@@ -507,7 +507,8 @@ def generate_shipped_source_index(
     """Rebuild data/bytewars-snippets/index.json.
 
     With bytewars_repo and ref, the header is read from that Byte Wars checkout. Without them, the
-    existing header (tag, commit, versions, local change notes) is kept and only the maps are rebuilt.
+    existing header (tag, commit, versions, local change notes) is kept and only the maps are rebuilt;
+    if there is no existing header to keep, this raises RuntimeError.
     """
     if (bytewars_repo is None) != (ref is None):
         raise ValueError("Pass both bytewars_repo and ref, or neither")
@@ -533,11 +534,10 @@ def generate_shipped_source_index(
             ],
         }
     else:
-        if not previous:
-            print(
-                "WARNING: No existing source index header; pass --bytewars-repo and --bytewars-ref "
-                "to record the Byte Wars tag and versions.",
-                file=sys.stderr,
+        if not previous.get("bytewarsTag"):
+            raise RuntimeError(
+                "No existing source index header; pass --bytewars-repo and --bytewars-ref "
+                "to record the Byte Wars tag and versions."
             )
         header = {
             key: previous.get(key)
