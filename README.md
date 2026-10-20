@@ -29,6 +29,8 @@ The server uses a cache-based approach for fast startup times. The symbol and sn
 uvx --from git+https://github.com/AccelByte/unreal-sdk-mcp-server@main accelbyte-unreal-sdk-mcp-server
 ```
 
+The GitHub repository `AccelByte/unreal-sdk-mcp-server` is the public mirror of this Bitbucket repository, and the AccelByte AI Plugin installs from it. The `Jenkinsfile.github` job copies `main` to the mirror when it runs with `ACTION=PUSH`, so a change merged here reaches `uvx` users only after that job runs.
+
 ### Run from a clone
 
 1. Clone or download this repository. On Windows, clone with `git -c core.longpaths=true clone`, because some XML file paths are long.
