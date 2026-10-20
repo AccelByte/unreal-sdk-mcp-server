@@ -1,0 +1,5083 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-10-09T10:09:34.388066+00:00",
+  "bytewarsRepo": "https://github.com/AccelByte/accelbyte-unreal-bytewars-game",
+  "bytewarsTag": "2.19.3",
+  "commit": "fa91e788869a896df1159d4aa8d5c2edc4e9630e",
+  "sdkVersions": {
+    "unrealSdk": "28.5.0",
+    "oss": "0.13.8",
+    "networkUtilities": "5.0.4"
+  },
+  "localChanges": [
+    {
+      "path": "Access/AuthEssentials/AuthEssentialsSubsystem.cpp",
+      "note": "Not in Byte Wars: adds QueryPlayerAchievements (with OnQueryAchievementsComplete), called after a successful login to query the player's achievements through the OSS achievements interface. Byte Wars has no achievements module."
+    },
+    {
+      "path": "Access/AuthEssentials/AuthEssentialsSubsystem.h",
+      "note": "Not in Byte Wars: declares QueryPlayerAchievements and OnQueryAchievementsComplete (see AuthEssentialsSubsystem.cpp)."
+    }
+  ],
+  "fileCount": 502,
+  "classCount": 222,
+  "methodCount": 158,
+  "index": {
+    "files": {
+      "Access/AuthEssentials/AuthEssentialsLog.cpp": {
+        "type": "implementation",
+        "lines": 7,
+        "classes": [],
+        "methods": []
+      },
+      "Access/AuthEssentials/AuthEssentialsLog.h": {
+        "type": "header",
+        "lines": 15,
+        "classes": [],
+        "methods": []
+      },
+      "Access/AuthEssentials/AuthEssentialsModels.h": {
+        "type": "header",
+        "lines": 60,
+        "classes": [
+          "UAuthEssentialsModels"
+        ],
+        "methods": [
+          "GetPlatformType"
+        ]
+      },
+      "Access/AuthEssentials/AuthEssentialsSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 293,
+        "classes": [],
+        "methods": []
+      },
+      "Access/AuthEssentials/AuthEssentialsSubsystem.h": {
+        "type": "header",
+        "lines": 75,
+        "classes": [
+          "UAuthEssentialsSubsystem"
+        ],
+        "methods": []
+      },
+      "Access/AuthEssentials/AuthEssentialsSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 57,
+        "classes": [],
+        "methods": []
+      },
+      "Access/AuthEssentials/AuthEssentialsSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 41,
+        "classes": [
+          "UAuthEssentialsSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Access/AuthEssentials/UI/Components/AccelByteWarsPlatformWidget.cpp": {
+        "type": "implementation",
+        "lines": 167,
+        "classes": [],
+        "methods": []
+      },
+      "Access/AuthEssentials/UI/Components/AccelByteWarsPlatformWidget.h": {
+        "type": "header",
+        "lines": 41,
+        "classes": [
+          "UAccelByteWarsPlatformWidget"
+        ],
+        "methods": []
+      },
+      "Access/AuthEssentials/UI/Components/PlatformIconWidgetEntry.cpp": {
+        "type": "implementation",
+        "lines": 32,
+        "classes": [],
+        "methods": []
+      },
+      "Access/AuthEssentials/UI/Components/PlatformIconWidgetEntry.h": {
+        "type": "header",
+        "lines": 49,
+        "classes": [
+          "UPlatformWidgetData",
+          "UPlatformIconWidgetEntry"
+        ],
+        "methods": [
+          "Init",
+          "GetNetId"
+        ]
+      },
+      "Access/AuthEssentials/UI/LoginWidget.cpp": {
+        "type": "implementation",
+        "lines": 210,
+        "classes": [],
+        "methods": []
+      },
+      "Access/AuthEssentials/UI/LoginWidget.h": {
+        "type": "header",
+        "lines": 87,
+        "classes": [
+          "ULoginWidget"
+        ],
+        "methods": []
+      },
+      "Access/AuthEssentials/UI/LoginWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 146,
+        "classes": [],
+        "methods": []
+      },
+      "Access/AuthEssentials/UI/LoginWidget_Starter.h": {
+        "type": "header",
+        "lines": 80,
+        "classes": [
+          "ULoginWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Access/LoginQueue/LoginQueueLog.cpp": {
+        "type": "implementation",
+        "lines": 7,
+        "classes": [],
+        "methods": []
+      },
+      "Access/LoginQueue/LoginQueueLog.h": {
+        "type": "header",
+        "lines": 15,
+        "classes": [],
+        "methods": []
+      },
+      "Access/LoginQueue/LoginQueueModel.h": {
+        "type": "header",
+        "lines": 14,
+        "classes": [],
+        "methods": []
+      },
+      "Access/LoginQueue/LoginQueueSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 138,
+        "classes": [],
+        "methods": []
+      },
+      "Access/LoginQueue/LoginQueueSubsystem.h": {
+        "type": "header",
+        "lines": 57,
+        "classes": [
+          "ULoginQueueSubsystem"
+        ],
+        "methods": []
+      },
+      "Access/LoginQueue/LoginQueueSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 88,
+        "classes": [],
+        "methods": []
+      },
+      "Access/LoginQueue/LoginQueueSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 39,
+        "classes": [
+          "ULoginQueueSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Access/LoginQueue/UI/LoginQueueWidget.cpp": {
+        "type": "implementation",
+        "lines": 126,
+        "classes": [],
+        "methods": []
+      },
+      "Access/LoginQueue/UI/LoginQueueWidget.h": {
+        "type": "header",
+        "lines": 74,
+        "classes": [
+          "ULoginQueueWidget"
+        ],
+        "methods": []
+      },
+      "Access/LoginQueue/UI/LoginQueueWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 46,
+        "classes": [],
+        "methods": []
+      },
+      "Access/LoginQueue/UI/LoginQueueWidget_Starter.h": {
+        "type": "header",
+        "lines": 61,
+        "classes": [
+          "ULoginQueueWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/RegisterUserInGameLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/RegisterUserInGameLog.h": {
+        "type": "header",
+        "lines": 16,
+        "classes": [],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/RegisterUserInGameModels.h": {
+        "type": "header",
+        "lines": 88,
+        "classes": [
+          "FUpgradeAccountData"
+        ],
+        "methods": [
+          "FUpgradeAccountData",
+          "Password",
+          "GetUsername",
+          "GetDisplayName",
+          "GetEmail",
+          "GetPassword",
+          "Reset",
+          "GetUpgradeAccountErrorMessage"
+        ]
+      },
+      "Access/RegisterUserInGame/RegisterUserInGameSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 257,
+        "classes": [],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/RegisterUserInGameSubsystem.h": {
+        "type": "header",
+        "lines": 70,
+        "classes": [
+          "URegisterUserInGameSubsystem"
+        ],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/RegisterUserInGameSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 58,
+        "classes": [],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/RegisterUserInGameSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 38,
+        "classes": [
+          "URegisterUserInGameSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/UI/UpgradeAccountOptionWidget.cpp": {
+        "type": "implementation",
+        "lines": 102,
+        "classes": [],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/UI/UpgradeAccountOptionWidget.h": {
+        "type": "header",
+        "lines": 49,
+        "classes": [
+          "UUpgradeAccountOptionWidget"
+        ],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/UI/UpgradeAccountOptionWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 47,
+        "classes": [],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/UI/UpgradeAccountOptionWidget_Starter.h": {
+        "type": "header",
+        "lines": 46,
+        "classes": [
+          "UUpgradeAccountOptionWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/UI/UpgradeAccountWidget.cpp": {
+        "type": "implementation",
+        "lines": 138,
+        "classes": [],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/UI/UpgradeAccountWidget.h": {
+        "type": "header",
+        "lines": 69,
+        "classes": [
+          "UUpgradeAccountWidget"
+        ],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/UI/UpgradeAccountWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 85,
+        "classes": [],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/UI/UpgradeAccountWidget_Starter.h": {
+        "type": "header",
+        "lines": 67,
+        "classes": [
+          "UUpgradeAccountWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/UI/VerifyAccountWidget.cpp": {
+        "type": "implementation",
+        "lines": 211,
+        "classes": [],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/UI/VerifyAccountWidget.h": {
+        "type": "header",
+        "lines": 80,
+        "classes": [
+          "UVerifyAccountWidget"
+        ],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/UI/VerifyAccountWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 96,
+        "classes": [],
+        "methods": []
+      },
+      "Access/RegisterUserInGame/UI/VerifyAccountWidget_Starter.h": {
+        "type": "header",
+        "lines": 73,
+        "classes": [
+          "UVerifyAccountWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Access/SinglePlatformAuth/UI/SinglePlatformAuthWidget.cpp": {
+        "type": "implementation",
+        "lines": 132,
+        "classes": [],
+        "methods": []
+      },
+      "Access/SinglePlatformAuth/UI/SinglePlatformAuthWidget.h": {
+        "type": "header",
+        "lines": 53,
+        "classes": [
+          "USinglePlatformAuthWidget"
+        ],
+        "methods": []
+      },
+      "Access/SinglePlatformAuth/UI/SinglePlatformAuthWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 98,
+        "classes": [],
+        "methods": []
+      },
+      "Access/SinglePlatformAuth/UI/SinglePlatformAuthWidget_Starter.h": {
+        "type": "header",
+        "lines": 51,
+        "classes": [
+          "USinglePlatformAuthWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/ChallengeEssentialsLog.cpp": {
+        "type": "implementation",
+        "lines": 7,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/ChallengeEssentialsLog.h": {
+        "type": "header",
+        "lines": 16,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/ChallengeEssentialsModels.h": {
+        "type": "header",
+        "lines": 94,
+        "classes": [
+          "UChallengeGoalData",
+          "FChallengeGoalRewardData"
+        ],
+        "methods": [
+          "GetEndTimeDuration"
+        ]
+      },
+      "Engagement/ChallengeEssentials/ChallengeEssentialsSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 427,
+        "classes": [],
+        "methods": [
+          "EvaluateChallengeProgress",
+          "QueryRewardItemsInformation"
+        ]
+      },
+      "Engagement/ChallengeEssentials/ChallengeEssentialsSubsystem.h": {
+        "type": "header",
+        "lines": 92,
+        "classes": [
+          "UChallengeEssentialsSubsystem"
+        ],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/ChallengeEssentialsSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 37,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/ChallengeEssentialsSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 37,
+        "classes": [
+          "UChallengeEssentialsSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/UI/ChallengeGoalRewardWidgetEntry.cpp": {
+        "type": "implementation",
+        "lines": 15,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/UI/ChallengeGoalRewardWidgetEntry.h": {
+        "type": "header",
+        "lines": 36,
+        "classes": [
+          "UChallengeGoalRewardWidgetEntry"
+        ],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/UI/ChallengePeriodWidget.cpp": {
+        "type": "implementation",
+        "lines": 68,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/UI/ChallengePeriodWidget.h": {
+        "type": "header",
+        "lines": 46,
+        "classes": [
+          "UChallengePeriodWidget"
+        ],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/UI/ChallengePeriodWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 68,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/UI/ChallengePeriodWidget_Starter.h": {
+        "type": "header",
+        "lines": 43,
+        "classes": [
+          "UChallengePeriodWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/UI/ChallengeWidget.cpp": {
+        "type": "implementation",
+        "lines": 208,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/UI/ChallengeWidget.h": {
+        "type": "header",
+        "lines": 68,
+        "classes": [
+          "UChallengeWidget"
+        ],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/UI/ChallengeWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 52,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/UI/ChallengeWidget_Starter.h": {
+        "type": "header",
+        "lines": 58,
+        "classes": [
+          "UChallengeWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/UI/ChallengeWidgetEntry.cpp": {
+        "type": "implementation",
+        "lines": 150,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/UI/ChallengeWidgetEntry.h": {
+        "type": "header",
+        "lines": 66,
+        "classes": [
+          "UChallengeWidgetEntry"
+        ],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/UI/ChallengeWidgetEntry_Starter.cpp": {
+        "type": "implementation",
+        "lines": 60,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/ChallengeEssentials/UI/ChallengeWidgetEntry_Starter.h": {
+        "type": "header",
+        "lines": 63,
+        "classes": [
+          "UChallengeWidgetEntry_Starter"
+        ],
+        "methods": []
+      },
+      "Engagement/LeaderboardEssentials/LeaderboardEssentialsLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/LeaderboardEssentials/LeaderboardEssentialsLog.h": {
+        "type": "header",
+        "lines": 17,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/LeaderboardEssentials/LeaderboardEssentialsModels.h": {
+        "type": "header",
+        "lines": 43,
+        "classes": [
+          "ULeaderboardRank"
+        ],
+        "methods": [
+          "Init"
+        ]
+      },
+      "Engagement/LeaderboardEssentials/LeaderboardSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 255,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/LeaderboardEssentials/LeaderboardSubsystem.h": {
+        "type": "header",
+        "lines": 75,
+        "classes": [
+          "ULeaderboardSubsystem"
+        ],
+        "methods": []
+      },
+      "Engagement/LeaderboardEssentials/LeaderboardSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 73,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/LeaderboardEssentials/LeaderboardSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 41,
+        "classes": [
+          "ULeaderboardSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Engagement/LeaderboardEssentials/UI/LeaderboardAllTimeWidget.cpp": {
+        "type": "implementation",
+        "lines": 134,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/LeaderboardEssentials/UI/LeaderboardAllTimeWidget.h": {
+        "type": "header",
+        "lines": 60,
+        "classes": [
+          "ULeaderboardAllTimeWidget"
+        ],
+        "methods": []
+      },
+      "Engagement/LeaderboardEssentials/UI/LeaderboardAllTimeWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 45,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/LeaderboardEssentials/UI/LeaderboardAllTimeWidget_Starter.h": {
+        "type": "header",
+        "lines": 45,
+        "classes": [
+          "ULeaderboardAllTimeWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Engagement/LeaderboardEssentials/UI/LeaderboardsWidget.cpp": {
+        "type": "implementation",
+        "lines": 44,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/LeaderboardEssentials/UI/LeaderboardsWidget.h": {
+        "type": "header",
+        "lines": 49,
+        "classes": [
+          "ULeaderboardsWidget"
+        ],
+        "methods": [
+          "GetLeaderboardGameMode"
+        ]
+      },
+      "Engagement/LeaderboardEssentials/UI/LeaderboardWidgetEntry.cpp": {
+        "type": "implementation",
+        "lines": 36,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/LeaderboardEssentials/UI/LeaderboardWidgetEntry.h": {
+        "type": "header",
+        "lines": 37,
+        "classes": [
+          "ULeaderboardWidgetEntry"
+        ],
+        "methods": []
+      },
+      "Engagement/PeriodicLeaderboard/PeriodicBoardSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 333,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/PeriodicLeaderboard/PeriodicBoardSubsystem.h": {
+        "type": "header",
+        "lines": 83,
+        "classes": [
+          "UPeriodicBoardSubsystem"
+        ],
+        "methods": []
+      },
+      "Engagement/PeriodicLeaderboard/PeriodicBoardSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 75,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/PeriodicLeaderboard/PeriodicBoardSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 42,
+        "classes": [
+          "UPeriodicBoardSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Engagement/PeriodicLeaderboard/PeriodicLeaderboardLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/PeriodicLeaderboard/PeriodicLeaderboardLog.h": {
+        "type": "header",
+        "lines": 17,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/PeriodicLeaderboard/UI/LeaderboardWeeklyWidget.cpp": {
+        "type": "implementation",
+        "lines": 154,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/PeriodicLeaderboard/UI/LeaderboardWeeklyWidget.h": {
+        "type": "header",
+        "lines": 61,
+        "classes": [
+          "ULeaderboardWeeklyWidget"
+        ],
+        "methods": []
+      },
+      "Engagement/PeriodicLeaderboard/UI/LeaderboardWeeklyWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 50,
+        "classes": [],
+        "methods": []
+      },
+      "Engagement/PeriodicLeaderboard/UI/LeaderboardWeeklyWidget_Starter.h": {
+        "type": "header",
+        "lines": 46,
+        "classes": [
+          "ULeaderboardWeeklyWidget_Starter"
+        ],
+        "methods": []
+      },
+      "GameTelemetry/GameTelemetryLog.cpp": {
+        "type": "implementation",
+        "lines": 7,
+        "classes": [],
+        "methods": []
+      },
+      "GameTelemetry/GameTelemetryLog.h": {
+        "type": "header",
+        "lines": 14,
+        "classes": [],
+        "methods": []
+      },
+      "GameTelemetry/GameTelemetryModels.h": {
+        "type": "header",
+        "lines": 18,
+        "classes": [],
+        "methods": []
+      },
+      "GameTelemetry/GameTelemetrySubsystem.cpp": {
+        "type": "implementation",
+        "lines": 443,
+        "classes": [],
+        "methods": [
+          "MakeShareable"
+        ]
+      },
+      "GameTelemetry/GameTelemetrySubsystem.h": {
+        "type": "header",
+        "lines": 51,
+        "classes": [
+          "UGameTelemetrySubsystem"
+        ],
+        "methods": []
+      },
+      "GameTelemetry/GameTelemetrySubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 245,
+        "classes": [],
+        "methods": [
+          "MakeShareable"
+        ]
+      },
+      "GameTelemetry/GameTelemetrySubsystem_Starter.h": {
+        "type": "header",
+        "lines": 55,
+        "classes": [
+          "UGameTelemetrySubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Monetization/EntitlementsEssentials/EntitlementsEssentialsLog.cpp": {
+        "type": "implementation",
+        "lines": 7,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/EntitlementsEssentials/EntitlementsEssentialsLog.h": {
+        "type": "header",
+        "lines": 14,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/EntitlementsEssentials/EntitlementsEssentialsModel.h": {
+        "type": "header",
+        "lines": 78,
+        "classes": [
+          "FUserItemEntitlementRequest",
+          "FConsumeEntitlementRequest",
+          "FPlayerEquipments"
+        ],
+        "methods": []
+      },
+      "Monetization/EntitlementsEssentials/EntitlementsEssentialsSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 685,
+        "classes": [],
+        "methods": [
+          "GetOrQueryUserEntitlements"
+        ]
+      },
+      "Monetization/EntitlementsEssentials/EntitlementsEssentialsSubsystem.h": {
+        "type": "header",
+        "lines": 136,
+        "classes": [
+          "UEntitlementsEssentialsSubsystem"
+        ],
+        "methods": []
+      },
+      "Monetization/EntitlementsEssentials/EntitlementsEssentialsSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 84,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/EntitlementsEssentials/EntitlementsEssentialsSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 49,
+        "classes": [
+          "UEntitlementsEssentialsSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Monetization/EntitlementsEssentials/UI/EquipmentInventoryWidget.cpp": {
+        "type": "implementation",
+        "lines": 398,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/EntitlementsEssentials/UI/EquipmentInventoryWidget.h": {
+        "type": "header",
+        "lines": 83,
+        "classes": [
+          "UEquipmentInventoryWidget"
+        ],
+        "methods": []
+      },
+      "Monetization/EntitlementsEssentials/UI/EquipmentInventoryWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 39,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/EntitlementsEssentials/UI/EquipmentInventoryWidget_Starter.h": {
+        "type": "header",
+        "lines": 64,
+        "classes": [
+          "UEquipmentInventoryWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Monetization/EntitlementsEssentials/UI/OwnedCountWidgetEntry.cpp": {
+        "type": "implementation",
+        "lines": 101,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/EntitlementsEssentials/UI/OwnedCountWidgetEntry.h": {
+        "type": "header",
+        "lines": 51,
+        "classes": [
+          "UOwnedCountWidgetEntry"
+        ],
+        "methods": []
+      },
+      "Monetization/EntitlementsEssentials/UI/OwnedCountWidgetEntry_Starter.cpp": {
+        "type": "implementation",
+        "lines": 46,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/EntitlementsEssentials/UI/OwnedCountWidgetEntry_Starter.h": {
+        "type": "header",
+        "lines": 43,
+        "classes": [
+          "UOwnedCountWidgetEntry_Starter"
+        ],
+        "methods": []
+      },
+      "Monetization/InGameStoreDisplays/InGameStoreDisplaysModel.h": {
+        "type": "header",
+        "lines": 49,
+        "classes": [
+          "USectionDataObject",
+          "FQueryOrGetSectionsParam",
+          "FQueryOrGetOffersParam"
+        ],
+        "methods": []
+      },
+      "Monetization/InGameStoreDisplays/InGameStoreDisplaysSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 305,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/InGameStoreDisplays/InGameStoreDisplaysSubsystem.h": {
+        "type": "header",
+        "lines": 105,
+        "classes": [
+          "UInGameStoreDisplaysSubsystem"
+        ],
+        "methods": []
+      },
+      "Monetization/InGameStoreDisplays/InGameStoreDisplaysSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 108,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/InGameStoreDisplays/InGameStoreDisplaysSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 40,
+        "classes": [
+          "UInGameStoreDisplaysSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Monetization/InGameStoreDisplays/UI/Components/SectionWidgetEntry.cpp": {
+        "type": "implementation",
+        "lines": 95,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/InGameStoreDisplays/UI/Components/SectionWidgetEntry.h": {
+        "type": "header",
+        "lines": 55,
+        "classes": [
+          "USectionWidgetEntry"
+        ],
+        "methods": []
+      },
+      "Monetization/InGameStoreDisplays/UI/SectionedShopWidget.cpp": {
+        "type": "implementation",
+        "lines": 206,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/InGameStoreDisplays/UI/SectionedShopWidget.h": {
+        "type": "header",
+        "lines": 78,
+        "classes": [
+          "USectionedShopWidget"
+        ],
+        "methods": []
+      },
+      "Monetization/InGameStoreDisplays/UI/SectionedShopWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 46,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/InGameStoreDisplays/UI/SectionedShopWidget_Starter.h": {
+        "type": "header",
+        "lines": 54,
+        "classes": [
+          "USectionedShopWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Monetization/InGameStoreEssentials/InGameStoreEssentialsModel.cpp": {
+        "type": "implementation",
+        "lines": 109,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/InGameStoreEssentials/InGameStoreEssentialsModel.h": {
+        "type": "header",
+        "lines": 23,
+        "classes": [
+          "FInGameStoreEssentialsUtils"
+        ],
+        "methods": []
+      },
+      "Monetization/InGameStoreEssentials/InGameStoreEssentialsSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 299,
+        "classes": [],
+        "methods": [
+          "ExecuteNextTick"
+        ]
+      },
+      "Monetization/InGameStoreEssentials/InGameStoreEssentialsSubsystem.h": {
+        "type": "header",
+        "lines": 71,
+        "classes": [
+          "UInGameStoreEssentialsSubsystem"
+        ],
+        "methods": []
+      },
+      "Monetization/InGameStoreEssentials/InGameStoreEssentialsSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 25,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/InGameStoreEssentials/InGameStoreEssentialsSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 34,
+        "classes": [
+          "UInGameStoreEssentialsSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Monetization/InGameStoreEssentials/UI/ShopWidget.cpp": {
+        "type": "implementation",
+        "lines": 284,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/InGameStoreEssentials/UI/ShopWidget.h": {
+        "type": "header",
+        "lines": 106,
+        "classes": [
+          "UShopWidget"
+        ],
+        "methods": []
+      },
+      "Monetization/InGameStoreEssentials/UI/ShopWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 107,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/InGameStoreEssentials/UI/ShopWidget_Starter.h": {
+        "type": "header",
+        "lines": 80,
+        "classes": [
+          "UShopWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Monetization/InGameStoreEssentials/UI/StoreItemDetailWidget.cpp": {
+        "type": "implementation",
+        "lines": 64,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/InGameStoreEssentials/UI/StoreItemDetailWidget.h": {
+        "type": "header",
+        "lines": 53,
+        "classes": [
+          "UStoreItemDetailWidget"
+        ],
+        "methods": []
+      },
+      "Monetization/NativePlatformPurchase/NativePlatformPurchaseModels.h": {
+        "type": "header",
+        "lines": 64,
+        "classes": [
+          "FNativeItemPrice",
+          "FNativePlatformPurchaseUtils",
+          "UEpicGamesStoreItemConfig"
+        ],
+        "methods": []
+      },
+      "Monetization/NativePlatformPurchase/NativePlatformPurchaseSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 903,
+        "classes": [],
+        "methods": [
+          "QueryGooglePlayItems",
+          "AsyncTask"
+        ]
+      },
+      "Monetization/NativePlatformPurchase/NativePlatformPurchaseSubsystem.h": {
+        "type": "header",
+        "lines": 158,
+        "classes": [
+          "UNativePlatformPurchaseSubsystem"
+        ],
+        "methods": [
+          "GetItemPrices"
+        ]
+      },
+      "Monetization/StoreItemPurchase/StoreItemPurchaseLog.cpp": {
+        "type": "implementation",
+        "lines": 7,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/StoreItemPurchase/StoreItemPurchaseLog.h": {
+        "type": "header",
+        "lines": 14,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/StoreItemPurchase/StoreItemPurchaseModel.h": {
+        "type": "header",
+        "lines": 11,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/StoreItemPurchase/StoreItemPurchaseSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 86,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/StoreItemPurchase/StoreItemPurchaseSubsystem.h": {
+        "type": "header",
+        "lines": 54,
+        "classes": [
+          "UStoreItemPurchaseSubsystem"
+        ],
+        "methods": []
+      },
+      "Monetization/StoreItemPurchase/StoreItemPurchaseSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 54,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/StoreItemPurchase/StoreItemPurchaseSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 41,
+        "classes": [
+          "UStoreItemPurchaseSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Monetization/StoreItemPurchase/UI/Component/ItemPurchaseButton.cpp": {
+        "type": "implementation",
+        "lines": 14,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/StoreItemPurchase/UI/Component/ItemPurchaseButton.h": {
+        "type": "header",
+        "lines": 30,
+        "classes": [
+          "UItemPurchaseButton"
+        ],
+        "methods": []
+      },
+      "Monetization/StoreItemPurchase/UI/ItemPurchaseWidget.cpp": {
+        "type": "implementation",
+        "lines": 216,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/StoreItemPurchase/UI/ItemPurchaseWidget.h": {
+        "type": "header",
+        "lines": 97,
+        "classes": [
+          "UItemPurchaseWidget"
+        ],
+        "methods": []
+      },
+      "Monetization/StoreItemPurchase/UI/ItemPurchaseWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 107,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/StoreItemPurchase/UI/ItemPurchaseWidget_Starter.h": {
+        "type": "header",
+        "lines": 80,
+        "classes": [
+          "UItemPurchaseWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Monetization/WalletEssentials/UI/Components/WalletBalanceWidgetEntry.cpp": {
+        "type": "implementation",
+        "lines": 28,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/WalletEssentials/UI/Components/WalletBalanceWidgetEntry.h": {
+        "type": "header",
+        "lines": 48,
+        "classes": [
+          "UWalletBalanceWidgetEntry"
+        ],
+        "methods": []
+      },
+      "Monetization/WalletEssentials/UI/WalletBalanceWidget.cpp": {
+        "type": "implementation",
+        "lines": 86,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/WalletEssentials/UI/WalletBalanceWidget.h": {
+        "type": "header",
+        "lines": 52,
+        "classes": [
+          "UWalletBalanceWidget"
+        ],
+        "methods": []
+      },
+      "Monetization/WalletEssentials/UI/WalletBalanceWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 32,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/WalletEssentials/UI/WalletBalanceWidget_Starter.h": {
+        "type": "header",
+        "lines": 45,
+        "classes": [
+          "UWalletBalanceWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Monetization/WalletEssentials/WalletEssentialsModel.h": {
+        "type": "header",
+        "lines": 14,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/WalletEssentials/WalletEssentialsSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 75,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/WalletEssentials/WalletEssentialsSubsystem.h": {
+        "type": "header",
+        "lines": 50,
+        "classes": [
+          "UWalletEssentialsSubsystem"
+        ],
+        "methods": []
+      },
+      "Monetization/WalletEssentials/WalletEssentialsSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 52,
+        "classes": [],
+        "methods": []
+      },
+      "Monetization/WalletEssentials/WalletEssentialsSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 37,
+        "classes": [
+          "UWalletEssentialsSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "OnlineSettings/CrossplayPreference/CrossplayerPreferenceModels.h": {
+        "type": "header",
+        "lines": 15,
+        "classes": [],
+        "methods": []
+      },
+      "OnlineSettings/CrossplayPreference/CrossplayPreferenceLog.cpp": {
+        "type": "implementation",
+        "lines": 7,
+        "classes": [],
+        "methods": []
+      },
+      "OnlineSettings/CrossplayPreference/CrossplayPreferenceLog.h": {
+        "type": "header",
+        "lines": 14,
+        "classes": [],
+        "methods": []
+      },
+      "OnlineSettings/CrossplayPreference/CrossplayPreferenceSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 267,
+        "classes": [],
+        "methods": []
+      },
+      "OnlineSettings/CrossplayPreference/CrossplayPreferenceSubsystem.h": {
+        "type": "header",
+        "lines": 45,
+        "classes": [
+          "UCrossplayPreferenceSubsystem"
+        ],
+        "methods": []
+      },
+      "OnlineSettings/CrossplayPreference/UI/CrossplayPreferenceWidget.cpp": {
+        "type": "implementation",
+        "lines": 87,
+        "classes": [],
+        "methods": []
+      },
+      "OnlineSettings/CrossplayPreference/UI/CrossplayPreferenceWidget.h": {
+        "type": "header",
+        "lines": 45,
+        "classes": [
+          "UCrossplayPreferenceWidget"
+        ],
+        "methods": []
+      },
+      "OnlineSettings/RegionPreferences/UI/Components/AccelByteWarsRegionEntry.cpp": {
+        "type": "implementation",
+        "lines": 58,
+        "classes": [],
+        "methods": []
+      },
+      "OnlineSettings/RegionPreferences/UI/Components/AccelByteWarsRegionEntry.h": {
+        "type": "header",
+        "lines": 36,
+        "classes": [
+          "UAccelByteWarsRegionEntry"
+        ],
+        "methods": []
+      },
+      "OnlineSettings/RegionPreferences/UI/Components/IngameRegionInfo.cpp": {
+        "type": "implementation",
+        "lines": 59,
+        "classes": [],
+        "methods": []
+      },
+      "OnlineSettings/RegionPreferences/UI/Components/IngameRegionInfo.h": {
+        "type": "header",
+        "lines": 32,
+        "classes": [
+          "UIngameRegionInfo"
+        ],
+        "methods": []
+      },
+      "OnlineSettings/RegionPreferences/UI/RegionPreferencesWidget.cpp": {
+        "type": "implementation",
+        "lines": 128,
+        "classes": [],
+        "methods": []
+      },
+      "OnlineSettings/RegionPreferences/UI/RegionPreferencesWidget.h": {
+        "type": "header",
+        "lines": 49,
+        "classes": [
+          "URegionPreferencesWidget"
+        ],
+        "methods": []
+      },
+      "OnlineSettings/RegionPreferences/UI/RegionPreferencesWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 46,
+        "classes": [],
+        "methods": []
+      },
+      "OnlineSettings/RegionPreferences/UI/RegionPreferencesWidget_Starter.h": {
+        "type": "header",
+        "lines": 46,
+        "classes": [
+          "URegionPreferencesWidget_Starter"
+        ],
+        "methods": []
+      },
+      "OnlineSettings/RegionPreferencesEssentials/RegionPreferencesEssentialsLog.cpp": {
+        "type": "implementation",
+        "lines": 7,
+        "classes": [],
+        "methods": []
+      },
+      "OnlineSettings/RegionPreferencesEssentials/RegionPreferencesEssentialsLog.h": {
+        "type": "header",
+        "lines": 15,
+        "classes": [],
+        "methods": []
+      },
+      "OnlineSettings/RegionPreferencesEssentials/RegionPreferencesModels.h": {
+        "type": "header",
+        "lines": 27,
+        "classes": [
+          "URegionPreferenceInfo"
+        ],
+        "methods": []
+      },
+      "OnlineSettings/RegionPreferencesEssentials/RegionPreferencesSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 521,
+        "classes": [],
+        "methods": []
+      },
+      "OnlineSettings/RegionPreferencesEssentials/RegionPreferencesSubsystem.h": {
+        "type": "header",
+        "lines": 87,
+        "classes": [
+          "URegionPreferencesSubsystem"
+        ],
+        "methods": [
+          "GetRegionInfos"
+        ]
+      },
+      "OnlineSettings/RegionPreferencesEssentials/RegionPreferencesSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 46,
+        "classes": [],
+        "methods": []
+      },
+      "OnlineSettings/RegionPreferencesEssentials/RegionPreferencesSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 32,
+        "classes": [
+          "URegionPreferencesSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Play/CustomMatch/CustomMatchLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Play/CustomMatch/CustomMatchLog.h": {
+        "type": "header",
+        "lines": 14,
+        "classes": [],
+        "methods": []
+      },
+      "Play/CustomMatch/CustomMatchModels.h": {
+        "type": "header",
+        "lines": 29,
+        "classes": [],
+        "methods": []
+      },
+      "Play/CustomMatch/CustomMatchSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 169,
+        "classes": [],
+        "methods": []
+      },
+      "Play/CustomMatch/CustomMatchSubsystem.h": {
+        "type": "header",
+        "lines": 55,
+        "classes": [
+          "UCustomMatchSubsystem"
+        ],
+        "methods": []
+      },
+      "Play/CustomMatch/CustomMatchSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 26,
+        "classes": [],
+        "methods": []
+      },
+      "Play/CustomMatch/CustomMatchSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 33,
+        "classes": [
+          "UCustomMatchSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Play/CustomMatch/UI/CustomMatchWidget.cpp": {
+        "type": "implementation",
+        "lines": 211,
+        "classes": [],
+        "methods": []
+      },
+      "Play/CustomMatch/UI/CustomMatchWidget.h": {
+        "type": "header",
+        "lines": 94,
+        "classes": [
+          "UCustomMatchWidget"
+        ],
+        "methods": []
+      },
+      "Play/CustomMatch/UI/CustomMatchWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 110,
+        "classes": [],
+        "methods": []
+      },
+      "Play/CustomMatch/UI/CustomMatchWidget_Starter.h": {
+        "type": "header",
+        "lines": 87,
+        "classes": [
+          "UCustomMatchWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Play/GameSessionEssentials/AccelbyteWarsServerSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 158,
+        "classes": [],
+        "methods": []
+      },
+      "Play/GameSessionEssentials/AccelbyteWarsServerSubsystem.h": {
+        "type": "header",
+        "lines": 32,
+        "classes": [
+          "UAccelbyteWarsServerSubsystem"
+        ],
+        "methods": []
+      },
+      "Play/GameSessionEssentials/AccelByteWarsServerSubsystemBase.cpp": {
+        "type": "implementation",
+        "lines": 649,
+        "classes": [],
+        "methods": [
+          "CloseGameSession",
+          "ExecuteNextTick"
+        ]
+      },
+      "Play/GameSessionEssentials/AccelByteWarsServerSubsystemBase.h": {
+        "type": "header",
+        "lines": 72,
+        "classes": [
+          "UAccelByteWarsServerSubsystemBase"
+        ],
+        "methods": [
+          "RegisterServer",
+          "UnregisterServer",
+          "OnRegisterServerComplete",
+          "OnUnregisterServerComplete",
+          "OnAuthenticatePlayerComplete_PrePlayerSetup"
+        ]
+      },
+      "Play/GameSessionEssentials/GameSessionEssentialsLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Play/GameSessionEssentials/GameSessionEssentialsLog.h": {
+        "type": "header",
+        "lines": 14,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingDS/MatchmakingDSLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingDS/MatchmakingDSLog.h": {
+        "type": "header",
+        "lines": 14,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingDS/MatchmakingDSOnlineSession.cpp": {
+        "type": "implementation",
+        "lines": 542,
+        "classes": [],
+        "methods": [
+          "ExecuteNextTick"
+        ]
+      },
+      "Play/MatchmakingDS/MatchmakingDSOnlineSession.h": {
+        "type": "header",
+        "lines": 137,
+        "classes": [
+          "UMatchmakingDSOnlineSession"
+        ],
+        "methods": []
+      },
+      "Play/MatchmakingDS/MatchmakingDSOnlineSession_Starter.cpp": {
+        "type": "implementation",
+        "lines": 132,
+        "classes": [],
+        "methods": [
+          "ExecuteNextTick"
+        ]
+      },
+      "Play/MatchmakingDS/MatchmakingDSOnlineSession_Starter.h": {
+        "type": "header",
+        "lines": 61,
+        "classes": [
+          "UMatchmakingDSOnlineSession_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MatchmakingDS/MatchmakingDSServerSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 98,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingDS/MatchmakingDSServerSubsystem.h": {
+        "type": "header",
+        "lines": 31,
+        "classes": [
+          "UMatchmakingDSServerSubsystem"
+        ],
+        "methods": []
+      },
+      "Play/MatchmakingDS/MatchmakingDSServerSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 38,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingDS/MatchmakingDSServerSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 30,
+        "classes": [
+          "UMatchmakingDSServerSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MatchmakingDS/UI/MatchmakingDSWidget.cpp": {
+        "type": "implementation",
+        "lines": 467,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingDS/UI/MatchmakingDSWidget.h": {
+        "type": "header",
+        "lines": 150,
+        "classes": [
+          "UMatchmakingDSWidget"
+        ],
+        "methods": []
+      },
+      "Play/MatchmakingDS/UI/MatchmakingDSWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 200,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingDS/UI/MatchmakingDSWidget_Starter.h": {
+        "type": "header",
+        "lines": 111,
+        "classes": [
+          "UMatchmakingDSWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MatchmakingEssentials/MatchmakingEssentialsLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingEssentials/MatchmakingEssentialsLog.h": {
+        "type": "header",
+        "lines": 14,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingEssentials/MatchmakingEssentialsModels.h": {
+        "type": "header",
+        "lines": 26,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingEssentials/UI/QuickPlayWidget.cpp": {
+        "type": "implementation",
+        "lines": 134,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingEssentials/UI/QuickPlayWidget.h": {
+        "type": "header",
+        "lines": 74,
+        "classes": [
+          "UQuickPlayWidget"
+        ],
+        "methods": []
+      },
+      "Play/MatchmakingP2P/MatchmakingP2PLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingP2P/MatchmakingP2PLog.h": {
+        "type": "header",
+        "lines": 14,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingP2P/MatchmakingP2POnlineSession.cpp": {
+        "type": "implementation",
+        "lines": 420,
+        "classes": [],
+        "methods": [
+          "ExecuteNextTick"
+        ]
+      },
+      "Play/MatchmakingP2P/MatchmakingP2POnlineSession.h": {
+        "type": "header",
+        "lines": 133,
+        "classes": [
+          "UMatchmakingP2POnlineSession"
+        ],
+        "methods": []
+      },
+      "Play/MatchmakingP2P/MatchmakingP2POnlineSession_Starter.cpp": {
+        "type": "implementation",
+        "lines": 48,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingP2P/MatchmakingP2POnlineSession_Starter.h": {
+        "type": "header",
+        "lines": 53,
+        "classes": [
+          "UMatchmakingP2POnlineSession_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MatchmakingP2P/MatchmakingP2PServerSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 98,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingP2P/MatchmakingP2PServerSubsystem.h": {
+        "type": "header",
+        "lines": 31,
+        "classes": [
+          "UMatchmakingP2PServerSubsystem"
+        ],
+        "methods": []
+      },
+      "Play/MatchmakingP2P/MatchmakingP2PServerSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 38,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingP2P/MatchmakingP2PServerSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 30,
+        "classes": [
+          "UMatchmakingP2PServerSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MatchmakingP2P/UI/MatchmakingP2PWidget.cpp": {
+        "type": "implementation",
+        "lines": 467,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingP2P/UI/MatchmakingP2PWidget.h": {
+        "type": "header",
+        "lines": 150,
+        "classes": [
+          "UMatchmakingP2PWidget"
+        ],
+        "methods": []
+      },
+      "Play/MatchmakingP2P/UI/MatchmakingP2PWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 199,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchmakingP2P/UI/MatchmakingP2PWidget_Starter.h": {
+        "type": "header",
+        "lines": 109,
+        "classes": [
+          "UMatchmakingP2PWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionDS/MatchSessionDSLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionDS/MatchSessionDSLog.h": {
+        "type": "header",
+        "lines": 14,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionDS/MatchSessionDSOnlineSession.cpp": {
+        "type": "implementation",
+        "lines": 502,
+        "classes": [],
+        "methods": [
+          "ExecuteNextTick"
+        ]
+      },
+      "Play/MatchSessionDS/MatchSessionDSOnlineSession.h": {
+        "type": "header",
+        "lines": 115,
+        "classes": [
+          "UMatchSessionDSOnlineSession"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionDS/MatchSessionDSOnlineSession_Starter.cpp": {
+        "type": "implementation",
+        "lines": 154,
+        "classes": [],
+        "methods": [
+          "ExecuteNextTick"
+        ]
+      },
+      "Play/MatchSessionDS/MatchSessionDSOnlineSession_Starter.h": {
+        "type": "header",
+        "lines": 67,
+        "classes": [
+          "UMatchSessionDSOnlineSession_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionDS/MatchSessionDSServerSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 139,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionDS/MatchSessionDSServerSubsystem.h": {
+        "type": "header",
+        "lines": 39,
+        "classes": [
+          "UMatchSessionDSServerSubsystem"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionDS/MatchSessionDSServerSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 71,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionDS/MatchSessionDSServerSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 35,
+        "classes": [
+          "UMatchSessionDSServerSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionDS/UI/BrowseMatchDSWidget.cpp": {
+        "type": "implementation",
+        "lines": 246,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionDS/UI/BrowseMatchDSWidget.h": {
+        "type": "header",
+        "lines": 64,
+        "classes": [
+          "UBrowseMatchDSWidget"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionDS/UI/BrowseMatchDSWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 56,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionDS/UI/BrowseMatchDSWidget_Starter.h": {
+        "type": "header",
+        "lines": 48,
+        "classes": [
+          "UBrowseMatchDSWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionDS/UI/CreateMatchSessionDSWidget.cpp": {
+        "type": "implementation",
+        "lines": 167,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionDS/UI/CreateMatchSessionDSWidget.h": {
+        "type": "header",
+        "lines": 61,
+        "classes": [
+          "UCreateMatchSessionDSWidget"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionDS/UI/CreateMatchSessionDSWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 57,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionDS/UI/CreateMatchSessionDSWidget_Starter.h": {
+        "type": "header",
+        "lines": 45,
+        "classes": [
+          "UCreateMatchSessionDSWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionEssentials/MatchSessionEssentialsModels.h": {
+        "type": "header",
+        "lines": 20,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionEssentials/UI/BrowseMatchWidget.cpp": {
+        "type": "implementation",
+        "lines": 153,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionEssentials/UI/BrowseMatchWidget.h": {
+        "type": "header",
+        "lines": 88,
+        "classes": [
+          "UBrowseMatchWidget"
+        ],
+        "methods": [
+          "GetListViewWidgetComponent",
+          "GetJoiningWidgetComponent"
+        ]
+      },
+      "Play/MatchSessionEssentials/UI/Components/MatchSessionEntry.cpp": {
+        "type": "implementation",
+        "lines": 95,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionEssentials/UI/Components/MatchSessionEntry.h": {
+        "type": "header",
+        "lines": 51,
+        "classes": [
+          "UMatchSessionEntry"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionEssentials/UI/CreateMatchSessionWidget.cpp": {
+        "type": "implementation",
+        "lines": 136,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionEssentials/UI/CreateMatchSessionWidget.h": {
+        "type": "header",
+        "lines": 102,
+        "classes": [
+          "UCreateMatchSessionWidget"
+        ],
+        "methods": [
+          "GetSelectedGameModeType",
+          "GetSelectedGameStyle",
+          "GetProcessingWidgetComponent"
+        ]
+      },
+      "Play/MatchSessionP2P/MatchSessionP2PLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/MatchSessionP2PLog.h": {
+        "type": "header",
+        "lines": 14,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/MatchSessionP2POnlineSession.cpp": {
+        "type": "implementation",
+        "lines": 373,
+        "classes": [],
+        "methods": [
+          "ExecuteNextTick"
+        ]
+      },
+      "Play/MatchSessionP2P/MatchSessionP2POnlineSession.h": {
+        "type": "header",
+        "lines": 109,
+        "classes": [
+          "UMatchSessionP2POnlineSession"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/MatchSessionP2POnlineSession_Starter.cpp": {
+        "type": "implementation",
+        "lines": 69,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/MatchSessionP2POnlineSession_Starter.h": {
+        "type": "header",
+        "lines": 56,
+        "classes": [
+          "UMatchSessionP2POnlineSession_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/MatchSessionP2PServerSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 138,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/MatchSessionP2PServerSubsystem.h": {
+        "type": "header",
+        "lines": 39,
+        "classes": [
+          "UMatchSessionP2PServerSubsystem"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/MatchSessionP2PServerSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 70,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/MatchSessionP2PServerSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 35,
+        "classes": [
+          "UMatchSessionP2PServerSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/UI/BrowseMatchP2PWidget.cpp": {
+        "type": "implementation",
+        "lines": 248,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/UI/BrowseMatchP2PWidget.h": {
+        "type": "header",
+        "lines": 64,
+        "classes": [
+          "UBrowseMatchP2PWidget"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/UI/BrowseMatchP2PWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 56,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/UI/BrowseMatchP2PWidget_Starter.h": {
+        "type": "header",
+        "lines": 48,
+        "classes": [
+          "UBrowseMatchP2PWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/UI/CreateMatchSessionP2PWidget.cpp": {
+        "type": "implementation",
+        "lines": 167,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/UI/CreateMatchSessionP2PWidget.h": {
+        "type": "header",
+        "lines": 61,
+        "classes": [
+          "UCreateMatchSessionP2PWidget"
+        ],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/UI/CreateMatchSessionP2PWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 58,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MatchSessionP2P/UI/CreateMatchSessionP2PWidget_Starter.h": {
+        "type": "header",
+        "lines": 45,
+        "classes": [
+          "UCreateMatchSessionP2PWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsLog.h": {
+        "type": "header",
+        "lines": 15,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsModels.h": {
+        "type": "header",
+        "lines": 10,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 104,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystem.h": {
+        "type": "header",
+        "lines": 35,
+        "classes": [
+          "UMultiplayerDSEssentialsSubsystem"
+        ],
+        "methods": []
+      },
+      "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 32,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 33,
+        "classes": [
+          "UMultiplayerDSEssentialsSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystemAMS.cpp": {
+        "type": "implementation",
+        "lines": 242,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystemAMS.h": {
+        "type": "header",
+        "lines": 58,
+        "classes": [
+          "UMultiplayerDSEssentialsSubsystemAMS"
+        ],
+        "methods": []
+      },
+      "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystemAMS_Starter.cpp": {
+        "type": "implementation",
+        "lines": 51,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystemAMS_Starter.h": {
+        "type": "header",
+        "lines": 35,
+        "classes": [
+          "UMultiplayerDSEssentialsSubsystemAMS_Starter"
+        ],
+        "methods": []
+      },
+      "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystemBase.cpp": {
+        "type": "implementation",
+        "lines": 28,
+        "classes": [],
+        "methods": []
+      },
+      "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystemBase.h": {
+        "type": "header",
+        "lines": 22,
+        "classes": [
+          "UMultiplayerDSEssentialsSubsystemBase"
+        ],
+        "methods": [
+          "IsAMSServer"
+        ]
+      },
+      "Play/OnlineSessionUtils/AccelByteWarsOnlineSession.cpp": {
+        "type": "implementation",
+        "lines": 3032,
+        "classes": [],
+        "methods": [
+          "ExecuteNextTick"
+        ]
+      },
+      "Play/OnlineSessionUtils/AccelByteWarsOnlineSession.h": {
+        "type": "header",
+        "lines": 480,
+        "classes": [
+          "UAccelByteWarsOnlineSession"
+        ],
+        "methods": [
+          "GetOnCreatePartyCompleteDelegates",
+          "GetOnLeavePartyCompleteDelegates",
+          "GetOnJoinPartyCompleteDelegates"
+        ]
+      },
+      "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.cpp": {
+        "type": "implementation",
+        "lines": 339,
+        "classes": [],
+        "methods": []
+      },
+      "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h": {
+        "type": "header",
+        "lines": 262,
+        "classes": [
+          "UAccelByteWarsOnlineSessionBase"
+        ],
+        "methods": [
+          "GetSession",
+          "GetSessionType",
+          "GetPredefinedSessionNameFromType",
+          "CreateSession",
+          "JoinSession",
+          "SendSessionInvite",
+          "RejectSessionInvite",
+          "LeaveSession",
+          "UpdateSessionJoinability",
+          "GetOnCreateSessionCompleteDelegates",
+          "GetOnJoinSessionCompleteDelegates",
+          "GetOnSendSessionInviteCompleteDelegates",
+          "GetOnRejectSessionInviteCompleteDelegate",
+          "GetOnLeaveSessionCompleteDelegates",
+          "GetOnUpdateSessionCompleteDelegates",
+          "GetOnSessionInviteReceivedDelegates",
+          "GetOnSessionParticipantsChange",
+          "GetOnSessionParticipantJoined",
+          "GetOnSessionParticipantLeft",
+          "OnCreateSessionComplete",
+          "OnJoinSessionComplete",
+          "OnSendSessionInviteComplete",
+          "OnRejectSessionInviteComplete",
+          "OnLeaveSessionComplete",
+          "OnUpdateSessionComplete",
+          "OnSessionInviteReceived",
+          "OnSessionParticipantsChange",
+          "OnSessionParticipantJoined",
+          "OnSessionParticipantLeft",
+          "DSQueryUserInfo",
+          "TravelToSession",
+          "GetOnSessionServerUpdateReceivedDelegates",
+          "OnDSQueryUserInfoComplete",
+          "OnSessionServerUpdateReceived",
+          "OnSessionServerErrorReceived",
+          "StartMatchmaking",
+          "CancelMatchmaking",
+          "GetOnStartMatchmakingCompleteDelegates",
+          "GetOnMatchmakingCompleteDelegates",
+          "GetOnCancelMatchmakingCompleteDelegates",
+          "OnStartMatchmakingComplete",
+          "OnCancelMatchmakingComplete",
+          "OnMatchmakingComplete",
+          "CreateMatchSession",
+          "FindSessions",
+          "GetOnFindSessionsCompleteDelegates",
+          "OnFindSessionsComplete",
+          "GetPartyMembers",
+          "GetPartyLeader",
+          "IsInParty",
+          "IsPartyLeader",
+          "CreateParty",
+          "LeaveParty",
+          "SendPartyInvite",
+          "JoinParty",
+          "RejectPartyInvite",
+          "KickPlayerFromParty",
+          "PromotePartyLeader",
+          "GetOnCreatePartyCompleteDelegates",
+          "GetOnLeavePartyCompleteDelegates",
+          "GetOnJoinPartyCompleteDelegates",
+          "GetOnSendPartyInviteCompleteDelegates",
+          "GetOnRejectPartyInviteCompleteDelegate",
+          "GetOnPartyInviteRejectedDelegates",
+          "GetOnPartyInviteReceivedDelegate",
+          "GetOnKickPlayerFromPartyDelegate",
+          "GetOnKickedFromPartyDelegates",
+          "GetOnPromotePartyLeaderCompleteDelegate",
+          "GetOnPartyMembersChangeDelegates",
+          "GetOnPartyMemberJoinedDelegates",
+          "GetOnPartyMemberLeftDelegates",
+          "GetOnPartySessionUpdateReceivedDelegates",
+          "OnCreatePartyComplete",
+          "OnLeavePartyComplete",
+          "OnSendPartyInviteComplete",
+          "OnJoinPartyComplete",
+          "OnRejectPartyInviteComplete",
+          "OnPartyInviteRejected",
+          "OnPartyInviteReceived",
+          "OnKickPlayerFromPartyComplete",
+          "OnKickedFromParty",
+          "OnPromotePartyLeaderComplete",
+          "OnPartyMembersChange",
+          "OnPartyMemberJoined",
+          "OnPartyMemberLeft",
+          "OnPartySessionUpdateReceived"
+        ]
+      },
+      "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionLog.h": {
+        "type": "header",
+        "lines": 14,
+        "classes": [],
+        "methods": []
+      },
+      "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionModels.h": {
+        "type": "header",
+        "lines": 104,
+        "classes": [
+          "FMatchSessionEssentialInfo",
+          "UMatchSessionData"
+        ],
+        "methods": []
+      },
+      "Play/PartyEssentials/PartyEssentialsLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PartyEssentials/PartyEssentialsLog.h": {
+        "type": "header",
+        "lines": 15,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PartyEssentials/PartyOnlineSession.cpp": {
+        "type": "implementation",
+        "lines": 1592,
+        "classes": [],
+        "methods": [
+          "ExecuteNextTick"
+        ]
+      },
+      "Play/PartyEssentials/PartyOnlineSession.h": {
+        "type": "header",
+        "lines": 244,
+        "classes": [
+          "UPartyOnlineSession"
+        ],
+        "methods": [
+          "GetOnCreatePartyCompleteDelegates",
+          "GetOnLeavePartyCompleteDelegates",
+          "GetOnJoinPartyCompleteDelegates"
+        ]
+      },
+      "Play/PartyEssentials/PartyOnlineSession_Starter.cpp": {
+        "type": "implementation",
+        "lines": 325,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PartyEssentials/PartyOnlineSession_Starter.h": {
+        "type": "header",
+        "lines": 56,
+        "classes": [
+          "UPartyOnlineSession_Starter"
+        ],
+        "methods": []
+      },
+      "Play/PartyEssentials/UI/PartyWidget.cpp": {
+        "type": "implementation",
+        "lines": 213,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PartyEssentials/UI/PartyWidget.h": {
+        "type": "header",
+        "lines": 51,
+        "classes": [
+          "UPartyWidget"
+        ],
+        "methods": []
+      },
+      "Play/PartyEssentials/UI/PartyWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 68,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PartyEssentials/UI/PartyWidget_Starter.h": {
+        "type": "header",
+        "lines": 48,
+        "classes": [
+          "UPartyWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Play/PartyEssentials/UI/PartyWidgetEntry.cpp": {
+        "type": "implementation",
+        "lines": 175,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PartyEssentials/UI/PartyWidgetEntry.h": {
+        "type": "header",
+        "lines": 76,
+        "classes": [
+          "UPartyWidgetEntry"
+        ],
+        "methods": []
+      },
+      "Play/PartyEssentials/UI/PartyWidgetEntry_Starter.cpp": {
+        "type": "implementation",
+        "lines": 136,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PartyEssentials/UI/PartyWidgetEntry_Starter.h": {
+        "type": "header",
+        "lines": 73,
+        "classes": [
+          "UPartyWidgetEntry_Starter"
+        ],
+        "methods": []
+      },
+      "Play/PlayingWithFriends/PlayingWithFriendsLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PlayingWithFriends/PlayingWithFriendsLog.h": {
+        "type": "header",
+        "lines": 15,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PlayingWithFriends/PlayingWithFriendsModels.h": {
+        "type": "header",
+        "lines": 23,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PlayingWithFriends/PlayingWithFriendsSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 733,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PlayingWithFriends/PlayingWithFriendsSubsystem.h": {
+        "type": "header",
+        "lines": 106,
+        "classes": [
+          "UPlayingWithFriendsSubsystem"
+        ],
+        "methods": []
+      },
+      "Play/PlayingWithFriends/PlayingWithFriendsSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 252,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PlayingWithFriends/PlayingWithFriendsSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 64,
+        "classes": [
+          "UPlayingWithFriendsSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Play/PlayingWithFriends/UI/InviteFriendsWidget.cpp": {
+        "type": "implementation",
+        "lines": 65,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PlayingWithFriends/UI/InviteFriendsWidget.h": {
+        "type": "header",
+        "lines": 34,
+        "classes": [
+          "UInviteFriendsWidget"
+        ],
+        "methods": []
+      },
+      "Play/PlayingWithFriends/UI/InviteToGameSessionWidget.cpp": {
+        "type": "implementation",
+        "lines": 89,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PlayingWithFriends/UI/InviteToGameSessionWidget.h": {
+        "type": "header",
+        "lines": 47,
+        "classes": [
+          "UInviteToGameSessionWidget"
+        ],
+        "methods": []
+      },
+      "Play/PlayingWithFriends/UI/InviteToGameSessionWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 52,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PlayingWithFriends/UI/InviteToGameSessionWidget_Starter.h": {
+        "type": "header",
+        "lines": 45,
+        "classes": [
+          "UInviteToGameSessionWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Play/PlayingWithParty/PlayWithPartyLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PlayingWithParty/PlayWithPartyLog.h": {
+        "type": "header",
+        "lines": 16,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PlayingWithParty/PlayWithPartyModels.h": {
+        "type": "header",
+        "lines": 31,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PlayingWithParty/PlayWithPartySubsystem.cpp": {
+        "type": "implementation",
+        "lines": 1171,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PlayingWithParty/PlayWithPartySubsystem.h": {
+        "type": "header",
+        "lines": 80,
+        "classes": [
+          "UPlayWithPartySubsystem"
+        ],
+        "methods": []
+      },
+      "Play/PlayingWithParty/PlayWithPartySubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 95,
+        "classes": [],
+        "methods": []
+      },
+      "Play/PlayingWithParty/PlayWithPartySubsystem_Starter.h": {
+        "type": "header",
+        "lines": 38,
+        "classes": [
+          "UPlayWithPartySubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Play/SessionEssentials/SessionEssentialsLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Play/SessionEssentials/SessionEssentialsLog.h": {
+        "type": "header",
+        "lines": 15,
+        "classes": [],
+        "methods": []
+      },
+      "Play/SessionEssentials/SessionEssentialsModel.h": {
+        "type": "header",
+        "lines": 11,
+        "classes": [],
+        "methods": []
+      },
+      "Play/SessionEssentials/SessionEssentialsOnlineSession.cpp": {
+        "type": "implementation",
+        "lines": 532,
+        "classes": [],
+        "methods": [
+          "ExecuteNextTick"
+        ]
+      },
+      "Play/SessionEssentials/SessionEssentialsOnlineSession.h": {
+        "type": "header",
+        "lines": 173,
+        "classes": [
+          "USessionEssentialsOnlineSession"
+        ],
+        "methods": []
+      },
+      "Play/SessionEssentials/SessionEssentialsOnlineSession_Starter.cpp": {
+        "type": "implementation",
+        "lines": 65,
+        "classes": [],
+        "methods": []
+      },
+      "Play/SessionEssentials/SessionEssentialsOnlineSession_Starter.h": {
+        "type": "header",
+        "lines": 108,
+        "classes": [
+          "USessionEssentialsOnlineSession_Starter"
+        ],
+        "methods": []
+      },
+      "Play/SessionEssentials/UI/CreateSessionWidget.cpp": {
+        "type": "implementation",
+        "lines": 240,
+        "classes": [],
+        "methods": []
+      },
+      "Play/SessionEssentials/UI/CreateSessionWidget.h": {
+        "type": "header",
+        "lines": 95,
+        "classes": [
+          "UCreateSessionWidget"
+        ],
+        "methods": []
+      },
+      "Play/SessionEssentials/UI/CreateSessionWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 130,
+        "classes": [],
+        "methods": []
+      },
+      "Play/SessionEssentials/UI/CreateSessionWidget_Starter.h": {
+        "type": "header",
+        "lines": 83,
+        "classes": [
+          "UCreateSessionWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Social/ChatEssentials/ChatEssentialsLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Social/ChatEssentials/ChatEssentialsLog.h": {
+        "type": "header",
+        "lines": 16,
+        "classes": [],
+        "methods": []
+      },
+      "Social/ChatEssentials/ChatEssentialsModels.cpp": {
+        "type": "implementation",
+        "lines": 6,
+        "classes": [],
+        "methods": []
+      },
+      "Social/ChatEssentials/ChatEssentialsModels.h": {
+        "type": "header",
+        "lines": 35,
+        "classes": [
+          "UChatData"
+        ],
+        "methods": []
+      },
+      "Social/ChatEssentials/UI/ChatWidget.cpp": {
+        "type": "implementation",
+        "lines": 157,
+        "classes": [],
+        "methods": []
+      },
+      "Social/ChatEssentials/UI/ChatWidget.h": {
+        "type": "header",
+        "lines": 113,
+        "classes": [
+          "UChatWidget"
+        ],
+        "methods": [
+          "GetMaxChatHistory"
+        ]
+      },
+      "Social/ChatEssentials/UI/ChatWidgetEntry.cpp": {
+        "type": "implementation",
+        "lines": 33,
+        "classes": [],
+        "methods": []
+      },
+      "Social/ChatEssentials/UI/ChatWidgetEntry.h": {
+        "type": "header",
+        "lines": 34,
+        "classes": [
+          "UChatWidgetEntry"
+        ],
+        "methods": []
+      },
+      "Social/FriendsEssentials/FriendsEssentialsLog.cpp": {
+        "type": "implementation",
+        "lines": 7,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/FriendsEssentialsLog.h": {
+        "type": "header",
+        "lines": 15,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/FriendsEssentialsModels.h": {
+        "type": "header",
+        "lines": 224,
+        "classes": [
+          "UFriendData"
+        ],
+        "methods": [
+          "bCannotBeInvited",
+          "ConvertToFriendData"
+        ]
+      },
+      "Social/FriendsEssentials/FriendsSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 787,
+        "classes": [],
+        "methods": [
+          "GetCacheFriendList"
+        ]
+      },
+      "Social/FriendsEssentials/FriendsSubsystem.h": {
+        "type": "header",
+        "lines": 118,
+        "classes": [
+          "UFriendsSubsystem"
+        ],
+        "methods": []
+      },
+      "Social/FriendsEssentials/FriendsSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 117,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/FriendsSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 63,
+        "classes": [
+          "UFriendsSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FindFriendsWidget.cpp": {
+        "type": "implementation",
+        "lines": 185,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FindFriendsWidget.h": {
+        "type": "header",
+        "lines": 76,
+        "classes": [
+          "UFindFriendsWidget"
+        ],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FindFriendsWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 70,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FindFriendsWidget_Starter.h": {
+        "type": "header",
+        "lines": 68,
+        "classes": [
+          "UFindFriendsWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FriendDetailsWidget.cpp": {
+        "type": "implementation",
+        "lines": 74,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FriendDetailsWidget.h": {
+        "type": "header",
+        "lines": 45,
+        "classes": [
+          "UFriendDetailsWidget"
+        ],
+        "methods": [
+          "GetCachedFriendData"
+        ]
+      },
+      "Social/FriendsEssentials/UI/FriendRequestsWidget.cpp": {
+        "type": "implementation",
+        "lines": 88,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FriendRequestsWidget.h": {
+        "type": "header",
+        "lines": 44,
+        "classes": [
+          "UFriendRequestsWidget"
+        ],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FriendRequestsWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 57,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FriendRequestsWidget_Starter.h": {
+        "type": "header",
+        "lines": 40,
+        "classes": [
+          "UFriendRequestsWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FriendsWidget.cpp": {
+        "type": "implementation",
+        "lines": 128,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FriendsWidget.h": {
+        "type": "header",
+        "lines": 49,
+        "classes": [
+          "UFriendsWidget"
+        ],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FriendsWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 96,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FriendsWidget_Starter.h": {
+        "type": "header",
+        "lines": 46,
+        "classes": [
+          "UFriendsWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FriendWidgetEntry.cpp": {
+        "type": "implementation",
+        "lines": 183,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FriendWidgetEntry.h": {
+        "type": "header",
+        "lines": 76,
+        "classes": [
+          "UFriendWidgetEntry"
+        ],
+        "methods": [
+          "GetCachedFriendData"
+        ]
+      },
+      "Social/FriendsEssentials/UI/FriendWidgetEntry_Starter.cpp": {
+        "type": "implementation",
+        "lines": 86,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/FriendWidgetEntry_Starter.h": {
+        "type": "header",
+        "lines": 63,
+        "classes": [
+          "UFriendWidgetEntry_Starter"
+        ],
+        "methods": [
+          "GetCachedFriendData"
+        ]
+      },
+      "Social/FriendsEssentials/UI/SentFriendRequestsWidget.cpp": {
+        "type": "implementation",
+        "lines": 88,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/SentFriendRequestsWidget.h": {
+        "type": "header",
+        "lines": 44,
+        "classes": [
+          "USentFriendRequestsWidget"
+        ],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/SentFriendRequestsWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 58,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/SentFriendRequestsWidget_Starter.h": {
+        "type": "header",
+        "lines": 41,
+        "classes": [
+          "USentFriendRequestsWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/SocialWidget.cpp": {
+        "type": "implementation",
+        "lines": 44,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/SocialWidget.h": {
+        "type": "header",
+        "lines": 49,
+        "classes": [
+          "USocialWidget"
+        ],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/SocialWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 44,
+        "classes": [],
+        "methods": []
+      },
+      "Social/FriendsEssentials/UI/SocialWidget_Starter.h": {
+        "type": "header",
+        "lines": 49,
+        "classes": [
+          "USocialWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Social/ManagingChat/ManagingChatLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Social/ManagingChat/ManagingChatLog.h": {
+        "type": "header",
+        "lines": 16,
+        "classes": [],
+        "methods": []
+      },
+      "Social/ManagingChat/ManagingChatSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 227,
+        "classes": [],
+        "methods": []
+      },
+      "Social/ManagingChat/ManagingChatSubsystem.h": {
+        "type": "header",
+        "lines": 36,
+        "classes": [
+          "UManagingChatSubsystem"
+        ],
+        "methods": []
+      },
+      "Social/ManagingFriends/ManagingFriendsLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Social/ManagingFriends/ManagingFriendsLog.h": {
+        "type": "header",
+        "lines": 16,
+        "classes": [],
+        "methods": []
+      },
+      "Social/ManagingFriends/ManagingFriendsSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 692,
+        "classes": [],
+        "methods": [
+          "OnUnfriendButtonClicked",
+          "OnBlockButtonClicked",
+          "OnUnblockButtonClicked",
+          "OnInviteAsFriendButtonClicked",
+          "OnAcceptFriendRequestButtonClicked",
+          "OnRejectFriendRequestButtonClicked",
+          "OnCancelFriendRequestButtonClicked",
+          "GetBlockedPlayerList"
+        ]
+      },
+      "Social/ManagingFriends/ManagingFriendsSubsystem.h": {
+        "type": "header",
+        "lines": 90,
+        "classes": [
+          "UManagingFriendsSubsystem"
+        ],
+        "methods": []
+      },
+      "Social/ManagingFriends/ManagingFriendsSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 178,
+        "classes": [],
+        "methods": []
+      },
+      "Social/ManagingFriends/ManagingFriendsSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 56,
+        "classes": [
+          "UManagingFriendsSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Social/ManagingFriends/UI/BlockedPlayersWidget.cpp": {
+        "type": "implementation",
+        "lines": 85,
+        "classes": [],
+        "methods": []
+      },
+      "Social/ManagingFriends/UI/BlockedPlayersWidget.h": {
+        "type": "header",
+        "lines": 44,
+        "classes": [
+          "UBlockedPlayersWidget"
+        ],
+        "methods": []
+      },
+      "Social/ManagingFriends/UI/BlockedPlayersWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 54,
+        "classes": [],
+        "methods": []
+      },
+      "Social/ManagingFriends/UI/BlockedPlayersWidget_Starter.h": {
+        "type": "header",
+        "lines": 40,
+        "classes": [
+          "UBlockedPlayersWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Social/ManagingFriends/UI/BlockedPlayerWidgetEntry.cpp": {
+        "type": "implementation",
+        "lines": 63,
+        "classes": [],
+        "methods": []
+      },
+      "Social/ManagingFriends/UI/BlockedPlayerWidgetEntry.h": {
+        "type": "header",
+        "lines": 48,
+        "classes": [
+          "UBlockedPlayerWidgetEntry"
+        ],
+        "methods": [
+          "GetCachedBlockedFriendData"
+        ]
+      },
+      "Social/ManagingFriends/UI/BlockedPlayerWidgetEntry_Starter.cpp": {
+        "type": "implementation",
+        "lines": 55,
+        "classes": [],
+        "methods": []
+      },
+      "Social/ManagingFriends/UI/BlockedPlayerWidgetEntry_Starter.h": {
+        "type": "header",
+        "lines": 45,
+        "classes": [
+          "UBlockedPlayerWidgetEntry_Starter"
+        ],
+        "methods": [
+          "GetCachedBlockedFriendData"
+        ]
+      },
+      "Social/NativeFriendsEssentials/NativeFriendsEssentialsLog.cpp": {
+        "type": "implementation",
+        "lines": 7,
+        "classes": [],
+        "methods": []
+      },
+      "Social/NativeFriendsEssentials/NativeFriendsEssentialsLog.h": {
+        "type": "header",
+        "lines": 16,
+        "classes": [],
+        "methods": []
+      },
+      "Social/NativeFriendsEssentials/NativeFriendsEssentialsModels.h": {
+        "type": "header",
+        "lines": 45,
+        "classes": [
+          "UNativeFriendData"
+        ],
+        "methods": []
+      },
+      "Social/NativeFriendsEssentials/NativeFriendsSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 412,
+        "classes": [],
+        "methods": []
+      },
+      "Social/NativeFriendsEssentials/NativeFriendsSubsystem.h": {
+        "type": "header",
+        "lines": 66,
+        "classes": [
+          "UNativeFriendsSubsystem"
+        ],
+        "methods": []
+      },
+      "Social/NativeFriendsEssentials/NativeFriendsSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 114,
+        "classes": [],
+        "methods": []
+      },
+      "Social/NativeFriendsEssentials/NativeFriendsSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 55,
+        "classes": [
+          "UNativeFriendsSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Social/NativeFriendsEssentials/UI/FriendsSyncMenuButtonWidget.cpp": {
+        "type": "implementation",
+        "lines": 77,
+        "classes": [],
+        "methods": []
+      },
+      "Social/NativeFriendsEssentials/UI/FriendsSyncMenuButtonWidget.h": {
+        "type": "header",
+        "lines": 30,
+        "classes": [
+          "UFriendsSyncMenuButtonWidget"
+        ],
+        "methods": []
+      },
+      "Social/NativeFriendsEssentials/UI/FriendsSyncWidget.cpp": {
+        "type": "implementation",
+        "lines": 169,
+        "classes": [],
+        "methods": []
+      },
+      "Social/NativeFriendsEssentials/UI/FriendsSyncWidget.h": {
+        "type": "header",
+        "lines": 61,
+        "classes": [
+          "UFriendsSyncWidget"
+        ],
+        "methods": []
+      },
+      "Social/NativeFriendsEssentials/UI/FriendsSyncWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 82,
+        "classes": [],
+        "methods": []
+      },
+      "Social/NativeFriendsEssentials/UI/FriendsSyncWidget_Starter.h": {
+        "type": "header",
+        "lines": 56,
+        "classes": [
+          "UFriendsSyncWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Social/NativeFriendsEssentials/UI/NativeFriendWidgetEntry.cpp": {
+        "type": "implementation",
+        "lines": 77,
+        "classes": [],
+        "methods": []
+      },
+      "Social/NativeFriendsEssentials/UI/NativeFriendWidgetEntry.h": {
+        "type": "header",
+        "lines": 56,
+        "classes": [
+          "UNativeFriendWidgetEntry"
+        ],
+        "methods": [
+          "GetNativeCachedFriendData"
+        ]
+      },
+      "Social/NativeFriendsEssentials/UI/NativeFriendWidgetEntry_Starter.cpp": {
+        "type": "implementation",
+        "lines": 61,
+        "classes": [],
+        "methods": []
+      },
+      "Social/NativeFriendsEssentials/UI/NativeFriendWidgetEntry_Starter.h": {
+        "type": "header",
+        "lines": 56,
+        "classes": [
+          "UNativeFriendWidgetEntry_Starter"
+        ],
+        "methods": [
+          "GetNativeCachedFriendData"
+        ]
+      },
+      "Social/PresenceEssentials/PresenceEssentialsLog.cpp": {
+        "type": "implementation",
+        "lines": 7,
+        "classes": [],
+        "methods": []
+      },
+      "Social/PresenceEssentials/PresenceEssentialsLog.h": {
+        "type": "header",
+        "lines": 16,
+        "classes": [],
+        "methods": []
+      },
+      "Social/PresenceEssentials/PresenceEssentialsModels.h": {
+        "type": "header",
+        "lines": 76,
+        "classes": [],
+        "methods": [
+          "GetLastOnline"
+        ]
+      },
+      "Social/PresenceEssentials/PresenceEssentialsSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 789,
+        "classes": [],
+        "methods": []
+      },
+      "Social/PresenceEssentials/PresenceEssentialsSubsystem.h": {
+        "type": "header",
+        "lines": 101,
+        "classes": [
+          "UPresenceEssentialsSubsystem"
+        ],
+        "methods": [
+          "GetOnPresenceReceivedDelegates",
+          "GetOnBulkQueryPresenceCompleteDelegates"
+        ]
+      },
+      "Social/PresenceEssentials/PresenceEssentialsSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 119,
+        "classes": [],
+        "methods": []
+      },
+      "Social/PresenceEssentials/PresenceEssentialsSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 50,
+        "classes": [
+          "UPresenceEssentialsSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Social/PresenceEssentials/UI/PresenceWidget.cpp": {
+        "type": "implementation",
+        "lines": 362,
+        "classes": [],
+        "methods": []
+      },
+      "Social/PresenceEssentials/UI/PresenceWidget.h": {
+        "type": "header",
+        "lines": 53,
+        "classes": [
+          "UPresenceWidget"
+        ],
+        "methods": []
+      },
+      "Social/PresenceEssentials/UI/PresenceWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 234,
+        "classes": [],
+        "methods": []
+      },
+      "Social/PresenceEssentials/UI/PresenceWidget_Starter.h": {
+        "type": "header",
+        "lines": 46,
+        "classes": [
+          "UPresenceWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Social/PrivateChat/PrivateChatLog.cpp": {
+        "type": "implementation",
+        "lines": 7,
+        "classes": [],
+        "methods": []
+      },
+      "Social/PrivateChat/PrivateChatLog.h": {
+        "type": "header",
+        "lines": 16,
+        "classes": [],
+        "methods": []
+      },
+      "Social/PrivateChat/PrivateChatSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 380,
+        "classes": [],
+        "methods": []
+      },
+      "Social/PrivateChat/PrivateChatSubsystem.h": {
+        "type": "header",
+        "lines": 84,
+        "classes": [
+          "UPrivateChatSubsystem"
+        ],
+        "methods": [
+          "GetOnSendPrivateChatCompleteDelegates",
+          "GetOnPrivateChatMessageReceivedDelegates"
+        ]
+      },
+      "Social/PrivateChat/PrivateChatSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 171,
+        "classes": [],
+        "methods": []
+      },
+      "Social/PrivateChat/PrivateChatSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 43,
+        "classes": [
+          "UPrivateChatSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Social/PrivateChat/UI/PrivateChatWidget.cpp": {
+        "type": "implementation",
+        "lines": 253,
+        "classes": [],
+        "methods": []
+      },
+      "Social/PrivateChat/UI/PrivateChatWidget.h": {
+        "type": "header",
+        "lines": 59,
+        "classes": [
+          "UPrivateChatWidget"
+        ],
+        "methods": [
+          "GetPrivateChatRecipient"
+        ]
+      },
+      "Social/PrivateChat/UI/PrivateChatWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 67,
+        "classes": [],
+        "methods": []
+      },
+      "Social/PrivateChat/UI/PrivateChatWidget_Starter.h": {
+        "type": "header",
+        "lines": 51,
+        "classes": [
+          "UPrivateChatWidget_Starter"
+        ],
+        "methods": [
+          "GetPrivateChatRecipient"
+        ]
+      },
+      "Social/RecentPlayers/RecentPlayersLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Social/RecentPlayers/RecentPlayersLog.h": {
+        "type": "header",
+        "lines": 15,
+        "classes": [],
+        "methods": []
+      },
+      "Social/RecentPlayers/RecentPlayersModels.h": {
+        "type": "header",
+        "lines": 10,
+        "classes": [],
+        "methods": []
+      },
+      "Social/RecentPlayers/RecentPlayersSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 312,
+        "classes": [],
+        "methods": []
+      },
+      "Social/RecentPlayers/RecentPlayersSubsystem.h": {
+        "type": "header",
+        "lines": 62,
+        "classes": [
+          "URecentPlayersSubsystem"
+        ],
+        "methods": []
+      },
+      "Social/RecentPlayers/RecentPlayersSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 71,
+        "classes": [],
+        "methods": []
+      },
+      "Social/RecentPlayers/RecentPlayersSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 34,
+        "classes": [
+          "URecentPlayersSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Social/RecentPlayers/UI/PlayersListWidget.cpp": {
+        "type": "implementation",
+        "lines": 186,
+        "classes": [],
+        "methods": []
+      },
+      "Social/RecentPlayers/UI/PlayersListWidget.h": {
+        "type": "header",
+        "lines": 59,
+        "classes": [
+          "UPlayersListWidget"
+        ],
+        "methods": []
+      },
+      "Social/RecentPlayers/UI/PlayersListWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 55,
+        "classes": [],
+        "methods": []
+      },
+      "Social/RecentPlayers/UI/PlayersListWidget_Starter.h": {
+        "type": "header",
+        "lines": 53,
+        "classes": [
+          "UPlayersListWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Social/RecentPlayers/UI/RecentPlayersWidget.cpp": {
+        "type": "implementation",
+        "lines": 170,
+        "classes": [],
+        "methods": []
+      },
+      "Social/RecentPlayers/UI/RecentPlayersWidget.h": {
+        "type": "header",
+        "lines": 63,
+        "classes": [
+          "URecentPlayersWidget"
+        ],
+        "methods": []
+      },
+      "Social/RecentPlayers/UI/RecentPlayersWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 58,
+        "classes": [],
+        "methods": []
+      },
+      "Social/RecentPlayers/UI/RecentPlayersWidget_Starter.h": {
+        "type": "header",
+        "lines": 59,
+        "classes": [
+          "URecentPlayersWidget_Starter"
+        ],
+        "methods": []
+      },
+      "Social/SessionChat/SessionChatLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "Social/SessionChat/SessionChatLog.h": {
+        "type": "header",
+        "lines": 16,
+        "classes": [],
+        "methods": []
+      },
+      "Social/SessionChat/SessionChatSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 444,
+        "classes": [],
+        "methods": []
+      },
+      "Social/SessionChat/SessionChatSubsystem.h": {
+        "type": "header",
+        "lines": 90,
+        "classes": [
+          "USessionChatSubsystem"
+        ],
+        "methods": [
+          "GetOnSendChatCompleteDelegates",
+          "GetOnChatRoomMessageReceivedDelegates"
+        ]
+      },
+      "Social/SessionChat/SessionChatSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 184,
+        "classes": [],
+        "methods": []
+      },
+      "Social/SessionChat/SessionChatSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 45,
+        "classes": [
+          "USessionChatSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Social/SessionChat/UI/SessionChatWidget.cpp": {
+        "type": "implementation",
+        "lines": 346,
+        "classes": [],
+        "methods": []
+      },
+      "Social/SessionChat/UI/SessionChatWidget.h": {
+        "type": "header",
+        "lines": 86,
+        "classes": [
+          "USessionChatWidget"
+        ],
+        "methods": [
+          "GetCurrentChatType"
+        ]
+      },
+      "Social/SessionChat/UI/SessionChatWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 107,
+        "classes": [],
+        "methods": []
+      },
+      "Social/SessionChat/UI/SessionChatWidget_Starter.h": {
+        "type": "header",
+        "lines": 79,
+        "classes": [
+          "USessionChatWidget_Starter"
+        ],
+        "methods": [
+          "GetCurrentChatType"
+        ]
+      },
+      "Storage/CloudSaveEssentials/CloudSaveLog.cpp": {
+        "type": "implementation",
+        "lines": 7,
+        "classes": [],
+        "methods": []
+      },
+      "Storage/CloudSaveEssentials/CloudSaveLog.h": {
+        "type": "header",
+        "lines": 15,
+        "classes": [],
+        "methods": []
+      },
+      "Storage/CloudSaveEssentials/CloudSaveModels.h": {
+        "type": "header",
+        "lines": 21,
+        "classes": [],
+        "methods": []
+      },
+      "Storage/CloudSaveEssentials/CloudSaveSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 326,
+        "classes": [],
+        "methods": []
+      },
+      "Storage/CloudSaveEssentials/CloudSaveSubsystem.h": {
+        "type": "header",
+        "lines": 83,
+        "classes": [
+          "UCloudSaveSubsystem"
+        ],
+        "methods": []
+      },
+      "Storage/CloudSaveEssentials/CloudSaveSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 87,
+        "classes": [],
+        "methods": []
+      },
+      "Storage/CloudSaveEssentials/CloudSaveSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 54,
+        "classes": [
+          "UCloudSaveSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Storage/StatisticsEssentials/StatsEssentialsLog.cpp": {
+        "type": "implementation",
+        "lines": 7,
+        "classes": [],
+        "methods": []
+      },
+      "Storage/StatisticsEssentials/StatsEssentialsLog.h": {
+        "type": "header",
+        "lines": 16,
+        "classes": [],
+        "methods": []
+      },
+      "Storage/StatisticsEssentials/StatsEssentialsSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 298,
+        "classes": [],
+        "methods": []
+      },
+      "Storage/StatisticsEssentials/StatsEssentialsSubsystem.h": {
+        "type": "header",
+        "lines": 95,
+        "classes": [
+          "UStatsEssentialsSubsystem"
+        ],
+        "methods": []
+      },
+      "Storage/StatisticsEssentials/StatsEssentialsSubsystem_Starter.cpp": {
+        "type": "implementation",
+        "lines": 41,
+        "classes": [],
+        "methods": []
+      },
+      "Storage/StatisticsEssentials/StatsEssentialsSubsystem_Starter.h": {
+        "type": "header",
+        "lines": 32,
+        "classes": [
+          "UStatsEssentialsSubsystem_Starter"
+        ],
+        "methods": []
+      },
+      "Storage/StatisticsEssentials/UI/Components/StatsProfileWidgetEntry.cpp": {
+        "type": "implementation",
+        "lines": 15,
+        "classes": [],
+        "methods": []
+      },
+      "Storage/StatisticsEssentials/UI/Components/StatsProfileWidgetEntry.h": {
+        "type": "header",
+        "lines": 31,
+        "classes": [
+          "UStatsProfileWidgetEntry"
+        ],
+        "methods": []
+      },
+      "Storage/StatisticsEssentials/UI/ProfileWidget.cpp": {
+        "type": "implementation",
+        "lines": 109,
+        "classes": [],
+        "methods": []
+      },
+      "Storage/StatisticsEssentials/UI/ProfileWidget.h": {
+        "type": "header",
+        "lines": 47,
+        "classes": [
+          "UProfileWidget"
+        ],
+        "methods": [
+          "GetNetId"
+        ]
+      },
+      "Storage/StatisticsEssentials/UI/StatsProfileWidget.cpp": {
+        "type": "implementation",
+        "lines": 172,
+        "classes": [],
+        "methods": []
+      },
+      "Storage/StatisticsEssentials/UI/StatsProfileWidget.h": {
+        "type": "header",
+        "lines": 61,
+        "classes": [
+          "UStatsProfileWidget"
+        ],
+        "methods": []
+      },
+      "Storage/StatisticsEssentials/UI/StatsProfileWidget_Starter.cpp": {
+        "type": "implementation",
+        "lines": 55,
+        "classes": [],
+        "methods": []
+      },
+      "Storage/StatisticsEssentials/UI/StatsProfileWidget_Starter.h": {
+        "type": "header",
+        "lines": 54,
+        "classes": [
+          "UStatsProfileWidget_Starter"
+        ],
+        "methods": []
+      },
+      "TutorialModuleUtilities/DSHealthSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 77,
+        "classes": [],
+        "methods": []
+      },
+      "TutorialModuleUtilities/DSHealthSubsystem.h": {
+        "type": "header",
+        "lines": 43,
+        "classes": [
+          "UDSHealthSubsystem"
+        ],
+        "methods": []
+      },
+      "TutorialModuleUtilities/StartupLog.cpp": {
+        "type": "implementation",
+        "lines": 8,
+        "classes": [],
+        "methods": []
+      },
+      "TutorialModuleUtilities/StartupLog.h": {
+        "type": "header",
+        "lines": 16,
+        "classes": [],
+        "methods": []
+      },
+      "TutorialModuleUtilities/StartupSubsystem.cpp": {
+        "type": "implementation",
+        "lines": 938,
+        "classes": [],
+        "methods": [
+          "QueryUserInfo"
+        ]
+      },
+      "TutorialModuleUtilities/StartupSubsystem.h": {
+        "type": "header",
+        "lines": 137,
+        "classes": [
+          "UStartupSubsystem"
+        ],
+        "methods": [
+          "GetPlatformCredentials",
+          "IsAutoUseTokenForABLogin"
+        ]
+      },
+      "TutorialModuleUtilities/TutorialModuleOnlineUtility.cpp": {
+        "type": "implementation",
+        "lines": 1148,
+        "classes": [],
+        "methods": []
+      },
+      "TutorialModuleUtilities/TutorialModuleOnlineUtility.h": {
+        "type": "header",
+        "lines": 148,
+        "classes": [
+          "UTutorialModuleOnlineUtility"
+        ],
+        "methods": [
+          "GetAccelByteUserId",
+          "GetUserDefaultDisplayName",
+          "GetClientVersionOverride",
+          "GetGameVersionOverride",
+          "GetDummySessionTemplateOverride",
+          "GetPartySessionTemplateOverride",
+          "GetMatchSessionTemplateDSOverride",
+          "GetMatchSessionTemplateP2POverride",
+          "GetMatchPoolDSOverride",
+          "GetMatchPoolP2POverride",
+          "GetPublicSystemConfig"
+        ]
+      },
+      "TutorialModuleUtilities/UI/SDKConfigWidget.cpp": {
+        "type": "implementation",
+        "lines": 150,
+        "classes": [],
+        "methods": []
+      },
+      "TutorialModuleUtilities/UI/SDKConfigWidget.h": {
+        "type": "header",
+        "lines": 73,
+        "classes": [
+          "USDKConfigWidget"
+        ],
+        "methods": []
+      },
+      "TutorialModuleUtilities/UI/StartupWidget.cpp": {
+        "type": "implementation",
+        "lines": 284,
+        "classes": [],
+        "methods": []
+      },
+      "TutorialModuleUtilities/UI/StartupWidget.h": {
+        "type": "header",
+        "lines": 74,
+        "classes": [
+          "UStartupWidget"
+        ],
+        "methods": []
+      }
+    },
+    "classes": {
+      "UAuthEssentialsModels": [
+        "Access/AuthEssentials/AuthEssentialsModels.h"
+      ],
+      "UAuthEssentialsSubsystem": [
+        "Access/AuthEssentials/AuthEssentialsSubsystem.h",
+        "Access/AuthEssentials/AuthEssentialsSubsystem.cpp"
+      ],
+      "UAuthEssentialsSubsystem_Starter": [
+        "Access/AuthEssentials/AuthEssentialsSubsystem_Starter.h",
+        "Access/AuthEssentials/AuthEssentialsSubsystem_Starter.cpp"
+      ],
+      "UAccelByteWarsPlatformWidget": [
+        "Access/AuthEssentials/UI/Components/AccelByteWarsPlatformWidget.h",
+        "Access/AuthEssentials/UI/Components/AccelByteWarsPlatformWidget.cpp"
+      ],
+      "UPlatformWidgetData": [
+        "Access/AuthEssentials/UI/Components/PlatformIconWidgetEntry.h"
+      ],
+      "UPlatformIconWidgetEntry": [
+        "Access/AuthEssentials/UI/Components/PlatformIconWidgetEntry.h",
+        "Access/AuthEssentials/UI/Components/PlatformIconWidgetEntry.cpp"
+      ],
+      "ULoginWidget": [
+        "Access/AuthEssentials/UI/LoginWidget.h",
+        "Access/AuthEssentials/UI/LoginWidget.cpp"
+      ],
+      "ULoginWidget_Starter": [
+        "Access/AuthEssentials/UI/LoginWidget_Starter.h",
+        "Access/AuthEssentials/UI/LoginWidget_Starter.cpp"
+      ],
+      "ULoginQueueSubsystem": [
+        "Access/LoginQueue/LoginQueueSubsystem.h",
+        "Access/LoginQueue/LoginQueueSubsystem.cpp"
+      ],
+      "ULoginQueueSubsystem_Starter": [
+        "Access/LoginQueue/LoginQueueSubsystem_Starter.h",
+        "Access/LoginQueue/LoginQueueSubsystem_Starter.cpp"
+      ],
+      "ULoginQueueWidget": [
+        "Access/LoginQueue/UI/LoginQueueWidget.h",
+        "Access/LoginQueue/UI/LoginQueueWidget.cpp"
+      ],
+      "ULoginQueueWidget_Starter": [
+        "Access/LoginQueue/UI/LoginQueueWidget_Starter.h",
+        "Access/LoginQueue/UI/LoginQueueWidget_Starter.cpp"
+      ],
+      "FUpgradeAccountData": [
+        "Access/RegisterUserInGame/RegisterUserInGameModels.h"
+      ],
+      "URegisterUserInGameSubsystem": [
+        "Access/RegisterUserInGame/RegisterUserInGameSubsystem.h",
+        "Access/RegisterUserInGame/RegisterUserInGameSubsystem.cpp"
+      ],
+      "URegisterUserInGameSubsystem_Starter": [
+        "Access/RegisterUserInGame/RegisterUserInGameSubsystem_Starter.h",
+        "Access/RegisterUserInGame/RegisterUserInGameSubsystem_Starter.cpp"
+      ],
+      "UUpgradeAccountOptionWidget": [
+        "Access/RegisterUserInGame/UI/UpgradeAccountOptionWidget.h",
+        "Access/RegisterUserInGame/UI/UpgradeAccountOptionWidget.cpp"
+      ],
+      "UUpgradeAccountOptionWidget_Starter": [
+        "Access/RegisterUserInGame/UI/UpgradeAccountOptionWidget_Starter.h",
+        "Access/RegisterUserInGame/UI/UpgradeAccountOptionWidget_Starter.cpp"
+      ],
+      "UUpgradeAccountWidget": [
+        "Access/RegisterUserInGame/UI/UpgradeAccountWidget.h",
+        "Access/RegisterUserInGame/UI/UpgradeAccountWidget.cpp"
+      ],
+      "UUpgradeAccountWidget_Starter": [
+        "Access/RegisterUserInGame/UI/UpgradeAccountWidget_Starter.h",
+        "Access/RegisterUserInGame/UI/UpgradeAccountWidget_Starter.cpp"
+      ],
+      "UVerifyAccountWidget": [
+        "Access/RegisterUserInGame/UI/VerifyAccountWidget.h",
+        "Access/RegisterUserInGame/UI/VerifyAccountWidget.cpp"
+      ],
+      "UVerifyAccountWidget_Starter": [
+        "Access/RegisterUserInGame/UI/VerifyAccountWidget_Starter.h",
+        "Access/RegisterUserInGame/UI/VerifyAccountWidget_Starter.cpp"
+      ],
+      "USinglePlatformAuthWidget": [
+        "Access/SinglePlatformAuth/UI/SinglePlatformAuthWidget.h",
+        "Access/SinglePlatformAuth/UI/SinglePlatformAuthWidget.cpp"
+      ],
+      "USinglePlatformAuthWidget_Starter": [
+        "Access/SinglePlatformAuth/UI/SinglePlatformAuthWidget_Starter.h",
+        "Access/SinglePlatformAuth/UI/SinglePlatformAuthWidget_Starter.cpp"
+      ],
+      "UChallengeGoalData": [
+        "Engagement/ChallengeEssentials/ChallengeEssentialsModels.h"
+      ],
+      "FChallengeGoalRewardData": [
+        "Engagement/ChallengeEssentials/ChallengeEssentialsModels.h"
+      ],
+      "UChallengeEssentialsSubsystem": [
+        "Engagement/ChallengeEssentials/ChallengeEssentialsSubsystem.h",
+        "Engagement/ChallengeEssentials/ChallengeEssentialsSubsystem.cpp"
+      ],
+      "UChallengeEssentialsSubsystem_Starter": [
+        "Engagement/ChallengeEssentials/ChallengeEssentialsSubsystem_Starter.h",
+        "Engagement/ChallengeEssentials/ChallengeEssentialsSubsystem_Starter.cpp"
+      ],
+      "UChallengeGoalRewardWidgetEntry": [
+        "Engagement/ChallengeEssentials/UI/ChallengeGoalRewardWidgetEntry.h",
+        "Engagement/ChallengeEssentials/UI/ChallengeGoalRewardWidgetEntry.cpp"
+      ],
+      "UChallengePeriodWidget": [
+        "Engagement/ChallengeEssentials/UI/ChallengePeriodWidget.h",
+        "Engagement/ChallengeEssentials/UI/ChallengePeriodWidget.cpp"
+      ],
+      "UChallengePeriodWidget_Starter": [
+        "Engagement/ChallengeEssentials/UI/ChallengePeriodWidget_Starter.h",
+        "Engagement/ChallengeEssentials/UI/ChallengePeriodWidget_Starter.cpp"
+      ],
+      "UChallengeWidget": [
+        "Engagement/ChallengeEssentials/UI/ChallengeWidget.h",
+        "Engagement/ChallengeEssentials/UI/ChallengeWidget.cpp"
+      ],
+      "UChallengeWidget_Starter": [
+        "Engagement/ChallengeEssentials/UI/ChallengeWidget_Starter.h",
+        "Engagement/ChallengeEssentials/UI/ChallengeWidget_Starter.cpp"
+      ],
+      "UChallengeWidgetEntry": [
+        "Engagement/ChallengeEssentials/UI/ChallengeWidgetEntry.h",
+        "Engagement/ChallengeEssentials/UI/ChallengeWidgetEntry.cpp"
+      ],
+      "UChallengeWidgetEntry_Starter": [
+        "Engagement/ChallengeEssentials/UI/ChallengeWidgetEntry_Starter.h",
+        "Engagement/ChallengeEssentials/UI/ChallengeWidgetEntry_Starter.cpp"
+      ],
+      "ULeaderboardRank": [
+        "Engagement/LeaderboardEssentials/LeaderboardEssentialsModels.h"
+      ],
+      "ULeaderboardSubsystem": [
+        "Engagement/LeaderboardEssentials/LeaderboardSubsystem.h",
+        "Engagement/LeaderboardEssentials/LeaderboardSubsystem.cpp"
+      ],
+      "ULeaderboardSubsystem_Starter": [
+        "Engagement/LeaderboardEssentials/LeaderboardSubsystem_Starter.h",
+        "Engagement/LeaderboardEssentials/LeaderboardSubsystem_Starter.cpp"
+      ],
+      "ULeaderboardAllTimeWidget": [
+        "Engagement/LeaderboardEssentials/UI/LeaderboardAllTimeWidget.h",
+        "Engagement/LeaderboardEssentials/UI/LeaderboardAllTimeWidget.cpp"
+      ],
+      "ULeaderboardAllTimeWidget_Starter": [
+        "Engagement/LeaderboardEssentials/UI/LeaderboardAllTimeWidget_Starter.h",
+        "Engagement/LeaderboardEssentials/UI/LeaderboardAllTimeWidget_Starter.cpp"
+      ],
+      "ULeaderboardsWidget": [
+        "Engagement/LeaderboardEssentials/UI/LeaderboardsWidget.h",
+        "Engagement/LeaderboardEssentials/UI/LeaderboardsWidget.cpp"
+      ],
+      "ULeaderboardWidgetEntry": [
+        "Engagement/LeaderboardEssentials/UI/LeaderboardWidgetEntry.h",
+        "Engagement/LeaderboardEssentials/UI/LeaderboardWidgetEntry.cpp"
+      ],
+      "UPeriodicBoardSubsystem": [
+        "Engagement/PeriodicLeaderboard/PeriodicBoardSubsystem.h",
+        "Engagement/PeriodicLeaderboard/PeriodicBoardSubsystem.cpp"
+      ],
+      "UPeriodicBoardSubsystem_Starter": [
+        "Engagement/PeriodicLeaderboard/PeriodicBoardSubsystem_Starter.h",
+        "Engagement/PeriodicLeaderboard/PeriodicBoardSubsystem_Starter.cpp"
+      ],
+      "ULeaderboardWeeklyWidget": [
+        "Engagement/PeriodicLeaderboard/UI/LeaderboardWeeklyWidget.h",
+        "Engagement/PeriodicLeaderboard/UI/LeaderboardWeeklyWidget.cpp"
+      ],
+      "ULeaderboardWeeklyWidget_Starter": [
+        "Engagement/PeriodicLeaderboard/UI/LeaderboardWeeklyWidget_Starter.h",
+        "Engagement/PeriodicLeaderboard/UI/LeaderboardWeeklyWidget_Starter.cpp"
+      ],
+      "UGameTelemetrySubsystem": [
+        "GameTelemetry/GameTelemetrySubsystem.h",
+        "GameTelemetry/GameTelemetrySubsystem.cpp"
+      ],
+      "UGameTelemetrySubsystem_Starter": [
+        "GameTelemetry/GameTelemetrySubsystem_Starter.h",
+        "GameTelemetry/GameTelemetrySubsystem_Starter.cpp"
+      ],
+      "FUserItemEntitlementRequest": [
+        "Monetization/EntitlementsEssentials/EntitlementsEssentialsModel.h"
+      ],
+      "FConsumeEntitlementRequest": [
+        "Monetization/EntitlementsEssentials/EntitlementsEssentialsModel.h"
+      ],
+      "FPlayerEquipments": [
+        "Monetization/EntitlementsEssentials/EntitlementsEssentialsModel.h"
+      ],
+      "UEntitlementsEssentialsSubsystem": [
+        "Monetization/EntitlementsEssentials/EntitlementsEssentialsSubsystem.h",
+        "Monetization/EntitlementsEssentials/EntitlementsEssentialsSubsystem.cpp"
+      ],
+      "UEntitlementsEssentialsSubsystem_Starter": [
+        "Monetization/EntitlementsEssentials/EntitlementsEssentialsSubsystem_Starter.h",
+        "Monetization/EntitlementsEssentials/EntitlementsEssentialsSubsystem_Starter.cpp"
+      ],
+      "UEquipmentInventoryWidget": [
+        "Monetization/EntitlementsEssentials/UI/EquipmentInventoryWidget.h",
+        "Monetization/EntitlementsEssentials/UI/EquipmentInventoryWidget.cpp"
+      ],
+      "UEquipmentInventoryWidget_Starter": [
+        "Monetization/EntitlementsEssentials/UI/EquipmentInventoryWidget_Starter.h",
+        "Monetization/EntitlementsEssentials/UI/EquipmentInventoryWidget_Starter.cpp"
+      ],
+      "UOwnedCountWidgetEntry": [
+        "Monetization/EntitlementsEssentials/UI/OwnedCountWidgetEntry.h",
+        "Monetization/EntitlementsEssentials/UI/OwnedCountWidgetEntry.cpp"
+      ],
+      "UOwnedCountWidgetEntry_Starter": [
+        "Monetization/EntitlementsEssentials/UI/OwnedCountWidgetEntry_Starter.h",
+        "Monetization/EntitlementsEssentials/UI/OwnedCountWidgetEntry_Starter.cpp"
+      ],
+      "USectionDataObject": [
+        "Monetization/InGameStoreDisplays/InGameStoreDisplaysModel.h"
+      ],
+      "FQueryOrGetSectionsParam": [
+        "Monetization/InGameStoreDisplays/InGameStoreDisplaysModel.h"
+      ],
+      "FQueryOrGetOffersParam": [
+        "Monetization/InGameStoreDisplays/InGameStoreDisplaysModel.h"
+      ],
+      "UInGameStoreDisplaysSubsystem": [
+        "Monetization/InGameStoreDisplays/InGameStoreDisplaysSubsystem.h",
+        "Monetization/InGameStoreDisplays/InGameStoreDisplaysSubsystem.cpp"
+      ],
+      "UInGameStoreDisplaysSubsystem_Starter": [
+        "Monetization/InGameStoreDisplays/InGameStoreDisplaysSubsystem_Starter.h",
+        "Monetization/InGameStoreDisplays/InGameStoreDisplaysSubsystem_Starter.cpp"
+      ],
+      "USectionWidgetEntry": [
+        "Monetization/InGameStoreDisplays/UI/Components/SectionWidgetEntry.h",
+        "Monetization/InGameStoreDisplays/UI/Components/SectionWidgetEntry.cpp"
+      ],
+      "USectionedShopWidget": [
+        "Monetization/InGameStoreDisplays/UI/SectionedShopWidget.h",
+        "Monetization/InGameStoreDisplays/UI/SectionedShopWidget.cpp"
+      ],
+      "USectionedShopWidget_Starter": [
+        "Monetization/InGameStoreDisplays/UI/SectionedShopWidget_Starter.h",
+        "Monetization/InGameStoreDisplays/UI/SectionedShopWidget_Starter.cpp"
+      ],
+      "FInGameStoreEssentialsUtils": [
+        "Monetization/InGameStoreEssentials/InGameStoreEssentialsModel.h",
+        "Monetization/InGameStoreEssentials/InGameStoreEssentialsModel.cpp"
+      ],
+      "UInGameStoreEssentialsSubsystem": [
+        "Monetization/InGameStoreEssentials/InGameStoreEssentialsSubsystem.h",
+        "Monetization/InGameStoreEssentials/InGameStoreEssentialsSubsystem.cpp"
+      ],
+      "UInGameStoreEssentialsSubsystem_Starter": [
+        "Monetization/InGameStoreEssentials/InGameStoreEssentialsSubsystem_Starter.h",
+        "Monetization/InGameStoreEssentials/InGameStoreEssentialsSubsystem_Starter.cpp"
+      ],
+      "UShopWidget": [
+        "Monetization/InGameStoreEssentials/UI/ShopWidget.h",
+        "Monetization/InGameStoreEssentials/UI/ShopWidget.cpp"
+      ],
+      "UShopWidget_Starter": [
+        "Monetization/InGameStoreEssentials/UI/ShopWidget_Starter.h",
+        "Monetization/InGameStoreEssentials/UI/ShopWidget_Starter.cpp"
+      ],
+      "UStoreItemDetailWidget": [
+        "Monetization/InGameStoreEssentials/UI/StoreItemDetailWidget.h",
+        "Monetization/InGameStoreEssentials/UI/StoreItemDetailWidget.cpp"
+      ],
+      "FNativeItemPrice": [
+        "Monetization/NativePlatformPurchase/NativePlatformPurchaseModels.h"
+      ],
+      "FNativePlatformPurchaseUtils": [
+        "Monetization/NativePlatformPurchase/NativePlatformPurchaseModels.h"
+      ],
+      "UEpicGamesStoreItemConfig": [
+        "Monetization/NativePlatformPurchase/NativePlatformPurchaseModels.h"
+      ],
+      "UNativePlatformPurchaseSubsystem": [
+        "Monetization/NativePlatformPurchase/NativePlatformPurchaseSubsystem.h",
+        "Monetization/NativePlatformPurchase/NativePlatformPurchaseSubsystem.cpp"
+      ],
+      "UStoreItemPurchaseSubsystem": [
+        "Monetization/StoreItemPurchase/StoreItemPurchaseSubsystem.h",
+        "Monetization/StoreItemPurchase/StoreItemPurchaseSubsystem.cpp"
+      ],
+      "UStoreItemPurchaseSubsystem_Starter": [
+        "Monetization/StoreItemPurchase/StoreItemPurchaseSubsystem_Starter.h",
+        "Monetization/StoreItemPurchase/StoreItemPurchaseSubsystem_Starter.cpp"
+      ],
+      "UItemPurchaseButton": [
+        "Monetization/StoreItemPurchase/UI/Component/ItemPurchaseButton.h",
+        "Monetization/StoreItemPurchase/UI/Component/ItemPurchaseButton.cpp"
+      ],
+      "UItemPurchaseWidget": [
+        "Monetization/StoreItemPurchase/UI/ItemPurchaseWidget.h",
+        "Monetization/StoreItemPurchase/UI/ItemPurchaseWidget.cpp"
+      ],
+      "UItemPurchaseWidget_Starter": [
+        "Monetization/StoreItemPurchase/UI/ItemPurchaseWidget_Starter.h",
+        "Monetization/StoreItemPurchase/UI/ItemPurchaseWidget_Starter.cpp"
+      ],
+      "UWalletBalanceWidgetEntry": [
+        "Monetization/WalletEssentials/UI/Components/WalletBalanceWidgetEntry.h",
+        "Monetization/WalletEssentials/UI/Components/WalletBalanceWidgetEntry.cpp"
+      ],
+      "UWalletBalanceWidget": [
+        "Monetization/WalletEssentials/UI/WalletBalanceWidget.h",
+        "Monetization/WalletEssentials/UI/WalletBalanceWidget.cpp"
+      ],
+      "UWalletBalanceWidget_Starter": [
+        "Monetization/WalletEssentials/UI/WalletBalanceWidget_Starter.h",
+        "Monetization/WalletEssentials/UI/WalletBalanceWidget_Starter.cpp"
+      ],
+      "UWalletEssentialsSubsystem": [
+        "Monetization/WalletEssentials/WalletEssentialsSubsystem.h",
+        "Monetization/WalletEssentials/WalletEssentialsSubsystem.cpp"
+      ],
+      "UWalletEssentialsSubsystem_Starter": [
+        "Monetization/WalletEssentials/WalletEssentialsSubsystem_Starter.h",
+        "Monetization/WalletEssentials/WalletEssentialsSubsystem_Starter.cpp"
+      ],
+      "UCrossplayPreferenceSubsystem": [
+        "OnlineSettings/CrossplayPreference/CrossplayPreferenceSubsystem.h",
+        "OnlineSettings/CrossplayPreference/CrossplayPreferenceSubsystem.cpp"
+      ],
+      "UCrossplayPreferenceWidget": [
+        "OnlineSettings/CrossplayPreference/UI/CrossplayPreferenceWidget.h",
+        "OnlineSettings/CrossplayPreference/UI/CrossplayPreferenceWidget.cpp"
+      ],
+      "UAccelByteWarsRegionEntry": [
+        "OnlineSettings/RegionPreferences/UI/Components/AccelByteWarsRegionEntry.h",
+        "OnlineSettings/RegionPreferences/UI/Components/AccelByteWarsRegionEntry.cpp"
+      ],
+      "UIngameRegionInfo": [
+        "OnlineSettings/RegionPreferences/UI/Components/IngameRegionInfo.h",
+        "OnlineSettings/RegionPreferences/UI/Components/IngameRegionInfo.cpp"
+      ],
+      "URegionPreferencesWidget": [
+        "OnlineSettings/RegionPreferences/UI/RegionPreferencesWidget.h",
+        "OnlineSettings/RegionPreferences/UI/RegionPreferencesWidget.cpp"
+      ],
+      "URegionPreferencesWidget_Starter": [
+        "OnlineSettings/RegionPreferences/UI/RegionPreferencesWidget_Starter.h",
+        "OnlineSettings/RegionPreferences/UI/RegionPreferencesWidget_Starter.cpp"
+      ],
+      "URegionPreferenceInfo": [
+        "OnlineSettings/RegionPreferencesEssentials/RegionPreferencesModels.h"
+      ],
+      "URegionPreferencesSubsystem": [
+        "OnlineSettings/RegionPreferencesEssentials/RegionPreferencesSubsystem.h",
+        "OnlineSettings/RegionPreferencesEssentials/RegionPreferencesSubsystem.cpp"
+      ],
+      "URegionPreferencesSubsystem_Starter": [
+        "OnlineSettings/RegionPreferencesEssentials/RegionPreferencesSubsystem_Starter.h",
+        "OnlineSettings/RegionPreferencesEssentials/RegionPreferencesSubsystem_Starter.cpp"
+      ],
+      "UCustomMatchSubsystem": [
+        "Play/CustomMatch/CustomMatchSubsystem.h",
+        "Play/CustomMatch/CustomMatchSubsystem.cpp"
+      ],
+      "UCustomMatchSubsystem_Starter": [
+        "Play/CustomMatch/CustomMatchSubsystem_Starter.h",
+        "Play/CustomMatch/CustomMatchSubsystem_Starter.cpp"
+      ],
+      "UCustomMatchWidget": [
+        "Play/CustomMatch/UI/CustomMatchWidget.h",
+        "Play/CustomMatch/UI/CustomMatchWidget.cpp"
+      ],
+      "UCustomMatchWidget_Starter": [
+        "Play/CustomMatch/UI/CustomMatchWidget_Starter.h",
+        "Play/CustomMatch/UI/CustomMatchWidget_Starter.cpp"
+      ],
+      "UAccelbyteWarsServerSubsystem": [
+        "Play/GameSessionEssentials/AccelbyteWarsServerSubsystem.h",
+        "Play/GameSessionEssentials/AccelbyteWarsServerSubsystem.cpp"
+      ],
+      "UAccelByteWarsServerSubsystemBase": [
+        "Play/GameSessionEssentials/AccelByteWarsServerSubsystemBase.h",
+        "Play/GameSessionEssentials/AccelByteWarsServerSubsystemBase.cpp"
+      ],
+      "UMatchmakingDSOnlineSession": [
+        "Play/MatchmakingDS/MatchmakingDSOnlineSession.h",
+        "Play/MatchmakingDS/MatchmakingDSOnlineSession.cpp"
+      ],
+      "UMatchmakingDSOnlineSession_Starter": [
+        "Play/MatchmakingDS/MatchmakingDSOnlineSession_Starter.h",
+        "Play/MatchmakingDS/MatchmakingDSOnlineSession_Starter.cpp"
+      ],
+      "UMatchmakingDSServerSubsystem": [
+        "Play/MatchmakingDS/MatchmakingDSServerSubsystem.h",
+        "Play/MatchmakingDS/MatchmakingDSServerSubsystem.cpp"
+      ],
+      "UMatchmakingDSServerSubsystem_Starter": [
+        "Play/MatchmakingDS/MatchmakingDSServerSubsystem_Starter.h",
+        "Play/MatchmakingDS/MatchmakingDSServerSubsystem_Starter.cpp"
+      ],
+      "UMatchmakingDSWidget": [
+        "Play/MatchmakingDS/UI/MatchmakingDSWidget.h",
+        "Play/MatchmakingDS/UI/MatchmakingDSWidget.cpp"
+      ],
+      "UMatchmakingDSWidget_Starter": [
+        "Play/MatchmakingDS/UI/MatchmakingDSWidget_Starter.h",
+        "Play/MatchmakingDS/UI/MatchmakingDSWidget_Starter.cpp"
+      ],
+      "UQuickPlayWidget": [
+        "Play/MatchmakingEssentials/UI/QuickPlayWidget.h",
+        "Play/MatchmakingEssentials/UI/QuickPlayWidget.cpp"
+      ],
+      "UMatchmakingP2POnlineSession": [
+        "Play/MatchmakingP2P/MatchmakingP2POnlineSession.h",
+        "Play/MatchmakingP2P/MatchmakingP2POnlineSession.cpp"
+      ],
+      "UMatchmakingP2POnlineSession_Starter": [
+        "Play/MatchmakingP2P/MatchmakingP2POnlineSession_Starter.h",
+        "Play/MatchmakingP2P/MatchmakingP2POnlineSession_Starter.cpp"
+      ],
+      "UMatchmakingP2PServerSubsystem": [
+        "Play/MatchmakingP2P/MatchmakingP2PServerSubsystem.h",
+        "Play/MatchmakingP2P/MatchmakingP2PServerSubsystem.cpp"
+      ],
+      "UMatchmakingP2PServerSubsystem_Starter": [
+        "Play/MatchmakingP2P/MatchmakingP2PServerSubsystem_Starter.h",
+        "Play/MatchmakingP2P/MatchmakingP2PServerSubsystem_Starter.cpp"
+      ],
+      "UMatchmakingP2PWidget": [
+        "Play/MatchmakingP2P/UI/MatchmakingP2PWidget.h",
+        "Play/MatchmakingP2P/UI/MatchmakingP2PWidget.cpp"
+      ],
+      "UMatchmakingP2PWidget_Starter": [
+        "Play/MatchmakingP2P/UI/MatchmakingP2PWidget_Starter.h",
+        "Play/MatchmakingP2P/UI/MatchmakingP2PWidget_Starter.cpp"
+      ],
+      "UMatchSessionDSOnlineSession": [
+        "Play/MatchSessionDS/MatchSessionDSOnlineSession.h",
+        "Play/MatchSessionDS/MatchSessionDSOnlineSession.cpp"
+      ],
+      "UMatchSessionDSOnlineSession_Starter": [
+        "Play/MatchSessionDS/MatchSessionDSOnlineSession_Starter.h",
+        "Play/MatchSessionDS/MatchSessionDSOnlineSession_Starter.cpp"
+      ],
+      "UMatchSessionDSServerSubsystem": [
+        "Play/MatchSessionDS/MatchSessionDSServerSubsystem.h",
+        "Play/MatchSessionDS/MatchSessionDSServerSubsystem.cpp"
+      ],
+      "UMatchSessionDSServerSubsystem_Starter": [
+        "Play/MatchSessionDS/MatchSessionDSServerSubsystem_Starter.h",
+        "Play/MatchSessionDS/MatchSessionDSServerSubsystem_Starter.cpp"
+      ],
+      "UBrowseMatchDSWidget": [
+        "Play/MatchSessionDS/UI/BrowseMatchDSWidget.h",
+        "Play/MatchSessionDS/UI/BrowseMatchDSWidget.cpp"
+      ],
+      "UBrowseMatchDSWidget_Starter": [
+        "Play/MatchSessionDS/UI/BrowseMatchDSWidget_Starter.h",
+        "Play/MatchSessionDS/UI/BrowseMatchDSWidget_Starter.cpp"
+      ],
+      "UCreateMatchSessionDSWidget": [
+        "Play/MatchSessionDS/UI/CreateMatchSessionDSWidget.h",
+        "Play/MatchSessionDS/UI/CreateMatchSessionDSWidget.cpp"
+      ],
+      "UCreateMatchSessionDSWidget_Starter": [
+        "Play/MatchSessionDS/UI/CreateMatchSessionDSWidget_Starter.h",
+        "Play/MatchSessionDS/UI/CreateMatchSessionDSWidget_Starter.cpp"
+      ],
+      "UBrowseMatchWidget": [
+        "Play/MatchSessionEssentials/UI/BrowseMatchWidget.h",
+        "Play/MatchSessionEssentials/UI/BrowseMatchWidget.cpp"
+      ],
+      "UMatchSessionEntry": [
+        "Play/MatchSessionEssentials/UI/Components/MatchSessionEntry.h",
+        "Play/MatchSessionEssentials/UI/Components/MatchSessionEntry.cpp"
+      ],
+      "UCreateMatchSessionWidget": [
+        "Play/MatchSessionEssentials/UI/CreateMatchSessionWidget.h",
+        "Play/MatchSessionEssentials/UI/CreateMatchSessionWidget.cpp"
+      ],
+      "UMatchSessionP2POnlineSession": [
+        "Play/MatchSessionP2P/MatchSessionP2POnlineSession.h",
+        "Play/MatchSessionP2P/MatchSessionP2POnlineSession.cpp"
+      ],
+      "UMatchSessionP2POnlineSession_Starter": [
+        "Play/MatchSessionP2P/MatchSessionP2POnlineSession_Starter.h",
+        "Play/MatchSessionP2P/MatchSessionP2POnlineSession_Starter.cpp"
+      ],
+      "UMatchSessionP2PServerSubsystem": [
+        "Play/MatchSessionP2P/MatchSessionP2PServerSubsystem.h",
+        "Play/MatchSessionP2P/MatchSessionP2PServerSubsystem.cpp"
+      ],
+      "UMatchSessionP2PServerSubsystem_Starter": [
+        "Play/MatchSessionP2P/MatchSessionP2PServerSubsystem_Starter.h",
+        "Play/MatchSessionP2P/MatchSessionP2PServerSubsystem_Starter.cpp"
+      ],
+      "UBrowseMatchP2PWidget": [
+        "Play/MatchSessionP2P/UI/BrowseMatchP2PWidget.h",
+        "Play/MatchSessionP2P/UI/BrowseMatchP2PWidget.cpp"
+      ],
+      "UBrowseMatchP2PWidget_Starter": [
+        "Play/MatchSessionP2P/UI/BrowseMatchP2PWidget_Starter.h",
+        "Play/MatchSessionP2P/UI/BrowseMatchP2PWidget_Starter.cpp"
+      ],
+      "UCreateMatchSessionP2PWidget": [
+        "Play/MatchSessionP2P/UI/CreateMatchSessionP2PWidget.h",
+        "Play/MatchSessionP2P/UI/CreateMatchSessionP2PWidget.cpp"
+      ],
+      "UCreateMatchSessionP2PWidget_Starter": [
+        "Play/MatchSessionP2P/UI/CreateMatchSessionP2PWidget_Starter.h",
+        "Play/MatchSessionP2P/UI/CreateMatchSessionP2PWidget_Starter.cpp"
+      ],
+      "UMultiplayerDSEssentialsSubsystem": [
+        "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystem.h",
+        "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystem.cpp"
+      ],
+      "UMultiplayerDSEssentialsSubsystem_Starter": [
+        "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystem_Starter.h",
+        "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystem_Starter.cpp"
+      ],
+      "UMultiplayerDSEssentialsSubsystemAMS": [
+        "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystemAMS.h",
+        "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystemAMS.cpp"
+      ],
+      "UMultiplayerDSEssentialsSubsystemAMS_Starter": [
+        "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystemAMS_Starter.h",
+        "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystemAMS_Starter.cpp"
+      ],
+      "UMultiplayerDSEssentialsSubsystemBase": [
+        "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystemBase.h",
+        "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystemBase.cpp"
+      ],
+      "UAccelByteWarsOnlineSession": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSession.h",
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSession.cpp"
+      ],
+      "UAccelByteWarsOnlineSessionBase": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h",
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.cpp"
+      ],
+      "FMatchSessionEssentialInfo": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionModels.h"
+      ],
+      "UMatchSessionData": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionModels.h"
+      ],
+      "UPartyOnlineSession": [
+        "Play/PartyEssentials/PartyOnlineSession.h",
+        "Play/PartyEssentials/PartyOnlineSession.cpp"
+      ],
+      "UPartyOnlineSession_Starter": [
+        "Play/PartyEssentials/PartyOnlineSession_Starter.h",
+        "Play/PartyEssentials/PartyOnlineSession_Starter.cpp"
+      ],
+      "UPartyWidget": [
+        "Play/PartyEssentials/UI/PartyWidget.h",
+        "Play/PartyEssentials/UI/PartyWidget.cpp"
+      ],
+      "UPartyWidget_Starter": [
+        "Play/PartyEssentials/UI/PartyWidget_Starter.h",
+        "Play/PartyEssentials/UI/PartyWidget_Starter.cpp"
+      ],
+      "UPartyWidgetEntry": [
+        "Play/PartyEssentials/UI/PartyWidgetEntry.h",
+        "Play/PartyEssentials/UI/PartyWidgetEntry.cpp"
+      ],
+      "UPartyWidgetEntry_Starter": [
+        "Play/PartyEssentials/UI/PartyWidgetEntry_Starter.h",
+        "Play/PartyEssentials/UI/PartyWidgetEntry_Starter.cpp"
+      ],
+      "UPlayingWithFriendsSubsystem": [
+        "Play/PlayingWithFriends/PlayingWithFriendsSubsystem.h",
+        "Play/PlayingWithFriends/PlayingWithFriendsSubsystem.cpp"
+      ],
+      "UPlayingWithFriendsSubsystem_Starter": [
+        "Play/PlayingWithFriends/PlayingWithFriendsSubsystem_Starter.h",
+        "Play/PlayingWithFriends/PlayingWithFriendsSubsystem_Starter.cpp"
+      ],
+      "UInviteFriendsWidget": [
+        "Play/PlayingWithFriends/UI/InviteFriendsWidget.h",
+        "Play/PlayingWithFriends/UI/InviteFriendsWidget.cpp"
+      ],
+      "UInviteToGameSessionWidget": [
+        "Play/PlayingWithFriends/UI/InviteToGameSessionWidget.h",
+        "Play/PlayingWithFriends/UI/InviteToGameSessionWidget.cpp"
+      ],
+      "UInviteToGameSessionWidget_Starter": [
+        "Play/PlayingWithFriends/UI/InviteToGameSessionWidget_Starter.h",
+        "Play/PlayingWithFriends/UI/InviteToGameSessionWidget_Starter.cpp"
+      ],
+      "UPlayWithPartySubsystem": [
+        "Play/PlayingWithParty/PlayWithPartySubsystem.h",
+        "Play/PlayingWithParty/PlayWithPartySubsystem.cpp"
+      ],
+      "UPlayWithPartySubsystem_Starter": [
+        "Play/PlayingWithParty/PlayWithPartySubsystem_Starter.h",
+        "Play/PlayingWithParty/PlayWithPartySubsystem_Starter.cpp"
+      ],
+      "USessionEssentialsOnlineSession": [
+        "Play/SessionEssentials/SessionEssentialsOnlineSession.h",
+        "Play/SessionEssentials/SessionEssentialsOnlineSession.cpp"
+      ],
+      "USessionEssentialsOnlineSession_Starter": [
+        "Play/SessionEssentials/SessionEssentialsOnlineSession_Starter.h",
+        "Play/SessionEssentials/SessionEssentialsOnlineSession_Starter.cpp"
+      ],
+      "UCreateSessionWidget": [
+        "Play/SessionEssentials/UI/CreateSessionWidget.h",
+        "Play/SessionEssentials/UI/CreateSessionWidget.cpp"
+      ],
+      "UCreateSessionWidget_Starter": [
+        "Play/SessionEssentials/UI/CreateSessionWidget_Starter.h",
+        "Play/SessionEssentials/UI/CreateSessionWidget_Starter.cpp"
+      ],
+      "UChatData": [
+        "Social/ChatEssentials/ChatEssentialsModels.h"
+      ],
+      "UChatWidget": [
+        "Social/ChatEssentials/UI/ChatWidget.h",
+        "Social/ChatEssentials/UI/ChatWidget.cpp"
+      ],
+      "UChatWidgetEntry": [
+        "Social/ChatEssentials/UI/ChatWidgetEntry.h",
+        "Social/ChatEssentials/UI/ChatWidgetEntry.cpp"
+      ],
+      "UFriendData": [
+        "Social/FriendsEssentials/FriendsEssentialsModels.h"
+      ],
+      "UFriendsSubsystem": [
+        "Social/FriendsEssentials/FriendsSubsystem.h",
+        "Social/FriendsEssentials/FriendsSubsystem.cpp"
+      ],
+      "UFriendsSubsystem_Starter": [
+        "Social/FriendsEssentials/FriendsSubsystem_Starter.h",
+        "Social/FriendsEssentials/FriendsSubsystem_Starter.cpp"
+      ],
+      "UFindFriendsWidget": [
+        "Social/FriendsEssentials/UI/FindFriendsWidget.h",
+        "Social/FriendsEssentials/UI/FindFriendsWidget.cpp"
+      ],
+      "UFindFriendsWidget_Starter": [
+        "Social/FriendsEssentials/UI/FindFriendsWidget_Starter.h",
+        "Social/FriendsEssentials/UI/FindFriendsWidget_Starter.cpp"
+      ],
+      "UFriendDetailsWidget": [
+        "Social/FriendsEssentials/UI/FriendDetailsWidget.h",
+        "Social/FriendsEssentials/UI/FriendDetailsWidget.cpp"
+      ],
+      "UFriendRequestsWidget": [
+        "Social/FriendsEssentials/UI/FriendRequestsWidget.h",
+        "Social/FriendsEssentials/UI/FriendRequestsWidget.cpp"
+      ],
+      "UFriendRequestsWidget_Starter": [
+        "Social/FriendsEssentials/UI/FriendRequestsWidget_Starter.h",
+        "Social/FriendsEssentials/UI/FriendRequestsWidget_Starter.cpp"
+      ],
+      "UFriendsWidget": [
+        "Social/FriendsEssentials/UI/FriendsWidget.h",
+        "Social/FriendsEssentials/UI/FriendsWidget.cpp"
+      ],
+      "UFriendsWidget_Starter": [
+        "Social/FriendsEssentials/UI/FriendsWidget_Starter.h",
+        "Social/FriendsEssentials/UI/FriendsWidget_Starter.cpp"
+      ],
+      "UFriendWidgetEntry": [
+        "Social/FriendsEssentials/UI/FriendWidgetEntry.h",
+        "Social/FriendsEssentials/UI/FriendWidgetEntry.cpp"
+      ],
+      "UFriendWidgetEntry_Starter": [
+        "Social/FriendsEssentials/UI/FriendWidgetEntry_Starter.h",
+        "Social/FriendsEssentials/UI/FriendWidgetEntry_Starter.cpp"
+      ],
+      "USentFriendRequestsWidget": [
+        "Social/FriendsEssentials/UI/SentFriendRequestsWidget.h",
+        "Social/FriendsEssentials/UI/SentFriendRequestsWidget.cpp"
+      ],
+      "USentFriendRequestsWidget_Starter": [
+        "Social/FriendsEssentials/UI/SentFriendRequestsWidget_Starter.h",
+        "Social/FriendsEssentials/UI/SentFriendRequestsWidget_Starter.cpp"
+      ],
+      "USocialWidget": [
+        "Social/FriendsEssentials/UI/SocialWidget.h",
+        "Social/FriendsEssentials/UI/SocialWidget.cpp"
+      ],
+      "USocialWidget_Starter": [
+        "Social/FriendsEssentials/UI/SocialWidget_Starter.h",
+        "Social/FriendsEssentials/UI/SocialWidget_Starter.cpp"
+      ],
+      "UManagingChatSubsystem": [
+        "Social/ManagingChat/ManagingChatSubsystem.h",
+        "Social/ManagingChat/ManagingChatSubsystem.cpp"
+      ],
+      "UManagingFriendsSubsystem": [
+        "Social/ManagingFriends/ManagingFriendsSubsystem.h",
+        "Social/ManagingFriends/ManagingFriendsSubsystem.cpp"
+      ],
+      "UManagingFriendsSubsystem_Starter": [
+        "Social/ManagingFriends/ManagingFriendsSubsystem_Starter.h",
+        "Social/ManagingFriends/ManagingFriendsSubsystem_Starter.cpp"
+      ],
+      "UBlockedPlayersWidget": [
+        "Social/ManagingFriends/UI/BlockedPlayersWidget.h",
+        "Social/ManagingFriends/UI/BlockedPlayersWidget.cpp"
+      ],
+      "UBlockedPlayersWidget_Starter": [
+        "Social/ManagingFriends/UI/BlockedPlayersWidget_Starter.h",
+        "Social/ManagingFriends/UI/BlockedPlayersWidget_Starter.cpp"
+      ],
+      "UBlockedPlayerWidgetEntry": [
+        "Social/ManagingFriends/UI/BlockedPlayerWidgetEntry.h",
+        "Social/ManagingFriends/UI/BlockedPlayerWidgetEntry.cpp"
+      ],
+      "UBlockedPlayerWidgetEntry_Starter": [
+        "Social/ManagingFriends/UI/BlockedPlayerWidgetEntry_Starter.h",
+        "Social/ManagingFriends/UI/BlockedPlayerWidgetEntry_Starter.cpp"
+      ],
+      "UNativeFriendData": [
+        "Social/NativeFriendsEssentials/NativeFriendsEssentialsModels.h"
+      ],
+      "UNativeFriendsSubsystem": [
+        "Social/NativeFriendsEssentials/NativeFriendsSubsystem.h",
+        "Social/NativeFriendsEssentials/NativeFriendsSubsystem.cpp"
+      ],
+      "UNativeFriendsSubsystem_Starter": [
+        "Social/NativeFriendsEssentials/NativeFriendsSubsystem_Starter.h",
+        "Social/NativeFriendsEssentials/NativeFriendsSubsystem_Starter.cpp"
+      ],
+      "UFriendsSyncMenuButtonWidget": [
+        "Social/NativeFriendsEssentials/UI/FriendsSyncMenuButtonWidget.h",
+        "Social/NativeFriendsEssentials/UI/FriendsSyncMenuButtonWidget.cpp"
+      ],
+      "UFriendsSyncWidget": [
+        "Social/NativeFriendsEssentials/UI/FriendsSyncWidget.h",
+        "Social/NativeFriendsEssentials/UI/FriendsSyncWidget.cpp"
+      ],
+      "UFriendsSyncWidget_Starter": [
+        "Social/NativeFriendsEssentials/UI/FriendsSyncWidget_Starter.h",
+        "Social/NativeFriendsEssentials/UI/FriendsSyncWidget_Starter.cpp"
+      ],
+      "UNativeFriendWidgetEntry": [
+        "Social/NativeFriendsEssentials/UI/NativeFriendWidgetEntry.h",
+        "Social/NativeFriendsEssentials/UI/NativeFriendWidgetEntry.cpp"
+      ],
+      "UNativeFriendWidgetEntry_Starter": [
+        "Social/NativeFriendsEssentials/UI/NativeFriendWidgetEntry_Starter.h",
+        "Social/NativeFriendsEssentials/UI/NativeFriendWidgetEntry_Starter.cpp"
+      ],
+      "UPresenceEssentialsSubsystem": [
+        "Social/PresenceEssentials/PresenceEssentialsSubsystem.h",
+        "Social/PresenceEssentials/PresenceEssentialsSubsystem.cpp"
+      ],
+      "UPresenceEssentialsSubsystem_Starter": [
+        "Social/PresenceEssentials/PresenceEssentialsSubsystem_Starter.h",
+        "Social/PresenceEssentials/PresenceEssentialsSubsystem_Starter.cpp"
+      ],
+      "UPresenceWidget": [
+        "Social/PresenceEssentials/UI/PresenceWidget.h",
+        "Social/PresenceEssentials/UI/PresenceWidget.cpp"
+      ],
+      "UPresenceWidget_Starter": [
+        "Social/PresenceEssentials/UI/PresenceWidget_Starter.h",
+        "Social/PresenceEssentials/UI/PresenceWidget_Starter.cpp"
+      ],
+      "UPrivateChatSubsystem": [
+        "Social/PrivateChat/PrivateChatSubsystem.h",
+        "Social/PrivateChat/PrivateChatSubsystem.cpp"
+      ],
+      "UPrivateChatSubsystem_Starter": [
+        "Social/PrivateChat/PrivateChatSubsystem_Starter.h",
+        "Social/PrivateChat/PrivateChatSubsystem_Starter.cpp"
+      ],
+      "UPrivateChatWidget": [
+        "Social/PrivateChat/UI/PrivateChatWidget.h",
+        "Social/PrivateChat/UI/PrivateChatWidget.cpp"
+      ],
+      "UPrivateChatWidget_Starter": [
+        "Social/PrivateChat/UI/PrivateChatWidget_Starter.h",
+        "Social/PrivateChat/UI/PrivateChatWidget_Starter.cpp"
+      ],
+      "URecentPlayersSubsystem": [
+        "Social/RecentPlayers/RecentPlayersSubsystem.h",
+        "Social/RecentPlayers/RecentPlayersSubsystem.cpp"
+      ],
+      "URecentPlayersSubsystem_Starter": [
+        "Social/RecentPlayers/RecentPlayersSubsystem_Starter.h",
+        "Social/RecentPlayers/RecentPlayersSubsystem_Starter.cpp"
+      ],
+      "UPlayersListWidget": [
+        "Social/RecentPlayers/UI/PlayersListWidget.h",
+        "Social/RecentPlayers/UI/PlayersListWidget.cpp"
+      ],
+      "UPlayersListWidget_Starter": [
+        "Social/RecentPlayers/UI/PlayersListWidget_Starter.h",
+        "Social/RecentPlayers/UI/PlayersListWidget_Starter.cpp"
+      ],
+      "URecentPlayersWidget": [
+        "Social/RecentPlayers/UI/RecentPlayersWidget.h",
+        "Social/RecentPlayers/UI/RecentPlayersWidget.cpp"
+      ],
+      "URecentPlayersWidget_Starter": [
+        "Social/RecentPlayers/UI/RecentPlayersWidget_Starter.h",
+        "Social/RecentPlayers/UI/RecentPlayersWidget_Starter.cpp"
+      ],
+      "USessionChatSubsystem": [
+        "Social/SessionChat/SessionChatSubsystem.h",
+        "Social/SessionChat/SessionChatSubsystem.cpp"
+      ],
+      "USessionChatSubsystem_Starter": [
+        "Social/SessionChat/SessionChatSubsystem_Starter.h",
+        "Social/SessionChat/SessionChatSubsystem_Starter.cpp"
+      ],
+      "USessionChatWidget": [
+        "Social/SessionChat/UI/SessionChatWidget.h",
+        "Social/SessionChat/UI/SessionChatWidget.cpp"
+      ],
+      "USessionChatWidget_Starter": [
+        "Social/SessionChat/UI/SessionChatWidget_Starter.h",
+        "Social/SessionChat/UI/SessionChatWidget_Starter.cpp"
+      ],
+      "UCloudSaveSubsystem": [
+        "Storage/CloudSaveEssentials/CloudSaveSubsystem.h",
+        "Storage/CloudSaveEssentials/CloudSaveSubsystem.cpp"
+      ],
+      "UCloudSaveSubsystem_Starter": [
+        "Storage/CloudSaveEssentials/CloudSaveSubsystem_Starter.h",
+        "Storage/CloudSaveEssentials/CloudSaveSubsystem_Starter.cpp"
+      ],
+      "UStatsEssentialsSubsystem": [
+        "Storage/StatisticsEssentials/StatsEssentialsSubsystem.h",
+        "Storage/StatisticsEssentials/StatsEssentialsSubsystem.cpp"
+      ],
+      "UStatsEssentialsSubsystem_Starter": [
+        "Storage/StatisticsEssentials/StatsEssentialsSubsystem_Starter.h",
+        "Storage/StatisticsEssentials/StatsEssentialsSubsystem_Starter.cpp"
+      ],
+      "UStatsProfileWidgetEntry": [
+        "Storage/StatisticsEssentials/UI/Components/StatsProfileWidgetEntry.h",
+        "Storage/StatisticsEssentials/UI/Components/StatsProfileWidgetEntry.cpp"
+      ],
+      "UProfileWidget": [
+        "Storage/StatisticsEssentials/UI/ProfileWidget.h",
+        "Storage/StatisticsEssentials/UI/ProfileWidget.cpp"
+      ],
+      "UStatsProfileWidget": [
+        "Storage/StatisticsEssentials/UI/StatsProfileWidget.h",
+        "Storage/StatisticsEssentials/UI/StatsProfileWidget.cpp"
+      ],
+      "UStatsProfileWidget_Starter": [
+        "Storage/StatisticsEssentials/UI/StatsProfileWidget_Starter.h",
+        "Storage/StatisticsEssentials/UI/StatsProfileWidget_Starter.cpp"
+      ],
+      "UDSHealthSubsystem": [
+        "TutorialModuleUtilities/DSHealthSubsystem.h",
+        "TutorialModuleUtilities/DSHealthSubsystem.cpp"
+      ],
+      "UStartupSubsystem": [
+        "TutorialModuleUtilities/StartupSubsystem.h",
+        "TutorialModuleUtilities/StartupSubsystem.cpp"
+      ],
+      "UTutorialModuleOnlineUtility": [
+        "TutorialModuleUtilities/TutorialModuleOnlineUtility.h",
+        "TutorialModuleUtilities/TutorialModuleOnlineUtility.cpp"
+      ],
+      "USDKConfigWidget": [
+        "TutorialModuleUtilities/UI/SDKConfigWidget.h",
+        "TutorialModuleUtilities/UI/SDKConfigWidget.cpp"
+      ],
+      "UStartupWidget": [
+        "TutorialModuleUtilities/UI/StartupWidget.h",
+        "TutorialModuleUtilities/UI/StartupWidget.cpp"
+      ]
+    },
+    "methods": {
+      "GetPlatformType": [
+        "Access/AuthEssentials/AuthEssentialsModels.h"
+      ],
+      "Init": [
+        "Access/AuthEssentials/UI/Components/PlatformIconWidgetEntry.h",
+        "Engagement/LeaderboardEssentials/LeaderboardEssentialsModels.h"
+      ],
+      "GetNetId": [
+        "Access/AuthEssentials/UI/Components/PlatformIconWidgetEntry.h",
+        "Storage/StatisticsEssentials/UI/ProfileWidget.h"
+      ],
+      "FUpgradeAccountData": [
+        "Access/RegisterUserInGame/RegisterUserInGameModels.h"
+      ],
+      "Password": [
+        "Access/RegisterUserInGame/RegisterUserInGameModels.h"
+      ],
+      "GetUsername": [
+        "Access/RegisterUserInGame/RegisterUserInGameModels.h"
+      ],
+      "GetDisplayName": [
+        "Access/RegisterUserInGame/RegisterUserInGameModels.h"
+      ],
+      "GetEmail": [
+        "Access/RegisterUserInGame/RegisterUserInGameModels.h"
+      ],
+      "GetPassword": [
+        "Access/RegisterUserInGame/RegisterUserInGameModels.h"
+      ],
+      "Reset": [
+        "Access/RegisterUserInGame/RegisterUserInGameModels.h"
+      ],
+      "GetUpgradeAccountErrorMessage": [
+        "Access/RegisterUserInGame/RegisterUserInGameModels.h"
+      ],
+      "GetEndTimeDuration": [
+        "Engagement/ChallengeEssentials/ChallengeEssentialsModels.h"
+      ],
+      "EvaluateChallengeProgress": [
+        "Engagement/ChallengeEssentials/ChallengeEssentialsSubsystem.cpp"
+      ],
+      "QueryRewardItemsInformation": [
+        "Engagement/ChallengeEssentials/ChallengeEssentialsSubsystem.cpp"
+      ],
+      "GetLeaderboardGameMode": [
+        "Engagement/LeaderboardEssentials/UI/LeaderboardsWidget.h"
+      ],
+      "MakeShareable": [
+        "GameTelemetry/GameTelemetrySubsystem.cpp",
+        "GameTelemetry/GameTelemetrySubsystem_Starter.cpp"
+      ],
+      "GetOrQueryUserEntitlements": [
+        "Monetization/EntitlementsEssentials/EntitlementsEssentialsSubsystem.cpp"
+      ],
+      "ExecuteNextTick": [
+        "Monetization/InGameStoreEssentials/InGameStoreEssentialsSubsystem.cpp",
+        "Play/GameSessionEssentials/AccelByteWarsServerSubsystemBase.cpp",
+        "Play/MatchmakingDS/MatchmakingDSOnlineSession.cpp",
+        "Play/MatchmakingDS/MatchmakingDSOnlineSession_Starter.cpp",
+        "Play/MatchmakingP2P/MatchmakingP2POnlineSession.cpp",
+        "Play/MatchSessionDS/MatchSessionDSOnlineSession.cpp",
+        "Play/MatchSessionDS/MatchSessionDSOnlineSession_Starter.cpp",
+        "Play/MatchSessionP2P/MatchSessionP2POnlineSession.cpp",
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSession.cpp",
+        "Play/PartyEssentials/PartyOnlineSession.cpp",
+        "Play/SessionEssentials/SessionEssentialsOnlineSession.cpp"
+      ],
+      "QueryGooglePlayItems": [
+        "Monetization/NativePlatformPurchase/NativePlatformPurchaseSubsystem.cpp"
+      ],
+      "AsyncTask": [
+        "Monetization/NativePlatformPurchase/NativePlatformPurchaseSubsystem.cpp"
+      ],
+      "GetItemPrices": [
+        "Monetization/NativePlatformPurchase/NativePlatformPurchaseSubsystem.h"
+      ],
+      "GetRegionInfos": [
+        "OnlineSettings/RegionPreferencesEssentials/RegionPreferencesSubsystem.h"
+      ],
+      "CloseGameSession": [
+        "Play/GameSessionEssentials/AccelByteWarsServerSubsystemBase.cpp"
+      ],
+      "RegisterServer": [
+        "Play/GameSessionEssentials/AccelByteWarsServerSubsystemBase.h"
+      ],
+      "UnregisterServer": [
+        "Play/GameSessionEssentials/AccelByteWarsServerSubsystemBase.h"
+      ],
+      "OnRegisterServerComplete": [
+        "Play/GameSessionEssentials/AccelByteWarsServerSubsystemBase.h"
+      ],
+      "OnUnregisterServerComplete": [
+        "Play/GameSessionEssentials/AccelByteWarsServerSubsystemBase.h"
+      ],
+      "OnAuthenticatePlayerComplete_PrePlayerSetup": [
+        "Play/GameSessionEssentials/AccelByteWarsServerSubsystemBase.h"
+      ],
+      "GetListViewWidgetComponent": [
+        "Play/MatchSessionEssentials/UI/BrowseMatchWidget.h"
+      ],
+      "GetJoiningWidgetComponent": [
+        "Play/MatchSessionEssentials/UI/BrowseMatchWidget.h"
+      ],
+      "GetSelectedGameModeType": [
+        "Play/MatchSessionEssentials/UI/CreateMatchSessionWidget.h"
+      ],
+      "GetSelectedGameStyle": [
+        "Play/MatchSessionEssentials/UI/CreateMatchSessionWidget.h"
+      ],
+      "GetProcessingWidgetComponent": [
+        "Play/MatchSessionEssentials/UI/CreateMatchSessionWidget.h"
+      ],
+      "IsAMSServer": [
+        "Play/MultiplayerDSEssentials/MultiplayerDSEssentialsSubsystemBase.h"
+      ],
+      "GetOnCreatePartyCompleteDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSession.h",
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h",
+        "Play/PartyEssentials/PartyOnlineSession.h"
+      ],
+      "GetOnLeavePartyCompleteDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSession.h",
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h",
+        "Play/PartyEssentials/PartyOnlineSession.h"
+      ],
+      "GetOnJoinPartyCompleteDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSession.h",
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h",
+        "Play/PartyEssentials/PartyOnlineSession.h"
+      ],
+      "GetSession": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetSessionType": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetPredefinedSessionNameFromType": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "CreateSession": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "JoinSession": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "SendSessionInvite": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "RejectSessionInvite": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "LeaveSession": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "UpdateSessionJoinability": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnCreateSessionCompleteDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnJoinSessionCompleteDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnSendSessionInviteCompleteDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnRejectSessionInviteCompleteDelegate": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnLeaveSessionCompleteDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnUpdateSessionCompleteDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnSessionInviteReceivedDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnSessionParticipantsChange": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnSessionParticipantJoined": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnSessionParticipantLeft": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnCreateSessionComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnJoinSessionComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnSendSessionInviteComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnRejectSessionInviteComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnLeaveSessionComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnUpdateSessionComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnSessionInviteReceived": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnSessionParticipantsChange": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnSessionParticipantJoined": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnSessionParticipantLeft": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "DSQueryUserInfo": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "TravelToSession": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnSessionServerUpdateReceivedDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnDSQueryUserInfoComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnSessionServerUpdateReceived": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnSessionServerErrorReceived": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "StartMatchmaking": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "CancelMatchmaking": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnStartMatchmakingCompleteDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnMatchmakingCompleteDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnCancelMatchmakingCompleteDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnStartMatchmakingComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnCancelMatchmakingComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnMatchmakingComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "CreateMatchSession": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "FindSessions": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnFindSessionsCompleteDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnFindSessionsComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetPartyMembers": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetPartyLeader": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "IsInParty": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "IsPartyLeader": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "CreateParty": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "LeaveParty": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "SendPartyInvite": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "JoinParty": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "RejectPartyInvite": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "KickPlayerFromParty": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "PromotePartyLeader": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnSendPartyInviteCompleteDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnRejectPartyInviteCompleteDelegate": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnPartyInviteRejectedDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnPartyInviteReceivedDelegate": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnKickPlayerFromPartyDelegate": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnKickedFromPartyDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnPromotePartyLeaderCompleteDelegate": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnPartyMembersChangeDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnPartyMemberJoinedDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnPartyMemberLeftDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetOnPartySessionUpdateReceivedDelegates": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnCreatePartyComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnLeavePartyComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnSendPartyInviteComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnJoinPartyComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnRejectPartyInviteComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnPartyInviteRejected": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnPartyInviteReceived": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnKickPlayerFromPartyComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnKickedFromParty": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnPromotePartyLeaderComplete": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnPartyMembersChange": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnPartyMemberJoined": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnPartyMemberLeft": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "OnPartySessionUpdateReceived": [
+        "Play/OnlineSessionUtils/AccelByteWarsOnlineSessionBase.h"
+      ],
+      "GetMaxChatHistory": [
+        "Social/ChatEssentials/UI/ChatWidget.h"
+      ],
+      "bCannotBeInvited": [
+        "Social/FriendsEssentials/FriendsEssentialsModels.h"
+      ],
+      "ConvertToFriendData": [
+        "Social/FriendsEssentials/FriendsEssentialsModels.h"
+      ],
+      "GetCacheFriendList": [
+        "Social/FriendsEssentials/FriendsSubsystem.cpp"
+      ],
+      "GetCachedFriendData": [
+        "Social/FriendsEssentials/UI/FriendDetailsWidget.h",
+        "Social/FriendsEssentials/UI/FriendWidgetEntry.h",
+        "Social/FriendsEssentials/UI/FriendWidgetEntry_Starter.h"
+      ],
+      "OnUnfriendButtonClicked": [
+        "Social/ManagingFriends/ManagingFriendsSubsystem.cpp"
+      ],
+      "OnBlockButtonClicked": [
+        "Social/ManagingFriends/ManagingFriendsSubsystem.cpp"
+      ],
+      "OnUnblockButtonClicked": [
+        "Social/ManagingFriends/ManagingFriendsSubsystem.cpp"
+      ],
+      "OnInviteAsFriendButtonClicked": [
+        "Social/ManagingFriends/ManagingFriendsSubsystem.cpp"
+      ],
+      "OnAcceptFriendRequestButtonClicked": [
+        "Social/ManagingFriends/ManagingFriendsSubsystem.cpp"
+      ],
+      "OnRejectFriendRequestButtonClicked": [
+        "Social/ManagingFriends/ManagingFriendsSubsystem.cpp"
+      ],
+      "OnCancelFriendRequestButtonClicked": [
+        "Social/ManagingFriends/ManagingFriendsSubsystem.cpp"
+      ],
+      "GetBlockedPlayerList": [
+        "Social/ManagingFriends/ManagingFriendsSubsystem.cpp"
+      ],
+      "GetCachedBlockedFriendData": [
+        "Social/ManagingFriends/UI/BlockedPlayerWidgetEntry.h",
+        "Social/ManagingFriends/UI/BlockedPlayerWidgetEntry_Starter.h"
+      ],
+      "GetNativeCachedFriendData": [
+        "Social/NativeFriendsEssentials/UI/NativeFriendWidgetEntry.h",
+        "Social/NativeFriendsEssentials/UI/NativeFriendWidgetEntry_Starter.h"
+      ],
+      "GetLastOnline": [
+        "Social/PresenceEssentials/PresenceEssentialsModels.h"
+      ],
+      "GetOnPresenceReceivedDelegates": [
+        "Social/PresenceEssentials/PresenceEssentialsSubsystem.h"
+      ],
+      "GetOnBulkQueryPresenceCompleteDelegates": [
+        "Social/PresenceEssentials/PresenceEssentialsSubsystem.h"
+      ],
+      "GetOnSendPrivateChatCompleteDelegates": [
+        "Social/PrivateChat/PrivateChatSubsystem.h"
+      ],
+      "GetOnPrivateChatMessageReceivedDelegates": [
+        "Social/PrivateChat/PrivateChatSubsystem.h"
+      ],
+      "GetPrivateChatRecipient": [
+        "Social/PrivateChat/UI/PrivateChatWidget.h",
+        "Social/PrivateChat/UI/PrivateChatWidget_Starter.h"
+      ],
+      "GetOnSendChatCompleteDelegates": [
+        "Social/SessionChat/SessionChatSubsystem.h"
+      ],
+      "GetOnChatRoomMessageReceivedDelegates": [
+        "Social/SessionChat/SessionChatSubsystem.h"
+      ],
+      "GetCurrentChatType": [
+        "Social/SessionChat/UI/SessionChatWidget.h",
+        "Social/SessionChat/UI/SessionChatWidget_Starter.h"
+      ],
+      "QueryUserInfo": [
+        "TutorialModuleUtilities/StartupSubsystem.cpp"
+      ],
+      "GetPlatformCredentials": [
+        "TutorialModuleUtilities/StartupSubsystem.h"
+      ],
+      "IsAutoUseTokenForABLogin": [
+        "TutorialModuleUtilities/StartupSubsystem.h"
+      ],
+      "GetAccelByteUserId": [
+        "TutorialModuleUtilities/TutorialModuleOnlineUtility.h"
+      ],
+      "GetUserDefaultDisplayName": [
+        "TutorialModuleUtilities/TutorialModuleOnlineUtility.h"
+      ],
+      "GetClientVersionOverride": [
+        "TutorialModuleUtilities/TutorialModuleOnlineUtility.h"
+      ],
+      "GetGameVersionOverride": [
+        "TutorialModuleUtilities/TutorialModuleOnlineUtility.h"
+      ],
+      "GetDummySessionTemplateOverride": [
+        "TutorialModuleUtilities/TutorialModuleOnlineUtility.h"
+      ],
+      "GetPartySessionTemplateOverride": [
+        "TutorialModuleUtilities/TutorialModuleOnlineUtility.h"
+      ],
+      "GetMatchSessionTemplateDSOverride": [
+        "TutorialModuleUtilities/TutorialModuleOnlineUtility.h"
+      ],
+      "GetMatchSessionTemplateP2POverride": [
+        "TutorialModuleUtilities/TutorialModuleOnlineUtility.h"
+      ],
+      "GetMatchPoolDSOverride": [
+        "TutorialModuleUtilities/TutorialModuleOnlineUtility.h"
+      ],
+      "GetMatchPoolP2POverride": [
+        "TutorialModuleUtilities/TutorialModuleOnlineUtility.h"
+      ],
+      "GetPublicSystemConfig": [
+        "TutorialModuleUtilities/TutorialModuleOnlineUtility.h"
+      ]
+    }
+  }
+}

@@ -35,6 +35,8 @@ from source_indexer import (
     index_example_components,
     index_snippets,
     index_source_files,
+    load_shipped_source_index,
+    read_shipped_source_file,
     search_snippets,
 )
 from accelbyte_ui_tools import (
@@ -97,26 +99,74 @@ except Exception as e:
     print(f"ERROR: Failed to load symbols from cache: {e}", file=sys.stderr)
     print("Run 'python generate_cache.py' to generate cache files.", file=sys.stderr)
 
-source_index: dict | None = None
-try:
-    print("Loading source index from cache...", file=sys.stderr)
-    source_index = index_source_files(CACHE_DIR, True, True)
+# The shipped index (data/bytewars-snippets/index.json) describes the Byte Wars copy that the
+# snippets come from. A source index generated locally from a clone of the latest Byte Wars branch
+# (generate_cache.py) takes precedence for source:// resources when present.
+def _select_source_index(clone_cache_dir: Path, shipped: dict | None) -> tuple[dict | None, str | None]:
+    """Return (index, origin): the local clone index if present, else the shipped one, else (None, None)."""
+    try:
+        print("Loading source index from cache...", file=sys.stderr)
+        return index_source_files(clone_cache_dir, True, True), "clone"
+    except Exception as e:
+        # Any failure falls back to the shipped index, but say why: a missing cache and a broken one
+        # need different fixes.
+        print(
+            f"No locally generated source index in {clone_cache_dir} ({type(e).__name__}: {e})",
+            file=sys.stderr,
+        )
+    if shipped:
+        return shipped["index"], "shipped"
+    return None, None
+
+
+shipped_source_index: dict | None = load_shipped_source_index(BASE_DIR)
+source_index, source_index_origin = _select_source_index(CACHE_DIR, shipped_source_index)
+
+if source_index is not None:
     file_count = len(source_index.get("files", {}))
     class_count = len(source_index.get("classes", {}))
     method_count = len(source_index.get("methods", {}))
+    origin_label = (
+        f"shipped Byte Wars {shipped_source_index.get('bytewarsTag')}"
+        if source_index_origin == "shipped"
+        else f"local clone in {CACHE_DIR}"
+    )
     print(
-        f"Source index loaded: {file_count} files, {class_count} classes, {method_count} methods",
+        f"Source index loaded ({origin_label}): "
+        f"{file_count} files, {class_count} classes, {method_count} methods",
         file=sys.stderr,
     )
     if file_count == 0:
-        print(
-            "WARNING: Source index is empty. "
-            "Run 'python generate_cache.py' to generate cache files.",
-            file=sys.stderr,
-        )
-except Exception as e:
-    print(f"ERROR: Failed to load source index from cache: {e}", file=sys.stderr)
-    print("Run 'python generate_cache.py' to generate cache files.", file=sys.stderr)
+        print("WARNING: Source index is empty.", file=sys.stderr)
+else:
+    print("WARNING: No source index found; source:// resources are unavailable.", file=sys.stderr)
+
+
+def _read_source_file(file_path: str) -> str:
+    """Content of a source:// file: inline for a clone index, read from the shipped copy otherwise."""
+    file_data = (source_index or {}).get("files", {}).get(file_path)
+    if not file_data:
+        raise ValueError(f"Source file not found: {file_path}")
+    if "content" in file_data:
+        return file_data["content"]
+    return read_shipped_source_file(BASE_DIR, shipped_source_index, file_path)
+
+
+def _impl_file_for_class(file_paths: list[str]) -> str:
+    """File a source://class/ resource serves: the first .cpp, or the first file if there is none."""
+    return next((f for f in file_paths if f.endswith(".cpp")), file_paths[0])
+
+
+def _example_source_info() -> dict | None:
+    """Byte Wars tag and plugin versions the shipped snippets come from, or None if unknown."""
+    if not shipped_source_index or not shipped_source_index.get("bytewarsTag"):
+        return None
+    return {
+        "bytewarsTag": shipped_source_index.get("bytewarsTag"),
+        "commit": shipped_source_index.get("commit"),
+        "sdkVersions": shipped_source_index.get("sdkVersions") or {},
+        "localChanges": shipped_source_index.get("localChanges") or [],
+    }
 
 snippet_index: dict | None = None
 try:
@@ -161,26 +211,33 @@ async def list_resources() -> list[types.Resource]:
     resources: list[types.Resource] = []
 
     if source_index:
+        example_info = _example_source_info() if source_index_origin == "shipped" else None
+        origin_note = f", Byte Wars {example_info['bytewarsTag']}" if example_info else ""
         for file_path, file_data in source_index.get("files", {}).items():
             resources.append(
                 types.Resource(
                     uri=AnyUrl(f"source://{file_path}"),
                     name=Path(file_path).name,
-                    description=f"{file_data.get('type', '')}: {file_path} ({file_data.get('lines', 0)} lines)",
+                    description=(
+                        f"{file_data.get('type', '')}: {file_path} "
+                        f"({file_data.get('lines', 0)} lines{origin_note})"
+                    ),
                     mimeType="text/x-c++",
                 )
             )
 
         for class_name, file_paths in source_index.get("classes", {}).items():
-            for file_path in file_paths:
-                resources.append(
-                    types.Resource(
-                        uri=AnyUrl(f"source://class/{class_name}"),
-                        name=f"{class_name} implementation",
-                        description=f"Implementation of {class_name} in {file_path}",
-                        mimeType="text/x-c++",
-                    )
+            if not file_paths:
+                continue
+            impl_file = _impl_file_for_class(file_paths)
+            resources.append(
+                types.Resource(
+                    uri=AnyUrl(f"source://class/{class_name}"),
+                    name=f"{class_name} implementation",
+                    description=f"Implementation of {class_name} in {impl_file}",
+                    mimeType="text/x-c++",
                 )
+            )
 
     if snippet_index:
         for snippet_id, snippet in snippet_index.get("snippets", {}).items():
@@ -268,6 +325,9 @@ async def read_resource(uri: AnyUrl) -> str:
             "symbols": snippet["symbols"],
             "content": snippet["content"],
         }
+        example_info = _example_source_info()
+        if example_info:
+            snippet_data["exampleSource"] = example_info
         return json.dumps(snippet_data, indent=2)
 
     if uri_str.startswith("example://"):
@@ -304,21 +364,14 @@ async def read_resource(uri: AnyUrl) -> str:
             files = source_index.get("classes", {}).get(class_name) or []
             if not files:
                 raise ValueError(f"No source files found for class: {class_name}")
-            impl_file = next((f for f in files if f.endswith(".cpp")), files[0])
-            file_data = source_index["files"].get(impl_file)
-            if not file_data:
-                raise ValueError(f"Source file not found: {impl_file}")
+            impl_file = _impl_file_for_class(files)
             return (
-                f"// Source file: {file_data['path']}\n"
+                f"// Source file: {impl_file}\n"
                 f"\n"
-                f"{file_data['content']}"
+                f"{_read_source_file(impl_file)}"
             )
 
-        file_path = uri_str[len("source://"):]
-        file_data = source_index["files"].get(file_path)
-        if not file_data:
-            raise ValueError(f"Source file not found: {file_path}")
-        return file_data["content"]
+        return _read_source_file(uri_str[len("source://"):])
 
     raise ValueError(f"Unknown resource URI format: {uri_str}")
 
@@ -1157,13 +1210,25 @@ def _handle_search_snippets(args: dict) -> dict:
         limit=limit,
     )
 
-    return {
+    response = {
         "results": results,
         "count": len(results),
         "query": query or None,
         "filters": {"area": area or None, "tags": tags if tags else None},
         "sdkRequirement": SDK_REQUIREMENT_NOTE,
     }
+
+    example_info = _example_source_info()
+    if example_info:
+        response["exampleSource"] = example_info
+        if results:
+            sdk_version = example_info["sdkVersions"].get("unrealSdk")
+            sdk_label = f" (AccelByte Unreal SDK {sdk_version})" if sdk_version else ""
+            response["nextSteps"] = (
+                f"These snippets come from Byte Wars {example_info['bytewarsTag']}{sdk_label}. "
+                "If the project uses a different SDK version, check these APIs against it."
+            )
+    return response
 
 
 def _handle_search_example_components(args: dict) -> dict:
