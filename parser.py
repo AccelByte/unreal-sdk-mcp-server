@@ -14,7 +14,7 @@ BASE_DIR = Path(__file__).parent
 
 
 def _get_symbols_cache_file(base_dir: Path, sdk_name: str) -> Path:
-    cache_dir = base_dir / ".cache"
+    cache_dir = base_dir / "data" / "cache"
     return cache_dir / f"{sdk_name}-symbols.json"
 
 
@@ -58,14 +58,22 @@ def is_symbols_cache_valid(base_dir: Path, sdk_name: str, xml_dir: Path) -> bool
     try:
         cache_file = _get_symbols_cache_file(base_dir, sdk_name)
 
-        if not cache_file.exists() or not xml_dir.exists():
+        if not cache_file.exists():
+            print(f"Symbols cache for {sdk_name} not found: {cache_file}", file=sys.stderr)
+            return False
+        if not xml_dir.exists():
+            print(f"XML folder for {sdk_name} not found: {xml_dir}", file=sys.stderr)
             return False
 
         cache_time = cache_file.stat().st_mtime
 
         for xml_file in xml_dir.rglob("*.xml"):
             if xml_file.stat().st_mtime > cache_time:
-                return False  # XML file is newer than cache
+                print(
+                    f"Symbols cache for {sdk_name} is stale: {xml_file} is newer than {cache_file}",
+                    file=sys.stderr,
+                )
+                return False
 
         return True
     except Exception as e:
@@ -187,17 +195,25 @@ def load_symbols(
     use_cache: bool = True,
     load_only: bool = False,
 ) -> dict:
-    # Try to load from cache first
-    if use_cache and base_dir and sdk_name and is_symbols_cache_valid(base_dir, sdk_name, xml_dir):
+    # Try to load from cache first. With load_only the cache is shipped read-only and the
+    # XML may be absent or checked out after it, so any cache that exists is used as is.
+    if (
+        use_cache
+        and base_dir
+        and sdk_name
+        and (load_only or is_symbols_cache_valid(base_dir, sdk_name, xml_dir))
+    ):
         cached = load_symbols_cache(base_dir, sdk_name)
-        if cached:
+        if cached is not None:
             print(f"Using cached symbols for {sdk_name}", file=sys.stderr)
             return cached
 
     # If loadOnly is true, don't generate — return empty
     if load_only:
+        cache_file = _get_symbols_cache_file(base_dir, sdk_name) if base_dir and sdk_name else None
         print(
-            f"Cache not found for {sdk_name} and load_only=True, returning empty symbols",
+            f"No usable symbols cache for {sdk_name} ({cache_file}) and load_only=True, "
+            "returning empty symbols",
             file=sys.stderr,
         )
         return {}

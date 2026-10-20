@@ -9,7 +9,7 @@ This MCP server indexes and provides access to:
 - **Source Code**: Indexed source files from the AccelByte Unreal SDK repository
 - **Code Snippets**: Tutorial code snippets extracted from the SDK repository
 
-The server uses a cache-based approach for fast startup times. Cache files must be generated before running the server.
+The server uses a cache-based approach for fast startup times. The symbol and snippet caches ship with the server in `data/cache/`, so these tools work without a build step. The source index does not ship. To build it, see [Cache Generation](#cache-generation).
 
 ## Prerequisites
 
@@ -21,7 +21,19 @@ The server uses a cache-based approach for fast startup times. Cache files must 
 
 ## Installation
 
-1. Clone or download this repository
+### Run with uvx
+
+[uv](https://docs.astral.sh/uv/) can install and start the server with one command:
+
+```bash
+uvx --from git+https://github.com/AccelByte/unreal-sdk-mcp-server@main accelbyte-unreal-sdk-mcp-server
+```
+
+The GitHub repository `AccelByte/unreal-sdk-mcp-server` is the public mirror of this Bitbucket repository, and the AccelByte AI Plugin installs from it. The `Jenkinsfile.github` job copies `main` to the mirror when it runs with `ACTION=PUSH`, so a change merged here reaches `uvx` users only after that job runs.
+
+### Run from a clone
+
+1. Clone or download this repository. On Windows, clone with `git -c core.longpaths=true clone`, because some XML file paths are long.
 2. Install dependencies:
 
 ```bash
@@ -30,7 +42,7 @@ pip install -r requirements.txt
 
 ## Cache Generation
 
-Before running the server, you must generate the cache files. This is a one-time (or periodic) process that indexes all symbols, source files, and snippets.
+The repository includes the symbol and snippet caches. Run cache generation to build the source index, or to rebuild the other caches after you change the files in `data/unreal-sdk/`, `data/oss-sdk/`, or `data/bytewars-snippets/`.
 
 ### Generate All Caches
 
@@ -45,12 +57,13 @@ This script will:
 
 ### Cache Files Generated
 
-The following cache files are created in the `.cache/` directory:
+The following cache files are written to the `data/cache/` directory. The repository includes them.
 
 - `unreal-sdk-symbols.json` - Parsed symbols from Unreal SDK XML
 - `oss-sdk-symbols.json` - Parsed symbols from OSS SDK XML
-- `source-index.json` - Index of source code files, classes, and methods
 - `bytewars-snippets.json` - Index of code snippets from tutorial modules
+
+The source index (`source-index.json`, an index of source code files, classes, and methods) is written to a `.cache/` directory outside the repository. The repository does not include it.
 
 ### Cache Generation Notes
 
@@ -63,7 +76,7 @@ The following cache files are created in the `.cache/` directory:
 
 ## Running the Server
 
-Once cache files are generated, start the MCP server:
+Start the MCP server:
 
 ```bash
 python server.py
@@ -496,15 +509,16 @@ If you see warnings about missing cache files:
 ├── README.md              # This file
 ├── BEST_PRACTICES.md      # Best practices tool documentation
 ├── TRANSPORT.md           # Transport modes documentation
-├── data/                  # XML documentation and best practices
-│   ├── unreal-sdk/        # Unreal SDK XML files
-│   ├── oss-sdk/           # OSS SDK XML files
-│   └── best-practices.json # Best practices content
-└── .cache/                # Generated cache files (gitignored)
-    ├── unreal-sdk-symbols.json
-    ├── oss-sdk-symbols.json
-    ├── source-index.json
-    └── bytewars-snippets.json
+├── pyproject.toml         # Package definition for uvx and pip
+├── MANIFEST.in            # Data files included in the package
+└── data/                  # XML documentation, caches, and best practices
+    ├── unreal-sdk/        # Unreal SDK XML files
+    ├── oss-sdk/           # OSS SDK XML files
+    ├── cache/             # Symbol and snippet caches
+    │   ├── unreal-sdk-symbols.json
+    │   ├── oss-sdk-symbols.json
+    │   └── bytewars-snippets.json
+    └── best-practices.json # Best practices content
 ```
 
 ## License

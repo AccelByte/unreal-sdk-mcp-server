@@ -147,7 +147,7 @@ except Exception as e:
 # MCP server
 # ---------------------------------------------------------------------------
 
-__version__ = "0.1.0"  # bump by hand on each release
+__version__ = "0.1.0"  # keep equal to [project] version in pyproject.toml
 
 server = Server("sdk-mcp-server")
 
@@ -1780,7 +1780,7 @@ def _parse_args() -> tuple[str, int]:
     return transport, port
 
 
-async def main() -> None:
+async def _main() -> None:
     transport, port = _parse_args()
     print(f"Starting MCP server with {transport} transport...", file=sys.stderr)
 
@@ -1795,9 +1795,13 @@ async def main() -> None:
             sys.exit(1)
 
 
-if __name__ == "__main__":
+def main() -> None:
     try:
-        asyncio.run(main())
+        asyncio.run(_main())
     except Exception as e:
         print(f"Server error: {e}", file=sys.stderr)
         sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

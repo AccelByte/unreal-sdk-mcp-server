@@ -423,7 +423,7 @@ def get_method_implementation(source_index: dict, class_name: str, method_name: 
 # ---------------------------------------------------------------------------
 
 def _get_snippet_cache_file(base_dir: Path) -> Path:
-    return base_dir / ".cache" / "bytewars-snippets.json"
+    return base_dir / "data" / "cache" / "bytewars-snippets.json"
 
 
 def _save_snippet_index(base_dir: Path, snippet_index: dict) -> None:
@@ -466,7 +466,11 @@ def _is_snippet_cache_valid(base_dir: Path) -> bool:
         cache_file = _get_snippet_cache_file(base_dir)
         snippets_dir = base_dir / "data" / "bytewars-snippets"
 
-        if not cache_file.exists() or not snippets_dir.exists():
+        if not cache_file.exists():
+            print(f"Snippet cache not found: {cache_file}", file=sys.stderr)
+            return False
+        if not snippets_dir.exists():
+            print(f"Snippets folder not found: {snippets_dir}", file=sys.stderr)
             return False
 
         cache_time = cache_file.stat().st_mtime
@@ -474,6 +478,10 @@ def _is_snippet_cache_valid(base_dir: Path) -> bool:
         for src_file in snippets_dir.rglob("*"):
             if src_file.is_file() and src_file.suffix in (".h", ".cpp"):
                 if src_file.stat().st_mtime > cache_time:
+                    print(
+                        f"Snippet cache is stale: {src_file} is newer than {cache_file}",
+                        file=sys.stderr,
+                    )
                     return False
 
         return True
@@ -830,19 +838,25 @@ def index_snippets(base_dir: Path, use_cache: bool = True, load_only: bool = Fal
         file=sys.stderr,
     )
 
-    snippets_dir = base_dir / "data" / "bytewars-snippets"
-    if not snippets_dir.exists():
-        print(f"Snippets directory not found: {snippets_dir}", file=sys.stderr)
-        return {"snippets": {}, "byTag": {}, "byArea": {}}
-
-    if use_cache and _is_snippet_cache_valid(base_dir):
+    # With load_only the cache is shipped read-only and the sources may be absent or
+    # checked out after it, so any cache that exists is used as is.
+    if use_cache and (load_only or _is_snippet_cache_valid(base_dir)):
         cached = _load_snippet_index(base_dir)
-        if cached:
+        if cached is not None:
             print("Using cached snippet index", file=sys.stderr)
             return cached
 
     if load_only:
-        print("Snippet cache not found and load_only=True, returning empty index", file=sys.stderr)
+        print(
+            f"No usable snippet cache ({_get_snippet_cache_file(base_dir)}) and load_only=True, "
+            "returning empty index",
+            file=sys.stderr,
+        )
+        return {"snippets": {}, "byTag": {}, "byArea": {}}
+
+    snippets_dir = base_dir / "data" / "bytewars-snippets"
+    if not snippets_dir.exists():
+        print(f"Snippets directory not found: {snippets_dir}", file=sys.stderr)
         return {"snippets": {}, "byTag": {}, "byArea": {}}
 
     if use_cache:
