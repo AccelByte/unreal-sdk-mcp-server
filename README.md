@@ -553,4 +553,7 @@ If you see warnings about missing cache files:
 
 ## License
 
-ISC
+Apache-2.0
+
+See [LICENSE](LICENSE) and [NOTICE](NOTICE). The Byte Wars example code under `data/bytewars-snippets/`, and its copy in `data/cache/bytewars-snippets.json`, is not covered by this license; it keeps its own license, `data/bytewars-snippets/LICENSE.md`.
+

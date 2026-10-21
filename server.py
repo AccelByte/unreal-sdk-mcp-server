@@ -197,7 +197,7 @@ except Exception as e:
 # MCP server
 # ---------------------------------------------------------------------------
 
-__version__ = "0.1.0"  # keep equal to [project] version in pyproject.toml
+__version__ = "0.2.0"  # keep equal to [project] version in pyproject.toml
 
 server = Server("sdk-mcp-server")
 
